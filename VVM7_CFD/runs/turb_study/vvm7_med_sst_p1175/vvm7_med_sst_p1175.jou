@@ -1,0 +1,34 @@
+; VVM-7 Study: vvm7_med_sst_p1175 | model=kw-sst | P_s,out(gauge)=1175.0 Pa
+/file/start-transcript "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/turb_study/vvm7_med_sst_p1175/vvm7_med_sst_p1175.trn"
+/file/read-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.cas"
+
+/define/models/viscous/kw-sst yes
+/define/boundary-conditions/pressure-outlet m2_outlet no 1175.0 no yes no no yes 5 10 yes no
+/define/mixing-planes/set/under-relaxation 0.35
+/define/mixing-planes/set/fix-pressure-level yes
+
+/solve/set/p-v-coupling 24
+/solve/set/courant-number 20
+/solve/set/discretization-scheme/pressure 12
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/k 0
+/solve/set/discretization-scheme/omega 0
+/solve/monitors/residual/convergence-criteria 1e-5 1e-5 1e-5 1e-5 1e-5 1e-5
+/solve/iterate 100
+/solve/set/courant-number 30
+/solve/set/discretization-scheme/k 1
+/solve/set/discretization-scheme/omega 1
+/solve/iterate 300
+
+
+/report/fluxes/mass-flow no m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () no
+/report/surface-integrals/mass-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () total-pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () z-velocity no
+/report/surface-integrals/area-weighted-avg k1_blade k2_blade vna_blade sa_blade () y-plus no
+/report/forces/wall-moments no k1_blade k1_hub () 0 0 0 no
+/report/forces/wall-moments no k2_blade k2_hub () 0 0 0 no
+
+/file/write-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/turb_study/vvm7_med_sst_p1175/vvm7_med_sst_p1175.cas"
+/file/stop-transcript
+/exit yes

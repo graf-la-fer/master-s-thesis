@@ -1,0 +1,1225 @@
+/ File opened for write Tue Dec 08 20:54:26 2026.
+ 
+*** LISTING "run_05_SA" FILES IN DIRECTORY:
+    .
+ 
+    run_05_SA.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ Subdomain 5 of 6: SA (Outlet Guide Vanes / Спрямляющий аппарат)
+/ Units: meters (m), Rotation Axis: Z (0, 0, 1)
+/ Periodic sector: 1/8 (45 deg), stationary domain, NACA 2410 profile
+/ =============================================================================
+Command> solver select "FLUENT 5/6"
+/ === GEOMETRIC PARAMETERS (edit here to customize) ===
+Command> $D_casing     = 0.700
+Command> $R_casing     = 0.5 * $D_casing
+Command> $nu_hub       = 0.62
+Command> $R_hub        = $nu_hub * $R_casing
+Command> $z_in         = 0.870
+Command> $z_out        = 1.080
+Command> $z_mid        = 0.5 * ($z_in + $z_out)
+Command> $N_blades     = 8
+Command> $dtheta_deg   = 360.0 / $N_blades
+/ Airfoil (NACA 2410) parameters (removes residual swirl downstream of K2)
+Command> $chord        = 0.150
+Command> $m_camb       = 0.02
+Command> $p_camb       = 0.40
+Command> $t_thick      = 0.10
+Command> $camb_sign    = 1.0
+Command> $beta_hub_deg = -6.0
+Command> $beta_tip_deg = -6.0
+Command> $per_track    = 0.40
+/ === MESH & BOUNDARY LAYER PARAMETERS ===
+Command> $n_blade      = 42
+Command> $n_span       = 26
+Command> $n_axial      = 42
+Command> $n_pitch      = 24
+Command> $span_ratio   = 1.12
+Command> $bl_first     = 0.0003
+Command> $bl_growth    = 1.20
+Command> $bl_rows      = 6
+/ === 1. CREATE BLADE-ALIGNED PERIODIC PASSAGE BLANK ===
+Command> $beta_mid_deg    = 0.5 * ($beta_hub_deg + $beta_tip_deg)
+Command> $R_mid           = 0.5 * ($R_hub + $R_casing)
+Command> $theta_shift_deg = 0.5 * ($z_out - $z_in) * tan($beta_mid_deg) / $R_mid * (180.0 / PI) * $per_track
+Command> $th1_in_deg      = -0.5 * $dtheta_deg - $theta_shift_deg
+Command> $th1_out_deg     = -0.5 * $dtheta_deg + $theta_shift_deg
+Command> $np = 9
+Command> $j = 1
+Command> DO PARA "$j" INIT 1 COND ($j .LE. $np) INCR 1
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Command> ENDDO
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_1
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_1
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_2
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_2
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_3
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_3
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_4
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_4
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_5
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_5
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_6
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_6
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_7
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_7
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_8
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_8
+Command> $f      = ($j - 1.0) / ($np - 1.0)
+Command> $zz     = $z_in + $f * ($z_out - $z_in)
+Command> $th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+Command> vertex create ("vh1_" + NTOS($j)) coordinates ($R_hub * cos($th_deg)) ($R_hub * sin($th_deg)) $zz
+Created vertex: vh1_9
+Command> vertex create ("vs1_" + NTOS($j)) coordinates ($R_casing * cos($th_deg)) ($R_casing * sin($th_deg)) $zz
+Created vertex: vs1_9
+Command> edge create "e_hub_p1" nurbs "vh1_1" "vh1_2" "vh1_3" "vh1_4" "vh1_5" "vh1_6" "vh1_7" "vh1_8" "vh1_9" interpolate
+Created edge: e_hub_p1
+Command> edge create "e_shr_p1" nurbs "vs1_1" "vs1_2" "vs1_3" "vs1_4" "vs1_5" "vs1_6" "vs1_7" "vs1_8" "vs1_9" interpolate
+Created edge: e_shr_p1
+Command> edge create "e_in_p1"  straight "vh1_1" "vs1_1"
+Created edge: e_in_p1
+Command> edge create "e_out_p1" straight "vh1_9" "vs1_9"
+Created edge: e_out_p1
+Command> face create "f_per1" wireframe "e_hub_p1" "e_out_p1" "e_shr_p1" "e_in_p1" real
+Created face: f_per1
+Command> volume create "v_passage" revolve "f_per1" dangle $dtheta_deg vector 0 0 1 origin 0 0 0
+Created volume: v_passage
+/ === 2. CREATE EXTENDED 3D VANE SOLID (5 RADIAL SECTIONS) ===
+Command> $nr    = 5
+Command> $r_min = $R_hub - 0.015
+Command> $r_max = $R_casing + 0.015
+Command> $na    = 13
+Command> $k = 1
+Command> DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Command> $j = 2
+Command> DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> IF COND ($s .LT. $p_camb)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> ELSE
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> ENDIF
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Command> ENDDO
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Command> ENDDO
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vle_1
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vte_1
+Command> $j = 2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_2
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_3
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_3
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_4
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_4
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_5
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_5
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_6
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_6
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_7
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_7
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_8
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_8
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_9
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_9
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_10
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_10
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_11
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_11
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_1_12
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_1_12
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: ess_1
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: eps_1
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vle_2
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vte_2
+Command> $j = 2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_2
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_3
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_3
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_4
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_4
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_5
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_5
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_6
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_6
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_7
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_7
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_8
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_8
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_9
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_9
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_10
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_10
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_11
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_11
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_2_12
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_2_12
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: ess_2
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: eps_2
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vle_3
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vte_3
+Command> $j = 2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_2
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_3
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_3
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_4
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_4
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_5
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_5
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_6
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_6
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_7
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_7
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_8
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_8
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_9
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_9
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_10
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_10
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_11
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_11
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_3_12
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_3_12
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: ess_3
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: eps_3
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vle_4
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vte_4
+Command> $j = 2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_2
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_3
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_3
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_4
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_4
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_5
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_5
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_6
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_6
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_7
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_7
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_8
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_8
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_9
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_9
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_10
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_10
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_11
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_11
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_4_12
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_4_12
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: ess_4
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: eps_4
+Command> $fr       = ($k - 1.0) / ($nr - 1.0)
+Command> $rr       = $r_min + $fr * ($r_max - $r_min)
+Command> $fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+Command> $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+Command> $cb       = cos($beta_deg)
+Command> $sb       = sin($beta_deg)
+Command> $xa     = -0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vle_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vle_5
+Command> $xa     = 0.5 * $chord
+Command> $ya     = 0.0
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vte_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vte_5
+Command> $j = 2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_2
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_2
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_3
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_3
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_4
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_4
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_5
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_5
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_6
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_6
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_7
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_7
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_8
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_8
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_9
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_9
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_10
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_10
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_11
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_11
+Command> $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+Command> $s       = 0.5 * (1.0 - cos($phi_deg))
+Command> $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+Command> $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+Command> $xa     = ($s - 0.5) * $chord
+Command> $ya     = $yc + $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vss_5_12
+Command> $ya     = $yc - $yt
+Command> $zz     = $z_mid + $xa * $cb - $ya * $sb
+Command> $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+Command> vertex create ("vps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+Created vertex: vps_5_12
+Command> edge create ("ess_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vss_" + NTOS($k) + "_2") ("vss_" + NTOS($k) + "_3") ("vss_" + NTOS($k) + "_4") ("vss_" + NTOS($k) + "_5") ("vss_" + NTOS($k) + "_6") ("vss_" + NTOS($k) + "_7") ("vss_" + NTOS($k) + "_8") ("vss_" + NTOS($k) + "_9") ("vss_" + NTOS($k) + "_10") ("vss_" + NTOS($k) + "_11") ("vss_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: ess_5
+Command> edge create ("eps_" + NTOS($k)) nurbs ("vle_" + NTOS($k)) ("vps_" + NTOS($k) + "_2") ("vps_" + NTOS($k) + "_3") ("vps_" + NTOS($k) + "_4") ("vps_" + NTOS($k) + "_5") ("vps_" + NTOS($k) + "_6") ("vps_" + NTOS($k) + "_7") ("vps_" + NTOS($k) + "_8") ("vps_" + NTOS($k) + "_9") ("vps_" + NTOS($k) + "_10") ("vps_" + NTOS($k) + "_11") ("vps_" + NTOS($k) + "_12") ("vte_" + NTOS($k)) interpolate
+Created edge: eps_5
+Command> face create "f_blade_ss" skin "ess_1" "ess_2" "ess_3" "ess_4" "ess_5"
+Created face: f_blade_ss
+Command> face create "f_blade_ps" skin "eps_1" "eps_2" "eps_3" "eps_4" "eps_5"
+Created face: f_blade_ps
+Command> face create "f_blade_bot" wireframe "ess_1" "eps_1" real
+Created face: f_blade_bot
+Command> face create "f_blade_top" wireframe "ess_5" "eps_5" real
+Created face: f_blade_top
+Command> volume create "v_blade" stitch "f_blade_ss" "f_blade_ps" "f_blade_bot" "f_blade_top" real
+Connected edge edge.23 to edge.27, which is deleted
+Connected edge edge.26 to edge.30, which is deleted
+Created volume: v_blade
+/ === 3. BOOLEAN SUBTRACT VANE FROM PERIODIC PASSAGE ===
+Command> volume subtract "v_passage" volumes "v_blade"
+From volume v_passage subtracting volumes
+v_blade 
+/ === 4. LINK PERIODIC FACES BEFORE EDGE MESHING ===
+Command> face link "f_per1" "face.5" edges "e_in_p1" "edge.8" vertices "vh1_1" "vertex.19" reverse periodic
+Linked vertex vh1_1 and vertex.19 for meshing
+Linked vertex vs1_1 and vertex.20 for meshing
+Linked edge e_in_p1 and edge.7 for meshing
+Linked vertex vs1_9 and vertex.22 for meshing
+Linked edge e_shr_p1 and edge.9 for meshing
+Linked vertex vh1_9 and vertex.21 for meshing
+Linked edge e_out_p1 and edge.12 for meshing
+Linked edge e_hub_p1 and edge.8 for meshing
+Linked face f_per1 and face.5 for meshing
+/ === 5. BOUNDARY LAYER AROUND VANE ===
+Command> blayer create "bl_blade" uniform first $bl_first growth $bl_growth rows $bl_rows transition 1 trows 0 continuous wedge
+Created boundary layer: bl_blade
+Command> blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge "edge.28" "edge.30" "edge.29" "edge.31" add
+Attached boundary layer bl_blade to edge edge.28 of face face.3 and edge edge.30 of face face.3 
+Attached boundary layer bl_blade to edge edge.31 of face face.4 and edge edge.29 of face face.4 
+/ === 6. STRUCTURED EDGE & SURFACE MESHING ===
+Command> edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 intervals $n_blade
+Mesh generated for edge edge.28:   mesh edges = 42.
+Mesh generated for edge edge.29:   mesh edges = 42.
+Mesh generated for edge edge.30:   mesh edges = 42.
+Mesh generated for edge edge.31:   mesh edges = 42.
+Command> edge mesh "e_in_p1" "e_out_p1" "edge.27" "edge.32" successive ratio1 $span_ratio ratio2 $span_ratio intervals $n_span
+Mesh generated for edge e_in_p1:   mesh edges = 26.
+Mesh copied to linked edge edge.7:   mesh edges = 26.
+Mesh generated for edge e_out_p1:   mesh edges = 26.
+Mesh copied to linked edge edge.12:   mesh edges = 26.
+Mesh generated for edge edge.27:   mesh edges = 26.
+Mesh generated for edge edge.32:   mesh edges = 26.
+Command> edge mesh "e_hub_p1" "e_shr_p1" successive ratio1 1 intervals $n_axial
+Mesh generated for edge e_hub_p1:   mesh edges = 42.
+Mesh copied to linked edge edge.8:   mesh edges = 42.
+Mesh generated for edge e_shr_p1:   mesh edges = 42.
+Mesh copied to linked edge edge.9:   mesh edges = 42.
+Command> edge mesh "edge.5" "edge.6" "edge.10" "edge.11" successive ratio1 1 intervals $n_pitch
+Mesh generated for edge edge.5:   mesh edges = 24.
+Mesh generated for edge edge.6:   mesh edges = 24.
+Mesh generated for edge edge.10:   mesh edges = 24.
+Mesh generated for edge edge.11:   mesh edges = 24.
+Command> face mesh "f_per1" map
+Mesh generated for face f_per1:   mesh faces = 1092.
+Mesh copied to linked face face.5:   mesh faces = 1092.
+Command> face mesh "face.2" "face.6" "f_blade_ps" "face.11" map
+Mesh generated for face face.2:   mesh faces = 624.
+Mesh generated for face face.6:   mesh faces = 624.
+Mesh generated for face f_blade_ps:   mesh faces = 1092.
+Mesh generated for face face.11:   mesh faces = 1092.
+Command> face mesh "face.3" pave
+WARN:  Node 8964 on the exterior boundary is being merged.
+A triangle mesh based size function has been created for the pave meshing
+of face face.3. This may increase the meshing time and number of elements.
+Mesh generated for face face.3:   mesh faces = 2234.
+/ === 7. VOLUME MESHING (100% HEXAHEDRAL COOPER HUB -> SHROUD) ===
+Command> volume mesh "v_passage" cooper source "face.3" "face.4"
+Mesh generated for volume v_passage:   mesh volumes = 58084.
+/ === 8. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+Command> physics create "sa_inlet"    btype "PRESSURE_INLET"  face "face.2"
+Created Boundary entity: sa_inlet
+Command> physics create "sa_outlet"   btype "PRESSURE_OUTLET" face "face.6"
+Created Boundary entity: sa_outlet
+Command> physics create "sa_hub"      btype "WALL"            face "face.3"
+Created Boundary entity: sa_hub
+Command> physics create "sa_shroud"   btype "WALL"            face "face.4"
+Created Boundary entity: sa_shroud
+Command> physics create "sa_blade"    btype "WALL"            face "f_blade_ps" "face.11"
+Created Boundary entity: sa_blade
+Command> physics create "sa_periodic" btype "PERIODIC"        face "f_per1" "face.5"
+Created Boundary entity: sa_periodic
+Command> physics create "fluid_sa"    ctype "FLUID"           volume "v_passage"
+Created Continuum entity: fluid_sa
+/ === 9. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+Command> export fluent5 "../mesh/SA.msh"
+Mesh was successfully written to ../mesh/SA.msh.
+Command> save name "../dbs/SA.dbs"
+Command> end
+/ File closed at Tue Dec 08 20:54:33 2026, 6.49 cpu second(s), 26026168 maximum memory.
+Total of 6.50 cpu second(s), 26026168 maximum memory.

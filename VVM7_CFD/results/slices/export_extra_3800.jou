@@ -1,0 +1,6 @@
+/file/start-transcript "c:/MyProjects/Master's_thesis/VVM7_CFD/results/slices/export_extra_3800.trn"
+/file/read-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p3800/vvm7_med_p3800.cas"
+/file/export/ascii "c:/MyProjects/Master's_thesis/VVM7_CFD/results/slices/k1_blade_p3800.txt" k1_blade () yes pressure total-pressure () no
+/file/export/ascii "c:/MyProjects/Master's_thesis/VVM7_CFD/results/slices/k2_blade_p3800.txt" k2_blade () yes pressure total-pressure () no
+/file/stop-transcript
+/exit yes

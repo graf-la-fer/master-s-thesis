@@ -1,0 +1,50 @@
+; =============================================================================
+; Fluent 6.3.26 Journal: Assemble all 6 VVM-7 periodic subdomains + Mixing Plane
+; Based on: Gurina E.I. (2010), "Mathematical modeling of flow structure in the
+; flow passage of an axial fan" (VVM-7, standard k-epsilon, Mixing Plane)
+; Run from VVM7_Gambit/mesh directory:
+;   fluent 3d -g -i ../scripts/setup_fluent_mixing_plane.jou
+; =============================================================================
+
+/file/start-transcript "VVM7_fluent_setup.trn"
+
+; 1. Read M1 and append the other 5 subdomains
+/file/read-case "M1.msh"
+/grid/modify-zones/append-mesh "VNA.msh"
+/grid/modify-zones/append-mesh "K1.msh"
+/grid/modify-zones/append-mesh "K2.msh"
+/grid/modify-zones/append-mesh "SA.msh"
+/grid/modify-zones/append-mesh "M2.msh"
+
+; 2. Switch all 6 periodic zone pairs to Rotational periodicity around Z (0,0,1)
+/define/boundary-conditions/periodic m1_periodic yes
+/define/boundary-conditions/periodic vna_periodic yes
+/define/boundary-conditions/periodic k1_periodic yes
+/define/boundary-conditions/periodic k2_periodic yes
+/define/boundary-conditions/periodic sa_periodic yes
+/define/boundary-conditions/periodic m2_periodic yes
+
+; 3. Verify combined 6-subdomain mesh
+/grid/check
+/grid/size-info
+
+; 4. Define 5 Mixing Plane interfaces between adjacent subdomains (upstream, downstream, radial=yes, 20 points)
+/define/mixing-planes/create m1_outlet  vna_inlet yes 20
+/define/mixing-planes/create vna_outlet k1_inlet  yes 20
+/define/mixing-planes/create k1_outlet  k2_inlet  yes 20
+/define/mixing-planes/create k2_outlet  sa_inlet  yes 20
+/define/mixing-planes/create sa_outlet  m2_inlet  yes 20
+
+/define/mixing-planes/list
+
+; 5. Physical models: Standard k-epsilon, incompressible air (rho = 1.205 kg/m^3)
+/define/models/viscous/ke-standard yes
+/define/materials/change-create air air yes constant 1.205 no no no no no no no no no
+
+; 6. Operating pressure = 0 Pa (so P_tot = 101325 Pa and P_s = 102500 Pa match the paper)
+/define/operating-conditions/operating-pressure 0
+
+; 7. Save assembled Fluent 6.3 case file
+/file/write-case "VVM7_6zones_mixing_plane.cas"
+/file/stop-transcript
+/exit yes

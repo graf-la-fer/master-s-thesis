@@ -1,0 +1,26 @@
+; VVM-7 Aerodynamic Characteristic Point: P_s,out(gauge) = 5000 Pa (Abs = 106325 Pa)
+/file/start-transcript "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p5000/vvm7_med_p5000.trn"
+/file/read-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.cas"
+
+; Update outlet gauge static pressure
+/define/boundary-conditions/pressure-outlet m2_outlet no 5000 no yes no no yes 5 10 yes no
+
+/define/mixing-planes/set/under-relaxation 0.35
+/define/mixing-planes/set/fix-pressure-level yes
+/solve/set/p-v-coupling 24
+/solve/set/courant-number 30
+/solve/monitors/residual/convergence-criteria 1e-5 1e-5 1e-5 1e-5 1e-5 1e-5
+
+/solve/iterate 320
+
+/report/fluxes/mass-flow no m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () no
+/report/surface-integrals/mass-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () total-pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () z-velocity no
+/report/surface-integrals/area-weighted-avg k1_blade k2_blade vna_blade sa_blade () y-plus no
+/report/forces/wall-moments no k1_blade k1_hub () 0 0 0 no
+/report/forces/wall-moments no k2_blade k2_hub () 0 0 0 no
+
+/file/write-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p5000/vvm7_med_p5000.cas"
+/file/stop-transcript
+/exit yes

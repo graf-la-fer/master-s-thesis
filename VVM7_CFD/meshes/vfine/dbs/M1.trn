@@ -1,0 +1,187 @@
+/ File opened for write Wed Dec 09 00:21:51 2026.
+ 
+*** LISTING "run_vfine_M1" FILES IN DIRECTORY:
+    .
+ 
+    run_vfine_M1.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ Subdomain 1 of 6: M1 (Inlet Bellmouth + Motor M1 Nose Cone & Housing)
+/ Units: meters (m), Rotation Axis: Z (0, 0, 1)
+/ Periodic sector: 1/8 (45 deg), stationary domain
+/ =============================================================================
+Command> solver select "FLUENT 5/6"
+/ === GEOMETRIC PARAMETERS (edit here to customize) ===
+Command> $D_casing   = 0.700
+Command> $R_casing   = 0.5 * $D_casing
+Command> $nu_hub     = 0.62
+Command> $R_hub      = $nu_hub * $R_casing
+Command> $R_bell     = 0.110
+Command> $bell_ang   = 45.0
+Command> $R_axis     = 0.002
+Command> $z_in       = 0.000
+Command> $z_nose     = 0.030
+Command> $z_cyl      = $z_nose + $R_hub
+Command> $z_out      = 0.400
+Command> $N_sec      = 8
+Command> $dtheta_deg = 360.0 / $N_sec
+/ === MESH & BOUNDARY LAYER PARAMETERS ===
+Command> $n_inlet    = 54
+Command> $n_bell     = 22
+Command> $n_shroud   = 50
+Command> $n_outlet   = 40
+Command> $n_hub_cyl  = 28
+Command> $n_hub_nose = 50
+Command> $n_axis     = 14
+Command> $n_theta    = 38
+Command> $bl_first   = 0.00035
+Command> $bl_growth  = 1.20
+Command> $bl_rows    = 8
+/ === 1. MERIDIONAL PROFILE GEOMETRY (XZ plane, y = 0) ===
+Command> $z_nose_ax  = $z_cyl - sqrt($R_hub * $R_hub - $R_axis * $R_axis)
+Command> $z_bell_end = $z_in + $R_bell * sin($bell_ang)
+Command> $r_bell_in  = $R_casing + $R_bell * (1.0 - cos($bell_ang))
+Command> vertex create "v_ax_in"    coordinates $R_axis 0.0 $z_in
+Created vertex: v_ax_in
+Command> vertex create "v_nose"     coordinates $R_axis 0.0 $z_nose_ax
+Created vertex: v_nose
+Command> vertex create "v_hub_c"    coordinates $R_hub 0.0 $z_cyl
+Created vertex: v_hub_c
+Command> vertex create "v_hub_out"  coordinates $R_hub 0.0 $z_out
+Created vertex: v_hub_out
+Command> vertex create "v_nose_ctr" coordinates 0.0 0.0 $z_cyl
+Created vertex: v_nose_ctr
+Command> vertex create "v_bell_in"  coordinates $r_bell_in 0.0 $z_in
+Created vertex: v_bell_in
+Command> vertex create "v_bell_end" coordinates $R_casing 0.0 $z_bell_end
+Created vertex: v_bell_end
+Command> vertex create "v_bell_ctr" coordinates ($R_casing + $R_bell) 0.0 $z_bell_end
+Created vertex: v_bell_ctr
+Command> vertex create "v_shr_out"  coordinates $R_casing 0.0 $z_out
+Created vertex: v_shr_out
+Command> edge create "e_inlet"    straight "v_ax_in" "v_bell_in"
+Created edge: e_inlet
+Command> edge create "e_bell"     arc center2points "v_bell_ctr" "v_bell_in" "v_bell_end"
+Created edge: e_bell
+Command> edge create "e_shroud"   straight "v_bell_end" "v_shr_out"
+Created edge: e_shroud
+Command> edge create "e_outlet"   straight "v_shr_out" "v_hub_out"
+Created edge: e_outlet
+Command> edge create "e_hub_cyl"  straight "v_hub_out" "v_hub_c"
+Created edge: e_hub_cyl
+Command> edge create "e_hub_nose" arc center2points "v_nose_ctr" "v_hub_c" "v_nose"
+Created edge: e_hub_nose
+Command> edge create "e_axis"     straight "v_nose" "v_ax_in"
+Created edge: e_axis
+Command> face create "f_per1" wireframe "e_inlet" "e_bell" "e_shroud" "e_outlet" "e_hub_cyl" "e_hub_nose" "e_axis" real
+Created face: f_per1
+/ === 2. REVOLVE TO 3D PERIODIC SECTOR ===
+Command> volume create "v_m1" revolve "f_per1" dangle $dtheta_deg vector 0 0 1 origin 0 0 0
+Created volume: v_m1
+/ Face mapping from revolve:
+/   f_per1 = periodic 1 (y = 0)
+/   face.6 = periodic 2 (theta = dtheta_deg)
+/   face.2 = inlet (z = z_in)
+/   face.3 = bellmouth wall
+/   face.7 = cylindrical shroud wall
+/   face.4 = axis symmetry core (r = R_axis)
+/   face.5 = hemispherical nose wall
+/   face.8 = cylindrical motor M1 hub wall
+/   face.9 = outlet mixing plane (z = z_out)
+/ === 3. LINK PERIODIC FACES BEFORE MESHING ===
+/ On f_per1: e_inlet follows v_ax_in; on face.6: edge.11 follows vertex.10 in positive loop
+Command> face link "f_per1" "face.6" edges "e_inlet" "edge.11" vertices "v_ax_in" "vertex.10" reverse periodic
+Linked vertex v_ax_in and vertex.10 for meshing
+Linked vertex v_bell_in and vertex.11 for meshing
+Linked edge e_inlet and edge.9 for meshing
+Linked vertex v_bell_end and vertex.13 for meshing
+Linked edge e_bell and edge.13 for meshing
+Linked vertex v_shr_out and vertex.16 for meshing
+Linked edge e_shroud and edge.16 for meshing
+Linked vertex v_hub_out and vertex.15 for meshing
+Linked edge e_outlet and edge.21 for meshing
+Linked vertex v_hub_c and vertex.14 for meshing
+Linked edge e_hub_cyl and edge.18 for meshing
+Linked vertex v_nose and vertex.12 for meshing
+Linked edge e_hub_nose and edge.15 for meshing
+Linked edge e_axis and edge.11 for meshing
+Linked face f_per1 and face.6 for meshing
+/ === 4. BOUNDARY LAYERS ON HUB (NOSE+MOTOR) AND SHROUD (BELLMOUTH+CASING) ===
+Command> blayer create "bl_walls" uniform first $bl_first growth $bl_growth rows $bl_rows transition 1 trows 0 continuous wedge
+Created boundary layer: bl_walls
+Command> blayer attach "bl_walls" face "f_per1" "f_per1" "f_per1" "f_per1" edge "e_bell" "e_shroud" "e_hub_cyl" "e_hub_nose" add
+Attached boundary layer bl_walls to edge e_bell of face f_per1, edge e_hub_nose of face f_per1, edge e_hub_cyl of face f_per1 and edge e_shroud of face f_per1 
+/ === 5. EDGE & SURFACE MESHING ===
+Command> edge mesh "e_inlet"    successive ratio1 1 intervals $n_inlet
+Mesh generated for edge e_inlet:   mesh edges = 54.
+Mesh copied to linked edge edge.9:   mesh edges = 54.
+Command> edge mesh "e_bell"     successive ratio1 1 intervals $n_bell
+Mesh generated for edge e_bell:   mesh edges = 22.
+Mesh copied to linked edge edge.13:   mesh edges = 22.
+Command> edge mesh "e_shroud"   successive ratio1 1 intervals $n_shroud
+Mesh generated for edge e_shroud:   mesh edges = 50.
+Mesh copied to linked edge edge.16:   mesh edges = 50.
+Command> edge mesh "e_outlet"   successive ratio1 1 intervals $n_outlet
+Mesh generated for edge e_outlet:   mesh edges = 40.
+Mesh copied to linked edge edge.21:   mesh edges = 40.
+Command> edge mesh "e_hub_cyl"  successive ratio1 1 intervals $n_hub_cyl
+Mesh generated for edge e_hub_cyl:   mesh edges = 28.
+Mesh copied to linked edge edge.18:   mesh edges = 28.
+Command> edge mesh "e_hub_nose" successive ratio1 1 intervals $n_hub_nose
+Mesh generated for edge e_hub_nose:   mesh edges = 50.
+Mesh copied to linked edge edge.15:   mesh edges = 50.
+Command> edge mesh "e_axis"     successive ratio1 1 intervals $n_axis
+Mesh generated for edge e_axis:   mesh edges = 14.
+Mesh copied to linked edge edge.11:   mesh edges = 14.
+/ Circumferential sweep edges (all angular arcs between f_per1 and face.6)
+Command> edge mesh "edge.8" "edge.10" "edge.13" "edge.14" "edge.17" "edge.19" "edge.20" successive ratio1 1 intervals $n_theta
+Mesh generated for edge edge.8:   mesh edges = 38.
+Mesh generated for edge edge.10:   mesh edges = 38.
+Mesh already exists for edge edge.13:   mesh edges = 22.
+Mesh generated for edge edge.14:   mesh edges = 38.
+Mesh generated for edge edge.17:   mesh edges = 38.
+Mesh generated for edge edge.19:   mesh edges = 38.
+Mesh generated for edge edge.20:   mesh edges = 38.
+/ Mesh periodic source face f_per1 with Quad Pave (copies automatically to face.6!)
+Command> face mesh "f_per1" pave
+Mesh generated for face f_per1:   mesh faces = 2746.
+Mesh copied to linked face face.6:   mesh faces = 2746.
+/ === 6. VOLUME MESHING (100% HEXAHEDRAL COOPER SWEEP) ===
+Command> volume mesh "v_m1" cooper source "f_per1" "face.6"
+Mesh generated for volume v_m1:   mesh volumes = 104348.
+/ === 7. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+Command> physics create "m1_inlet"    btype "PRESSURE_INLET"  face "face.2"
+Created Boundary entity: m1_inlet
+Command> physics create "m1_outlet"   btype "PRESSURE_OUTLET" face "face.9"
+Created Boundary entity: m1_outlet
+Command> physics create "m1_shroud"   btype "WALL"            face "face.3" "face.7"
+Created Boundary entity: m1_shroud
+Command> physics create "m1_hub"      btype "WALL"            face "face.5" "face.8"
+Created Boundary entity: m1_hub
+Command> physics create "m1_axis"     btype "SYMMETRY"        face "face.4"
+Created Boundary entity: m1_axis
+Command> physics create "m1_periodic" btype "PERIODIC"        face "f_per1" "face.6"
+Created Boundary entity: m1_periodic
+Command> physics create "fluid_m1"    ctype "FLUID"           volume "v_m1"
+Created Continuum entity: fluid_m1
+/ === 8. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+Command> export fluent5 "../M1.msh"
+Mesh was successfully written to ../M1.msh.
+Command> save name "../dbs/M1.dbs"
+Command> end
+/ File closed at Wed Dec 09 00:21:54 2026, 2.58 cpu second(s), 35036224 maximum memory.
+Total of 2.59 cpu second(s), 35036224 maximum memory.

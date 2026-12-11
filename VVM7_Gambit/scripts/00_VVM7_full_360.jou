@@ -1,0 +1,338 @@
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ FULL 360-DEGREE 3D GEOMETRY FOR VISUALIZATION IN GAMBIT 2.4.6 GUI
+/ Includes:
+/   - Full hub & motor body (M1 hemispherical nose + central hub + M2 rear fairing)
+/   - Cutaway outer casing & inlet bellmouth (220 deg, so interior blades are visible)
+/   - All 8 VNA blades, 12 K1 blades, 11 K2 blades, 8 SA blades
+/ =============================================================================
+
+solver select "FLUENT 5/6"
+
+/ === GLOBAL GEOMETRIC PARAMETERS (matches 01_M1..06_M2.jou) ===
+$D_casing   = 0.700
+$R_casing   = 0.5 * $D_casing
+$nu_hub     = 0.62
+$R_hub      = $nu_hub * $R_casing
+$R_bell     = 0.110
+$bell_ang   = 45.0
+$shroud_thk = 0.008
+
+$z_m1_in    = 0.000
+$z_nose     = 0.030
+$z_nose_c   = $z_nose + $R_hub
+$z_m1_out   = 0.400
+$z_vna_out  = 0.610
+$z_k1_out   = 0.740
+$z_k2_out   = 0.870
+$z_sa_out   = 1.080
+$z_m2_cyl   = 1.280
+$z_m2_tail  = $z_m2_cyl + $R_hub
+$z_m2_out   = 1.700
+
+/ === 1. FULL 360-DEGREE HUB / MOTOR BODY (M1 + HUB + M2) ===
+vertex create "vh_nose"    coordinates 0.0 0.0 $z_nose
+vertex create "vh_nctr"    coordinates 0.0 0.0 $z_nose_c
+vertex create "vh_ncyl"    coordinates $R_hub 0.0 $z_nose_c
+vertex create "vh_tcyl"    coordinates $R_hub 0.0 $z_m2_cyl
+vertex create "vh_tctr"    coordinates 0.0 0.0 $z_m2_cyl
+vertex create "vh_tail"    coordinates 0.0 0.0 $z_m2_tail
+
+edge create "eh_nose" arc center2points "vh_nctr" "vh_nose" "vh_ncyl"
+edge create "eh_cyl"  straight "vh_ncyl" "vh_tcyl"
+edge create "eh_tail" arc center2points "vh_tctr" "vh_tcyl" "vh_tail"
+edge create "eh_axis" straight "vh_tail" "vh_nose"
+
+face create "f_hub_prof" wireframe "eh_nose" "eh_cyl" "eh_tail" "eh_axis" real
+volume create "v_hub_body" revolve "f_hub_prof" dangle 360 vector 0 0 1 origin 0 0 0
+
+/ === 2. CUTAWAY OUTER CASING / SHROUD WITH INLET BELLMOUTH (220 deg) ===
+$z_bell_end = $z_m1_in + $R_bell * sin($bell_ang)
+$r_bell_in  = $R_casing + $R_bell * (1.0 - cos($bell_ang))
+$R_bell_out = $R_bell - $shroud_thk
+$r_bell_out = $R_casing + $shroud_thk + $R_bell_out * (1.0 - cos($bell_ang))
+
+vertex create "vs_bi"   coordinates $r_bell_in 0.0 $z_m1_in
+vertex create "vs_be"   coordinates $R_casing 0.0 $z_bell_end
+vertex create "vs_bctr" coordinates ($R_casing + $R_bell) 0.0 $z_bell_end
+vertex create "vs_eo"   coordinates $R_casing 0.0 $z_m2_out
+vertex create "vs_eoo"  coordinates ($R_casing + $shroud_thk) 0.0 $z_m2_out
+vertex create "vs_beo"  coordinates ($R_casing + $shroud_thk) 0.0 $z_bell_end
+vertex create "vs_bio"  coordinates ($r_bell_in + $shroud_thk) 0.0 $z_m1_in
+
+edge create "es_bell_in"  arc center2points "vs_bctr" "vs_bi" "vs_be"
+edge create "es_cyl_in"   straight "vs_be" "vs_eo"
+edge create "es_end"      straight "vs_eo" "vs_eoo"
+edge create "es_cyl_out"  straight "vs_eoo" "vs_beo"
+edge create "es_bell_out" straight "vs_beo" "vs_bio"
+edge create "es_lip"      straight "vs_bio" "vs_bi"
+
+face create "f_shr_prof" wireframe "es_bell_in" "es_cyl_in" "es_end" "es_cyl_out" "es_bell_out" "es_lip" real
+volume create "v_shroud_cutaway" revolve "f_shr_prof" dangle 220 vector 0 0 1 origin 0 0 0
+
+/ =============================================================================
+/ Helper block repeated for each of the 4 blade rows: VNA, K1, K2, SA
+/ =============================================================================
+$nr    = 5
+$r_min = $R_hub - 0.004
+$r_max = $R_casing - 0.001
+$na    = 13
+
+/ === 3. VNA: 8 BLADES (z_mid = 0.505, NACA 2410, beta = +8 deg) ===
+$z_mid = 0.5 * ($z_m1_out + $z_vna_out)
+$chord = 0.150
+$m_camb = 0.02
+$p_camb = 0.40
+$t_thick = 0.10
+$camb_sign = -1.0
+$beta_hub_deg = 8.0
+$beta_tip_deg = 8.0
+
+$k = 1
+DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
+  $fr = ($k - 1.0) / ($nr - 1.0)
+  $rr = $r_min + $fr * ($r_max - $r_min)
+  $fr_span = ($rr - $R_hub) / ($R_casing - $R_hub)
+  $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+  $cb = cos($beta_deg)
+  $sb = sin($beta_deg)
+
+  $xa = -0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("vna_le_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $xa = 0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("vna_te_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $j = 2
+  DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
+    $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+    $s = 0.5 * (1.0 - cos($phi_deg))
+    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+    IF COND ($s .LT. $p_camb)
+      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    ELSE
+      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+    ENDIF
+    $xa = ($s - 0.5) * $chord
+    $ya = $yc + $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("vna_ss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+    $ya = $yc - $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("vna_ps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+  ENDDO
+  edge create ("vna_ess_" + NTOS($k)) nurbs ("vna_le_" + NTOS($k)) ("vna_ss_" + NTOS($k) + "_2") ("vna_ss_" + NTOS($k) + "_3") ("vna_ss_" + NTOS($k) + "_4") ("vna_ss_" + NTOS($k) + "_5") ("vna_ss_" + NTOS($k) + "_6") ("vna_ss_" + NTOS($k) + "_7") ("vna_ss_" + NTOS($k) + "_8") ("vna_ss_" + NTOS($k) + "_9") ("vna_ss_" + NTOS($k) + "_10") ("vna_ss_" + NTOS($k) + "_11") ("vna_ss_" + NTOS($k) + "_12") ("vna_te_" + NTOS($k)) interpolate
+  edge create ("vna_eps_" + NTOS($k)) nurbs ("vna_le_" + NTOS($k)) ("vna_ps_" + NTOS($k) + "_2") ("vna_ps_" + NTOS($k) + "_3") ("vna_ps_" + NTOS($k) + "_4") ("vna_ps_" + NTOS($k) + "_5") ("vna_ps_" + NTOS($k) + "_6") ("vna_ps_" + NTOS($k) + "_7") ("vna_ps_" + NTOS($k) + "_8") ("vna_ps_" + NTOS($k) + "_9") ("vna_ps_" + NTOS($k) + "_10") ("vna_ps_" + NTOS($k) + "_11") ("vna_ps_" + NTOS($k) + "_12") ("vna_te_" + NTOS($k)) interpolate
+ENDDO
+face create "f_vna_ss" skin "vna_ess_1" "vna_ess_2" "vna_ess_3" "vna_ess_4" "vna_ess_5"
+face create "f_vna_ps" skin "vna_eps_1" "vna_eps_2" "vna_eps_3" "vna_eps_4" "vna_eps_5"
+face create "f_vna_bot" wireframe "vna_ess_1" "vna_eps_1" real
+face create "f_vna_top" wireframe "vna_ess_5" "vna_eps_5" real
+volume create "v_vna_1" stitch "f_vna_ss" "f_vna_ps" "f_vna_bot" "f_vna_top" real
+$b = 2
+DO PARA "$b" INIT 2 COND ($b .LE. 8) INCR 1
+  volume copy "v_vna_1" to ("v_vna_" + NTOS($b))
+  volume move ("v_vna_" + NTOS($b)) dangle (($b - 1) * 45.0) vector 0 0 1 origin 0 0 0
+ENDDO
+
+/ === 4. K1: 12 TWISTED BLADES (z_mid = 0.675, NACA 4409, beta = 46 -> 62 deg) ===
+$z_mid = 0.5 * ($z_vna_out + $z_k1_out)
+$chord = 0.105
+$m_camb = 0.04
+$p_camb = 0.40
+$t_thick = 0.09
+$camb_sign = 1.0
+$beta_hub_deg = 46.0
+$beta_tip_deg = 62.0
+
+$k = 1
+DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
+  $fr = ($k - 1.0) / ($nr - 1.0)
+  $rr = $r_min + $fr * ($r_max - $r_min)
+  $fr_span = ($rr - $R_hub) / ($R_casing - $R_hub)
+  $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+  $cb = cos($beta_deg)
+  $sb = sin($beta_deg)
+
+  $xa = -0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("k1_le_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $xa = 0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("k1_te_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $j = 2
+  DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
+    $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+    $s = 0.5 * (1.0 - cos($phi_deg))
+    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+    IF COND ($s .LT. $p_camb)
+      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    ELSE
+      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+    ENDIF
+    $xa = ($s - 0.5) * $chord
+    $ya = $yc + $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("k1_ss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+    $ya = $yc - $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("k1_ps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+  ENDDO
+  edge create ("k1_ess_" + NTOS($k)) nurbs ("k1_le_" + NTOS($k)) ("k1_ss_" + NTOS($k) + "_2") ("k1_ss_" + NTOS($k) + "_3") ("k1_ss_" + NTOS($k) + "_4") ("k1_ss_" + NTOS($k) + "_5") ("k1_ss_" + NTOS($k) + "_6") ("k1_ss_" + NTOS($k) + "_7") ("k1_ss_" + NTOS($k) + "_8") ("k1_ss_" + NTOS($k) + "_9") ("k1_ss_" + NTOS($k) + "_10") ("k1_ss_" + NTOS($k) + "_11") ("k1_ss_" + NTOS($k) + "_12") ("k1_te_" + NTOS($k)) interpolate
+  edge create ("k1_eps_" + NTOS($k)) nurbs ("k1_le_" + NTOS($k)) ("k1_ps_" + NTOS($k) + "_2") ("k1_ps_" + NTOS($k) + "_3") ("k1_ps_" + NTOS($k) + "_4") ("k1_ps_" + NTOS($k) + "_5") ("k1_ps_" + NTOS($k) + "_6") ("k1_ps_" + NTOS($k) + "_7") ("k1_ps_" + NTOS($k) + "_8") ("k1_ps_" + NTOS($k) + "_9") ("k1_ps_" + NTOS($k) + "_10") ("k1_ps_" + NTOS($k) + "_11") ("k1_ps_" + NTOS($k) + "_12") ("k1_te_" + NTOS($k)) interpolate
+ENDDO
+face create "f_k1_ss" skin "k1_ess_1" "k1_ess_2" "k1_ess_3" "k1_ess_4" "k1_ess_5"
+face create "f_k1_ps" skin "k1_eps_1" "k1_eps_2" "k1_eps_3" "k1_eps_4" "k1_eps_5"
+face create "f_k1_bot" wireframe "k1_ess_1" "k1_eps_1" real
+face create "f_k1_top" wireframe "k1_ess_5" "k1_eps_5" real
+volume create "v_k1_1" stitch "f_k1_ss" "f_k1_ps" "f_k1_bot" "f_k1_top" real
+$b = 2
+DO PARA "$b" INIT 2 COND ($b .LE. 12) INCR 1
+  volume copy "v_k1_1" to ("v_k1_" + NTOS($b))
+  volume move ("v_k1_" + NTOS($b)) dangle (($b - 1) * 30.0) vector 0 0 1 origin 0 0 0
+ENDDO
+
+/ === 5. K2: 11 COUNTER-ROTATING BLADES (z_mid = 0.805, NACA 4409, beta = -48 -> -64 deg) ===
+$z_mid = 0.5 * ($z_k1_out + $z_k2_out)
+$chord = 0.105
+$m_camb = 0.04
+$p_camb = 0.40
+$t_thick = 0.09
+$camb_sign = -1.0
+$beta_hub_deg = -48.0
+$beta_tip_deg = -64.0
+
+$k = 1
+DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
+  $fr = ($k - 1.0) / ($nr - 1.0)
+  $rr = $r_min + $fr * ($r_max - $r_min)
+  $fr_span = ($rr - $R_hub) / ($R_casing - $R_hub)
+  $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+  $cb = cos($beta_deg)
+  $sb = sin($beta_deg)
+
+  $xa = -0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("k2_le_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $xa = 0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("k2_te_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $j = 2
+  DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
+    $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+    $s = 0.5 * (1.0 - cos($phi_deg))
+    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+    IF COND ($s .LT. $p_camb)
+      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    ELSE
+      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+    ENDIF
+    $xa = ($s - 0.5) * $chord
+    $ya = $yc + $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("k2_ss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+    $ya = $yc - $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("k2_ps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+  ENDDO
+  edge create ("k2_ess_" + NTOS($k)) nurbs ("k2_le_" + NTOS($k)) ("k2_ss_" + NTOS($k) + "_2") ("k2_ss_" + NTOS($k) + "_3") ("k2_ss_" + NTOS($k) + "_4") ("k2_ss_" + NTOS($k) + "_5") ("k2_ss_" + NTOS($k) + "_6") ("k2_ss_" + NTOS($k) + "_7") ("k2_ss_" + NTOS($k) + "_8") ("k2_ss_" + NTOS($k) + "_9") ("k2_ss_" + NTOS($k) + "_10") ("k2_ss_" + NTOS($k) + "_11") ("k2_ss_" + NTOS($k) + "_12") ("k2_te_" + NTOS($k)) interpolate
+  edge create ("k2_eps_" + NTOS($k)) nurbs ("k2_le_" + NTOS($k)) ("k2_ps_" + NTOS($k) + "_2") ("k2_ps_" + NTOS($k) + "_3") ("k2_ps_" + NTOS($k) + "_4") ("k2_ps_" + NTOS($k) + "_5") ("k2_ps_" + NTOS($k) + "_6") ("k2_ps_" + NTOS($k) + "_7") ("k2_ps_" + NTOS($k) + "_8") ("k2_ps_" + NTOS($k) + "_9") ("k2_ps_" + NTOS($k) + "_10") ("k2_ps_" + NTOS($k) + "_11") ("k2_ps_" + NTOS($k) + "_12") ("k2_te_" + NTOS($k)) interpolate
+ENDDO
+face create "f_k2_ss" skin "k2_ess_1" "k2_ess_2" "k2_ess_3" "k2_ess_4" "k2_ess_5"
+face create "f_k2_ps" skin "k2_eps_1" "k2_eps_2" "k2_eps_3" "k2_eps_4" "k2_eps_5"
+face create "f_k2_bot" wireframe "k2_ess_1" "k2_eps_1" real
+face create "f_k2_top" wireframe "k2_ess_5" "k2_eps_5" real
+volume create "v_k2_1" stitch "f_k2_ss" "f_k2_ps" "f_k2_bot" "f_k2_top" real
+$b = 2
+DO PARA "$b" INIT 2 COND ($b .LE. 11) INCR 1
+  volume copy "v_k2_1" to ("v_k2_" + NTOS($b))
+  volume move ("v_k2_" + NTOS($b)) dangle (($b - 1) * (360.0 / 11.0)) vector 0 0 1 origin 0 0 0
+ENDDO
+
+/ === 6. SA: 8 BLADES (z_mid = 0.975, NACA 2410, beta = -6 deg) ===
+$z_mid = 0.5 * ($z_k2_out + $z_sa_out)
+$chord = 0.150
+$m_camb = 0.02
+$p_camb = 0.40
+$t_thick = 0.10
+$camb_sign = 1.0
+$beta_hub_deg = -6.0
+$beta_tip_deg = -6.0
+
+$k = 1
+DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
+  $fr = ($k - 1.0) / ($nr - 1.0)
+  $rr = $r_min + $fr * ($r_max - $r_min)
+  $fr_span = ($rr - $R_hub) / ($R_casing - $R_hub)
+  $beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+  $cb = cos($beta_deg)
+  $sb = sin($beta_deg)
+
+  $xa = -0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("sa_le_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $xa = 0.5 * $chord
+  $zz = $z_mid + $xa * $cb
+  $th_deg = (($xa * $sb) / $rr) * (180.0 / PI)
+  vertex create ("sa_te_" + NTOS($k)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+
+  $j = 2
+  DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
+    $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+    $s = 0.5 * (1.0 - cos($phi_deg))
+    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+    IF COND ($s .LT. $p_camb)
+      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    ELSE
+      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+    ENDIF
+    $xa = ($s - 0.5) * $chord
+    $ya = $yc + $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("sa_ss_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+    $ya = $yc - $yt
+    $zz = $z_mid + $xa * $cb - $ya * $sb
+    $th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+    vertex create ("sa_ps_" + NTOS($k) + "_" + NTOS($j)) coordinates ($rr * cos($th_deg)) ($rr * sin($th_deg)) $zz
+  ENDDO
+  edge create ("sa_ess_" + NTOS($k)) nurbs ("sa_le_" + NTOS($k)) ("sa_ss_" + NTOS($k) + "_2") ("sa_ss_" + NTOS($k) + "_3") ("sa_ss_" + NTOS($k) + "_4") ("sa_ss_" + NTOS($k) + "_5") ("sa_ss_" + NTOS($k) + "_6") ("sa_ss_" + NTOS($k) + "_7") ("sa_ss_" + NTOS($k) + "_8") ("sa_ss_" + NTOS($k) + "_9") ("sa_ss_" + NTOS($k) + "_10") ("sa_ss_" + NTOS($k) + "_11") ("sa_ss_" + NTOS($k) + "_12") ("sa_te_" + NTOS($k)) interpolate
+  edge create ("sa_eps_" + NTOS($k)) nurbs ("sa_le_" + NTOS($k)) ("sa_ps_" + NTOS($k) + "_2") ("sa_ps_" + NTOS($k) + "_3") ("sa_ps_" + NTOS($k) + "_4") ("sa_ps_" + NTOS($k) + "_5") ("sa_ps_" + NTOS($k) + "_6") ("sa_ps_" + NTOS($k) + "_7") ("sa_ps_" + NTOS($k) + "_8") ("sa_ps_" + NTOS($k) + "_9") ("sa_ps_" + NTOS($k) + "_10") ("sa_ps_" + NTOS($k) + "_11") ("sa_ps_" + NTOS($k) + "_12") ("sa_te_" + NTOS($k)) interpolate
+ENDDO
+face create "f_sa_ss" skin "sa_ess_1" "sa_ess_2" "sa_ess_3" "sa_ess_4" "sa_ess_5"
+face create "f_sa_ps" skin "sa_eps_1" "sa_eps_2" "sa_eps_3" "sa_eps_4" "sa_eps_5"
+face create "f_sa_bot" wireframe "sa_ess_1" "sa_eps_1" real
+face create "f_sa_top" wireframe "sa_ess_5" "sa_eps_5" real
+volume create "v_sa_1" stitch "f_sa_ss" "f_sa_ps" "f_sa_bot" "f_sa_top" real
+$b = 2
+DO PARA "$b" INIT 2 COND ($b .LE. 8) INCR 1
+  volume copy "v_sa_1" to ("v_sa_" + NTOS($b))
+  volume move ("v_sa_" + NTOS($b)) dangle (($b - 1) * 45.0) vector 0 0 1 origin 0 0 0
+ENDDO
+
+/ Remove unattached construction edges and vertices (arc centers, lofted blade profile points)
+edge delete
+vertex delete
+
+save name "../dbs/VVM7_full_360.dbs"
+end

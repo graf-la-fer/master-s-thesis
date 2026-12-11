@@ -1,0 +1,70 @@
+/ File opened for write Fri Dec 11 08:00:55 2026.
+ 
+*** LISTING "default_id18656" FILES IN DIRECTORY:
+    .
+ 
+    default_id18656.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_CFD\\meshes\\fine\\dbs\\VNA.dbs" old \
+  saveprevious
+/ File opened for append Fri Dec 11 08:03:47 2026.
+The C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs\VNA.dbs database is being opened.
+ 
+*** LISTING "VNA" FILES IN DIRECTORY:
+    C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs
+ 
+    VNA.dbs
+    VNA.jou
+    VNA.lok
+    VNA.trn
+WARN:  Node 861 on the exterior boundary is being merged.
+WARN:  Node 1730 on the exterior boundary is being merged.
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_CFD\\meshes\\fine\\dbs\\K1.dbs" old \
+  saveprevious
+/ File opened for append Fri Dec 11 08:05:27 2026.
+Deleted 1 boundary layers
+The C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs\K1.dbs database is being opened.
+ 
+*** LISTING "K1" FILES IN DIRECTORY:
+    C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs
+ 
+    K1.dbs
+    K1.jou
+    K1.lok
+    K1.trn
+WARN:  Node 3322 on the exterior boundary is being merged.
+WARN:  Node 4163 on the exterior boundary is being merged.
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_CFD\\meshes\\fine\\dbs\\K2.dbs" old \
+  saveprevious
+/ File opened for append Fri Dec 11 08:10:24 2026.
+Deleted 1 boundary layers
+The C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs\K2.dbs database is being opened.
+ 
+*** LISTING "K2" FILES IN DIRECTORY:
+    C:\MyProjects\Master's_thesis\VVM7_CFD\meshes\fine\dbs
+ 
+    K2.dbs
+    K2.jou
+    K2.lok
+    K2.trn
+WARN:  Node 5699 on the exterior boundary is being merged.
+WARN:  Node 6540 on the exterior boundary is being merged.
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_CFD\\meshes\\fine\\dbs\\M1.dbs" old \
+  saveprevious

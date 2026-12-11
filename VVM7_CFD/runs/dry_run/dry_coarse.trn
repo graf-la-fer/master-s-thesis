@@ -1,0 +1,811 @@
+
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 1. Read & append all 6 periodic subdomains
+/file/read-case "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M1.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M1.msh"...
+   13965 nodes.
+     673 mixed shadow faces, zone  3.
+     673 mixed periodic faces, zone  4.
+     673 shadow face pairs. 
+     180 mixed symmetry faces, zone  5.
+     684 mixed wall faces, zone  6.
+     576 mixed wall faces, zone  7.
+     324 mixed pressure-outlet faces, zone  8.
+     432 mixed pressure-inlet faces, zone  9.
+   34571 mixed interior faces, zone 11.
+   12114 hexahedral cells, zone  2.
+
+Building...
+     grid,
+     materials,
+Loading material properties database...
+     interface,
+     domains,
+     zones,
+	default-interior
+	m1_inlet
+	m1_outlet
+	m1_shroud
+	m1_hub
+	m1_axis
+	m1_periodic
+	Skipping zone m1_periodic_shadow (not referenced by grid).
+	fluid_m1
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/VNA.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/VNA.msh"...
+   24301 nodes.
+     540 mixed shadow faces, zone 10.
+     540 mixed periodic faces, zone 12.
+     540 shadow face pairs. 
+    1080 mixed wall faces, zone 13.
+    1201 mixed wall faces, zone 14.
+    1201 mixed wall faces, zone 15.
+     324 mixed pressure-outlet faces, zone 16.
+     324 mixed pressure-inlet faces, zone 17.
+   62249 mixed interior faces, zone 18.
+   21618 hexahedral cells, zone 19.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1
+	vna_inlet
+	vna_outlet
+	vna_hub
+	vna_shroud
+	vna_blade
+	vna_periodic
+	Skipping zone vna_periodic_shadow (not referenced by grid).
+	fluid_vna
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K1.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K1.msh"...
+   17727 nodes.
+     468 mixed shadow faces, zone 20.
+     468 mixed periodic faces, zone 21.
+     468 shadow face pairs. 
+    1008 mixed wall faces, zone 22.
+     861 mixed wall faces, zone 23.
+     861 mixed wall faces, zone 24.
+     324 mixed pressure-outlet faces, zone 25.
+     324 mixed pressure-inlet faces, zone 26.
+   44337 mixed interior faces, zone 27.
+   15498 hexahedral cells, zone 28.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1
+	k1_inlet
+	k1_outlet
+	k1_hub
+	k1_shroud
+	k1_blade
+	k1_periodic
+	Skipping zone k1_periodic_shadow (not referenced by grid).
+	fluid_k1
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K2.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K2.msh"...
+   18069 nodes.
+     468 mixed shadow faces, zone 29.
+     468 mixed periodic faces, zone 30.
+     468 shadow face pairs. 
+    1008 mixed wall faces, zone 31.
+     879 mixed wall faces, zone 32.
+     879 mixed wall faces, zone 33.
+     324 mixed pressure-outlet faces, zone 34.
+     324 mixed pressure-inlet faces, zone 35.
+   45291 mixed interior faces, zone 36.
+   15822 hexahedral cells, zone 37.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1
+	k2_inlet
+	k2_outlet
+	k2_hub
+	k2_shroud
+	k2_blade
+	k2_periodic
+	Skipping zone k2_periodic_shadow (not referenced by grid).
+	fluid_k2
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/SA.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/SA.msh"...
+   23883 nodes.
+     540 mixed shadow faces, zone 38.
+     540 mixed periodic faces, zone 39.
+     540 shadow face pairs. 
+    1080 mixed wall faces, zone 40.
+    1179 mixed wall faces, zone 41.
+    1179 mixed wall faces, zone 42.
+     324 mixed pressure-outlet faces, zone 43.
+     324 mixed pressure-inlet faces, zone 44.
+   61083 mixed interior faces, zone 45.
+   21222 hexahedral cells, zone 46.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1.1
+	sa_inlet
+	sa_outlet
+	sa_hub
+	sa_shroud
+	sa_blade
+	sa_periodic
+	Skipping zone sa_periodic_shadow (not referenced by grid).
+	fluid_sa
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M2.msh"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M2.msh"...
+   18107 nodes.
+     884 mixed shadow faces, zone 47.
+     884 mixed periodic faces, zone 48.
+     884 shadow face pairs. 
+     288 mixed symmetry faces, zone 49.
+     684 mixed wall faces, zone 50.
+     720 mixed wall faces, zone 51.
+     432 mixed pressure-outlet faces, zone 52.
+     324 mixed pressure-inlet faces, zone 53.
+   45628 mixed interior faces, zone 54.
+   15912 hexahedral cells, zone 55.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1.1.1
+	m2_inlet
+	m2_outlet
+	m2_shroud
+	m2_hub
+	m2_axis
+	m2_periodic
+	Skipping zone m2_periodic_shadow (not referenced by grid).
+	fluid_m2
+     shell conduction zones,
+Done.
+
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 2. Rotational periodicity around Z (0, 0, 1)
+/define/boundary-conditions/periodic m(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+1_periodic yes
+
+> /define/boundary-conditions/periodic v(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+na_periodic yes
+
+> /define/boundary-conditions/periodic k(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+1_periodic yes
+
+> /define/boundary-conditions/periodic k(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+2_periodic yes
+
+> /define/boundary-conditions/periodic s(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+a_periodic yes
+
+> /define/boundary-conditions/periodic m(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+2_periodic yes
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /grid/check
+
+ Domain Extents:
+   x-coordinate: min (m) = 1.414214e-003, max (m) = 3.822182e-001
+   y-coordinate: min (m) = -1.486233e-001, max (m) = 2.702691e-001
+   z-coordinate: min (m) = 0.000000e+000, max (m) = 1.700000e+000
+ Volume statistics:
+   minimum volume (m3): 6.148454e-010
+   maximum volume (m3): 5.246636e-006
+     total volume (m3): 5.462066e-002
+ Face area statistics:
+   minimum face area (m2): 9.552312e-008
+   maximum face area (m2): 5.240634e-004
+ Checking number of nodes per cell.
+ Checking number of faces per cell.
+ Checking thread pointers.
+ Checking number of cells per face.
+ Checking face cells.
+ Checking bridge faces.
+ Checking right-handed cells.
+ Checking face handedness.
+ Checking face node order.
+ Checking element type consistency.
+ Checking boundary types:
+ Checking face pairs.
+ Checking periodic boundaries.
+   Zone   4: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  12: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  21: average rotation angle (deg) = -30.001 (-30.000 to -30.000)
+             stored zone rotation angle (deg)  = -30.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  30: average rotation angle (deg) = -32.728 (-32.727 to -32.727)
+             stored zone rotation angle (deg)  = -32.727
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  39: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  48: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+ Checking node count.
+ Checking nosolve cell count.
+ Checking nosolve face count.
+ Checking face children.
+ Checking cell children.
+ Checking storage.
+Done.
+
+> /grid/size-info
+
+Grid Size
+
+Level    Cells    Faces    Nodes   Partitions
+    0   102186   316384   116052            1
+
+ 6 cell zones, 42 face zones.
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 3. Mixing Planes (20 radial points each)
+/define/mixing-planes/create mAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+1_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ vna_inlet yes 20
+
+> /define/mixing-planes/create vAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+na_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+k1_inlet  yes 20
+
+> /define/mixing-planes/create kAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+1_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ k2_inlet  yes 20
+
+> /define/mixing-planes/create kAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+2_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ sa_inlet  yes 20
+
+> /define/mixing-planes/create sAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+a_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ m2_inlet  yes 20
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 4. Physical model: Standard k-epsilon, incompressible air (rho = 1.205 kg/m^3)
+/define/models/viscous/ke-standard yes
+
+> /define/materials/change-create air air air is a fluid
+yes 
+Density
+methods: (constant ideal-gas incompressible-ideal-gas boussinesq piecewise-linear piecewise-polynomial polynomial user-defined)
+constant 1.205 
+no no no no no no no no no
+
+> /define/operating-conditions/operating-pressure 101325
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 5. MRF Rotating Reference Frames: K1 = -3000 rpm (-314.159265 rad/s), K2 = +3000 rpm (+314.159265 rad/s)
+/define/boundary-conditions/fluid f(fluid_m2 fluid_sa fluid_k2 fluid_k1 fluid_vna fluid_m1)
+luid_k1 no no no no yes 0 0 0 -314.159265 0 0 0 0 0 1 no no no
+
+> /define/boundary-conditions/fluid f(fluid_m2 fluid_sa fluid_k2 fluid_k1 fluid_vna fluid_m1)
+luid_k2 no no no no yes 0 0 0  314.159265 0 0 0 0 0 1 no no no
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; Rotating walls (hub & blade move with MRF; shrouds remain stationary in absolute frame)
+/define/boundary-conditions/wall k(m2_hub m2_shroud sa_blade sa_shroud sa_hub k2_blade k2_shroud k2_hub k1_blade k1_shroud k1_hub vna_blade vna_shroud vna_hub m1_hub m1_shroud)
+1_blade yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+
+> /define/boundary-conditions/wall k(m2_hub m2_shroud sa_blade sa_shroud sa_hub k2_blade k2_shroud k2_hub k1_blade k1_shroud k1_hub vna_blade vna_shroud vna_hub m1_hub m1_shroud)
+1_hub   yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+
+> /define/boundary-conditions/wall k(m2_hub m2_shroud sa_blade sa_shroud sa_hub k2_blade k2_shroud k2_hub k1_blade k1_shroud k1_hub vna_blade vna_shroud vna_hub m1_hub m1_shroud)
+2_blade yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+
+> /define/boundary-conditions/wall k(m2_hub m2_shroud sa_blade sa_shroud sa_hub k2_blade k2_shroud k2_hub k1_blade k1_shroud k1_hub vna_blade vna_shroud vna_hub m1_hub m1_shroud)
+2_hub   yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 6. Inlet & Outlet BCs (per Gurina 2010: P_tot,in = 101325 Pa -> 0 Pa gauge; P_s,out = 101325 + 1175.0 Pa)
+/define/boundary-conditions/pressure-inlet m(m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+1_inlet no 0 no 0 no yes no no yes 5 10
+
+> /define/boundary-conditions/pressure-outlet m(m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+2_outlet no 1175.0 no yes no no yes 5 10 yes no
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 7. Solver controls & monitors
+/solve/monitors/residual/convergence-criteria 1e-4 1e-4 1e-4 1e-4 1e-4 1e-4
+
+> /solve/set/under-relaxation/pressure 0.25
+
+> /solve/set/under-relaxation/mom 0.55
+
+> /solve/set/under-relaxation/k 0.65
+
+> /solve/set/under-relaxation/epsilon 0.65
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; Initialize with reasonable axial flow (z-velocity = 20 m/s)
+/solve/initialize/set-defaults/z-velocity 20.0
+
+> /solve/initialize/set-defaults/k 1.0
+
+> /solve/initialize/set-defaults/epsilon 100.0
+
+> /solve/initialize/initialize-flow
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; Stage 1: First-order upwind warmup
+/solve/set/discretization-scheme/pressure 10
+
+> /solve/set/discretization-scheme/mom 0
+
+> /solve/set/discretization-scheme/k 0
+
+> /solve/set/discretization-scheme/epsilon 0
+
+> /solve/iterate 10
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+     1 1.0000e+00 1.7238e-02 1.5078e-02 3.2769e-02 7.0081e-01 6.4994e+01  0:00:00    9
+
+ reversed flow in 2 faces on pressure-outlet 25. 
+     2 7.7160e-01 1.5057e-02 2.5427e-02 5.3988e-02 1.7183e-01 2.6788e-01  0:00:00    8
+
+ reversed flow in 38 faces on pressure-outlet 25. 
+
+ reversed flow in 16 faces on pressure-outlet 34. 
+
+ reversed flow in 2 faces on pressure-inlet 44. 
+     3 8.4708e-01 1.0489e-02 2.2177e-02 5.3032e-02 1.2685e-01 8.7665e-01  0:00:00    7
+
+ reversed flow in 32 faces on pressure-inlet 9. 
+
+ reversed flow in 83 faces on pressure-outlet 25. 
+
+ reversed flow in 34 faces on pressure-inlet 26. 
+
+ reversed flow in 159 faces on pressure-outlet 34. 
+
+ reversed flow in 4 faces on pressure-inlet 44. 
+     4 4.8785e-01 9.0791e-03 1.8643e-02 4.4479e-02 2.1772e-01 7.6979e-01  0:00:06    6
+
+ reversed flow in 70 faces on pressure-inlet 9. 
+
+ reversed flow in 97 faces on pressure-outlet 25. 
+
+ reversed flow in 67 faces on pressure-inlet 26. 
+
+ reversed flow in 54 faces on pressure-outlet 34. 
+
+ reversed flow in 7 faces on pressure-inlet 44. 
+     5 3.7027e-01 7.5755e-03 1.7583e-02 3.6934e-02 1.7051e-01 2.8346e-01  0:00:04    5
+
+ reversed flow in 52 faces on pressure-inlet 9. 
+
+ reversed flow in 1 faces on pressure-outlet 16. 
+
+ reversed flow in 163 faces on pressure-outlet 25. 
+
+ reversed flow in 97 faces on pressure-inlet 26. 
+
+ reversed flow in 157 faces on pressure-outlet 34. 
+
+ reversed flow in 4 faces on pressure-inlet 44. 
+     6 3.5217e-01 7.2486e-03 1.7932e-02 3.4014e-02 1.2229e-01 3.2136e-01  0:00:03    4
+
+ reversed flow in 30 faces on pressure-inlet 9. 
+
+ reversed flow in 21 faces on pressure-outlet 16. 
+
+ reversed flow in 147 faces on pressure-outlet 25. 
+
+ reversed flow in 119 faces on pressure-inlet 26. 
+
+ reversed flow in 57 faces on pressure-outlet 34. 
+     7 2.9114e-01 6.8977e-03 1.7773e-02 3.0175e-02 1.2162e-01 3.1388e-01  0:00:02    3
+
+ reversed flow in 5 faces on pressure-inlet 9. 
+
+ reversed flow in 41 faces on pressure-outlet 16. 
+
+ reversed flow in 204 faces on pressure-outlet 25. 
+
+ reversed flow in 164 faces on pressure-inlet 26. 
+
+ reversed flow in 153 faces on pressure-outlet 34. 
+     8 2.4013e-01 7.0441e-03 1.7262e-02 2.6113e-02 1.2641e-01 3.9182e-01  0:00:01    2
+
+ reversed flow in 5 faces on pressure-inlet 9. 
+
+ reversed flow in 73 faces on pressure-outlet 16. 
+
+ reversed flow in 232 faces on pressure-outlet 25. 
+
+ reversed flow in 181 faces on pressure-inlet 26. 
+
+ reversed flow in 45 faces on pressure-outlet 34. 
+     9 1.8509e-01 6.5043e-03 1.6505e-02 2.2001e-02 1.2057e-01 3.5760e-01  0:00:01    1
+
+ reversed flow in 102 faces on pressure-outlet 16. 
+
+ reversed flow in 260 faces on pressure-outlet 25. 
+
+ reversed flow in 201 faces on pressure-inlet 26. 
+
+ reversed flow in 40 faces on pressure-outlet 34. 
+    10 1.5407e-01 6.3255e-03 1.6142e-02 1.9981e-02 1.1857e-01 2.7557e-01  0:00:00    0
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; Stage 2: Second-order upwind accuracy
+/solve/set/discretization-scheme/pressure 12
+
+> /solve/set/discretization-scheme/mom 1
+
+> /solve/set/discretization-scheme/k 1
+
+> /solve/set/discretization-scheme/epsilon 1
+
+> /solve/iterate 10
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+    10 1.5407e-01 6.3255e-03 1.6142e-02 1.9981e-02 1.1857e-01 2.7557e-01  0:00:04   10
+
+ reversed flow in 129 faces on pressure-outlet 16. 
+
+ reversed flow in 10 faces on pressure-inlet 17. 
+
+ reversed flow in 301 faces on pressure-outlet 25. 
+
+ reversed flow in 202 faces on pressure-inlet 26. 
+
+ reversed flow in 21 faces on pressure-outlet 34. 
+    11 1.6896e-01 6.5749e-03 1.5982e-02 1.9111e-02 1.0713e-01 2.0370e-01  0:00:05    9
+
+ reversed flow in 17 faces on pressure-inlet 9. 
+
+ reversed flow in 137 faces on pressure-outlet 16. 
+
+ reversed flow in 35 faces on pressure-inlet 17. 
+
+ reversed flow in 303 faces on pressure-outlet 25. 
+
+ reversed flow in 199 faces on pressure-inlet 26. 
+
+ reversed flow in 23 faces on pressure-outlet 34. 
+    12 1.4889e-01 6.5587e-03 1.5510e-02 1.6309e-02 7.9083e-02 1.3536e-01  0:00:03    8
+
+ reversed flow in 20 faces on pressure-inlet 9. 
+
+ reversed flow in 149 faces on pressure-outlet 16. 
+
+ reversed flow in 36 faces on pressure-inlet 17. 
+
+ reversed flow in 316 faces on pressure-outlet 25. 
+
+ reversed flow in 192 faces on pressure-inlet 26. 
+
+ reversed flow in 15 faces on pressure-outlet 34. 
+    13 1.3292e-01 6.4515e-03 1.5076e-02 1.4573e-02 6.5619e-02 1.0633e-01  0:00:02    7
+
+ reversed flow in 19 faces on pressure-inlet 9. 
+
+ reversed flow in 153 faces on pressure-outlet 16. 
+
+ reversed flow in 40 faces on pressure-inlet 17. 
+
+ reversed flow in 319 faces on pressure-outlet 25. 
+
+ reversed flow in 189 faces on pressure-inlet 26. 
+
+ reversed flow in 3 faces on pressure-outlet 34. 
+    14 1.3021e-01 6.2597e-03 1.4579e-02 1.3717e-02 5.8220e-02 9.7558e-02  0:00:02    6
+
+ reversed flow in 19 faces on pressure-inlet 9. 
+
+ reversed flow in 167 faces on pressure-outlet 16. 
+
+ reversed flow in 82 faces on pressure-inlet 17. 
+
+ reversed flow in 322 faces on pressure-outlet 25. 
+
+ reversed flow in 174 faces on pressure-inlet 26. 
+
+ reversed flow in 2 faces on pressure-outlet 34. 
+    15 1.3103e-01 6.0662e-03 1.4031e-02 1.3172e-02 5.6964e-02 1.0217e-01  0:00:02    5
+
+ reversed flow in 18 faces on pressure-inlet 9. 
+
+ reversed flow in 172 faces on pressure-outlet 16. 
+
+ reversed flow in 130 faces on pressure-inlet 17. 
+
+ reversed flow in 324 faces on pressure-outlet 25. 
+
+ reversed flow in 167 faces on pressure-inlet 26. 
+
+ reversed flow in 2 faces on pressure-outlet 34. 
+    16 1.3488e-01 5.9700e-03 1.3464e-02 1.2974e-02 5.6353e-02 1.2534e-01  0:00:01    4
+
+ reversed flow in 18 faces on pressure-inlet 9. 
+
+ reversed flow in 185 faces on pressure-outlet 16. 
+
+ reversed flow in 169 faces on pressure-inlet 17. 
+
+ reversed flow in 324 faces on pressure-outlet 25. 
+
+ reversed flow in 155 faces on pressure-inlet 26. 
+
+ reversed flow in 3 faces on pressure-outlet 34. 
+    17 1.3661e-01 5.9267e-03 1.2896e-02 1.2838e-02 5.7039e-02 1.5458e-01  0:00:01    3
+
+ reversed flow in 19 faces on pressure-inlet 9. 
+
+ reversed flow in 194 faces on pressure-outlet 16. 
+
+ reversed flow in 193 faces on pressure-inlet 17. 
+
+ reversed flow in 324 faces on pressure-outlet 25. 
+
+ reversed flow in 150 faces on pressure-inlet 26. 
+
+ reversed flow in 1 faces on pressure-outlet 34. 
+    18 1.3926e-01 5.9545e-03 1.2336e-02 1.2869e-02 5.7609e-02 1.6813e-01  0:00:00    2
+
+ reversed flow in 12 faces on pressure-inlet 9. 
+
+ reversed flow in 201 faces on pressure-outlet 16. 
+
+ reversed flow in 224 faces on pressure-inlet 17. 
+
+ reversed flow in 323 faces on pressure-outlet 25. 
+
+ reversed flow in 141 faces on pressure-inlet 26. 
+
+ reversed flow in 2 faces on pressure-outlet 34. 
+    19 1.4284e-01 5.9786e-03 1.1787e-02 1.2957e-02 5.9349e-02 2.0132e-01  0:00:00    1
+
+ reversed flow in 11 faces on pressure-inlet 9. 
+
+ reversed flow in 214 faces on pressure-outlet 16. 
+
+ reversed flow in 258 faces on pressure-inlet 17. 
+
+ reversed flow in 301 faces on pressure-outlet 25. 
+
+ reversed flow in 139 faces on pressure-inlet 26. 
+
+ reversed flow in 2 faces on pressure-outlet 34. 
+    20 1.4661e-01 6.0121e-03 1.1300e-02 1.3041e-02 6.2119e-02 2.2988e-01  0:00:00    0
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 8. Integral Reports
+/report/fluxes/mass-flow no m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () no
+
+                  Mass Flow Rate               (kg/s)
+-------------------------------- --------------------
+                        k1_inlet          -0.22852293
+                       k1_outlet           0.22992451
+                        k2_inlet           0.71471244
+                       k2_outlet          -0.71408832
+                        m1_inlet           0.24814758
+                       m1_outlet          -0.24098828
+                        m2_inlet           0.84525126
+                       m2_outlet          -0.84264356
+                        sa_inlet            1.9103005
+                       sa_outlet            -1.910445
+                       vna_inlet          -0.23333004
+                      vna_outlet           0.22927099
+                ---------------- --------------------
+                             Net         0.0075891763
+
+> /report/surface-integrals/mass-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () total-pressure no
+
+           Mass-Weighted Average
+                  Total Pressure             (pascal)
+-------------------------------- --------------------
+                        m1_inlet       -7.4608935e-05
+                       m1_outlet            295.35394
+                       vna_inlet            394.14053
+                      vna_outlet            1262.7927
+                        k1_inlet            6290.9546
+                       k1_outlet            3515.7593
+                        k2_inlet            3986.0864
+                       k2_outlet            6464.4468
+                        sa_inlet            6436.5684
+                       sa_outlet            3344.5393
+                        m2_inlet            3152.3145
+                       m2_outlet            1307.4956
+                ---------------- --------------------
+                             Net            3897.2068
+
+> /report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () pressure no
+
+           Area-Weighted Average
+                 Static Pressure             (pascal)
+-------------------------------- --------------------
+                        m1_inlet           -21.503147
+                       m1_outlet            298.59286
+                       vna_inlet            295.73779
+                      vna_outlet            816.02716
+                        k1_inlet            1044.6395
+                       k1_outlet            2101.8684
+                        k2_inlet            2332.6011
+                       k2_outlet            1437.3303
+                        sa_inlet            776.53748
+                       sa_outlet            1964.4124
+                        m2_inlet            2485.5012
+                       m2_outlet                 1175
+                ---------------- --------------------
+                             Net            1080.4944
+
+> /report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () z-velocity no
+
+           Area-Weighted Average
+                      Z Velocity                (m/s)
+-------------------------------- --------------------
+                        m1_inlet            4.4925814
+                       m1_outlet            8.1700659
+                       vna_inlet           -4.7996783
+                      vna_outlet           0.80162299
+                        k1_inlet           -14.892476
+                       k1_outlet            16.823095
+                        k2_inlet           -6.0917087
+                       k2_outlet            26.850756
+                        sa_inlet            43.351063
+                       sa_outlet            52.492786
+                        m2_inlet            21.982641
+                       m2_outlet             13.71211
+                ---------------- --------------------
+                             Net            13.713635
+
+> /report/surface-integrals/area-weighted-avg k1_blade k2_blade vna_blade sa_blade () y-plus no
+
+           Area-Weighted Average
+                      Wall Yplus                     
+-------------------------------- --------------------
+                        k1_blade            47.462582
+                        k2_blade            60.711117
+                       vna_blade            13.986082
+                        sa_blade            79.466499
+                ---------------- --------------------
+                             Net            49.757065
+
+> /report/forces/wall-moments no k1_blade k1_hub () 0 0 0 0 Please answer y[es] or n[o].
+0 Please answer y[es] or n[o].
+1 Please answer y[es] or n[o].
+no
+
+Moment Center: (0 0 0)
+zone name                                               pressure moment                                viscous moment                                  total moment                          pressure coefficient                           viscous coefficient                             total coefficient
+                                                                    n-m                                           n-m                                           n-m                                                                                                                                          
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+k1_blade                                   (-9.083168 6.4252 3.7175479)       (0.013786961 0.075904652 -0.0061992691)              (-9.0693811 6.5011046 3.7113486)              (-14.829662 10.490122 6.0694659)         (0.022509325 0.12392596 -0.010121256)              (-14.807153 10.614048 6.0593447)
+k1_hub                           (0.093972854 -11.239759 4.3689623e-05)        (-0.033128835 0.004162001 0.010916172)          (0.060844019 -11.235597 0.010959861)         (0.15342507 -18.350628 7.1329996e-05)       (-0.054087894 0.0067951036 0.017822321)          (0.099337174 -18.343833 0.017893651)
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+net                                   (-8.9891952 -4.8145595 3.7175916)       (-0.019341874 0.080066653 0.0047169025)              (-9.008537 -4.7344928 3.7223085)             (-14.676237 -7.8605052 6.0695373)         (-0.03157857 0.13072107 0.0077010653)             (-14.707816 -7.7297842 6.0772383)
+
+> /report/forces/wall-moments no k2_blade k2_hub () 0 0 0 0 Please answer y[es] or n[o].
+0 Please answer y[es] or n[o].
+1 Please answer y[es] or n[o].
+no
+
+Moment Center: (0 0 0)
+zone name                                               pressure moment                                viscous moment                                  total moment                          pressure coefficient                           viscous coefficient                             total coefficient
+                                                                    n-m                                           n-m                                           n-m                                                                                                                                          
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+k2_blade                                (10.422403 7.7317133 -4.034236)          (0.1530043 0.012646148 -0.055393167)              (10.575408 7.7443594 -4.0896291)              (17.016169 12.623205 -6.5865077)         (0.24980294 0.020646772 -0.090437823)              (17.265972 12.643852 -6.6769455)
+k2_hub                            (0.45004964 -30.372473 1.1366792e-05)       (0.075398698 -0.010157348 -0.021179946)           (0.52544834 -30.38263 -0.021168579)         (0.73477492 -49.587711 1.8558028e-05)        (0.12309992 -0.016583425 -0.034579504)          (0.85787484 -49.604294 -0.034560946)
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+net                                   (10.872453 -22.640759 -4.0342246)          (0.228403 0.0024888003 -0.076573113)             (11.100856 -22.638271 -4.1107977)             (17.750944 -36.964505 -6.5864891)         (0.37290286 0.0040633475 -0.12501733)             (18.123846 -36.960442 -6.7115064)
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 9. Save Case & Data
+
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /file/stop-transcript

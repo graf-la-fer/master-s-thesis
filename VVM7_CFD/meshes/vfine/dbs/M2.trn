@@ -1,0 +1,167 @@
+/ File opened for write Wed Dec 09 00:22:33 2026.
+ 
+*** LISTING "run_vfine_M2" FILES IN DIRECTORY:
+    .
+ 
+    run_vfine_M2.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ Subdomain 6 of 6: M2 (Motor M2 Housing + Rear Fairing + Outlet Duct)
+/ Units: meters (m), Rotation Axis: Z (0, 0, 1)
+/ Periodic sector: 1/8 (45 deg), stationary domain
+/ =============================================================================
+Command> solver select "FLUENT 5/6"
+/ === GEOMETRIC PARAMETERS (edit here to customize) ===
+Command> $D_casing   = 0.700
+Command> $R_casing   = 0.5 * $D_casing
+Command> $nu_hub     = 0.62
+Command> $R_hub      = $nu_hub * $R_casing
+Command> $R_axis     = 0.002
+Command> $z_in       = 1.080
+Command> $z_cyl_end  = 1.280
+Command> $z_out      = 1.700
+Command> $N_sec      = 8
+Command> $dtheta_deg = 360.0 / $N_sec
+/ === MESH & BOUNDARY LAYER PARAMETERS ===
+Command> $n_inlet    = 40
+Command> $n_shroud   = 86
+Command> $n_outlet   = 52
+Command> $n_axis     = 34
+Command> $n_hub_tail = 50
+Command> $n_hub_cyl  = 32
+Command> $n_theta    = 38
+Command> $bl_first   = 0.00035
+Command> $bl_growth  = 1.20
+Command> $bl_rows    = 8
+/ === 1. MERIDIONAL PROFILE GEOMETRY (XZ plane, y = 0) ===
+Command> $z_tail_ax = $z_cyl_end + sqrt($R_hub * $R_hub - $R_axis * $R_axis)
+Command> vertex create "v_hub_in"   coordinates $R_hub 0.0 $z_in
+Created vertex: v_hub_in
+Command> vertex create "v_shr_in"   coordinates $R_casing 0.0 $z_in
+Created vertex: v_shr_in
+Command> vertex create "v_shr_out"  coordinates $R_casing 0.0 $z_out
+Created vertex: v_shr_out
+Command> vertex create "v_ax_out"   coordinates $R_axis 0.0 $z_out
+Created vertex: v_ax_out
+Command> vertex create "v_tail"     coordinates $R_axis 0.0 $z_tail_ax
+Created vertex: v_tail
+Command> vertex create "v_hub_c"    coordinates $R_hub 0.0 $z_cyl_end
+Created vertex: v_hub_c
+Command> vertex create "v_tail_ctr" coordinates 0.0 0.0 $z_cyl_end
+Created vertex: v_tail_ctr
+Command> edge create "e_inlet"    straight "v_hub_in" "v_shr_in"
+Created edge: e_inlet
+Command> edge create "e_shroud"   straight "v_shr_in" "v_shr_out"
+Created edge: e_shroud
+Command> edge create "e_outlet"   straight "v_shr_out" "v_ax_out"
+Created edge: e_outlet
+Command> edge create "e_axis"     straight "v_ax_out" "v_tail"
+Created edge: e_axis
+Command> edge create "e_hub_tail" arc center2points "v_tail_ctr" "v_tail" "v_hub_c"
+Created edge: e_hub_tail
+Command> edge create "e_hub_cyl"  straight "v_hub_c" "v_hub_in"
+Created edge: e_hub_cyl
+Command> face create "f_per1" wireframe "e_inlet" "e_shroud" "e_outlet" "e_axis" "e_hub_tail" "e_hub_cyl" real
+Created face: f_per1
+/ === 2. REVOLVE TO 3D PERIODIC SECTOR ===
+Command> volume create "v_m2" revolve "f_per1" dangle $dtheta_deg vector 0 0 1 origin 0 0 0
+Created volume: v_m2
+/ Face mapping from revolve:
+/   f_per1 = periodic 1 (y = 0)
+/   face.5 = periodic 2 (theta = dtheta_deg)
+/   face.2 = inlet mixing plane (z = z_in)
+/   face.3 = cylindrical motor M2 hub wall
+/   face.6 = hemispherical rear fairing wall
+/   face.4 = cylindrical shroud wall
+/   face.7 = axis symmetry core (r = R_axis)
+/   face.8 = outlet (z = z_out)
+/ === 3. LINK PERIODIC FACES BEFORE MESHING ===
+Command> face link "f_per1" "face.5" edges "e_inlet" "edge.10" vertices "v_hub_in" "vertex.8" reverse periodic
+Linked vertex v_hub_in and vertex.8 for meshing
+Linked vertex v_shr_in and vertex.9 for meshing
+Linked edge e_inlet and edge.9 for meshing
+Linked vertex v_shr_out and vertex.13 for meshing
+Linked edge e_shroud and edge.12 for meshing
+Linked vertex v_ax_out and vertex.12 for meshing
+Linked edge e_outlet and edge.17 for meshing
+Linked vertex v_tail and vertex.11 for meshing
+Linked edge e_axis and edge.15 for meshing
+Linked vertex v_hub_c and vertex.10 for meshing
+Linked edge e_hub_tail and edge.13 for meshing
+Linked edge e_hub_cyl and edge.10 for meshing
+Linked face f_per1 and face.5 for meshing
+/ === 4. BOUNDARY LAYERS ON HUB (MOTOR+FAIRING) AND SHROUD ===
+Command> blayer create "bl_walls" uniform first $bl_first growth $bl_growth rows $bl_rows transition 1 trows 0 continuous wedge
+Created boundary layer: bl_walls
+Command> blayer attach "bl_walls" face "f_per1" "f_per1" "f_per1" edge "e_shroud" "e_hub_cyl" "e_hub_tail" add
+Attached boundary layer bl_walls to edge e_shroud of face f_per1, edge e_hub_tail of face f_per1 and edge e_hub_cyl of face f_per1 
+/ === 5. EDGE & SURFACE MESHING ===
+Command> edge mesh "e_inlet"    successive ratio1 1 intervals $n_inlet
+Mesh generated for edge e_inlet:   mesh edges = 40.
+Mesh copied to linked edge edge.9:   mesh edges = 40.
+Command> edge mesh "e_shroud"   successive ratio1 1 intervals $n_shroud
+Mesh generated for edge e_shroud:   mesh edges = 86.
+Mesh copied to linked edge edge.12:   mesh edges = 86.
+Command> edge mesh "e_outlet"   successive ratio1 1 intervals $n_outlet
+Mesh generated for edge e_outlet:   mesh edges = 52.
+Mesh copied to linked edge edge.17:   mesh edges = 52.
+Command> edge mesh "e_axis"     successive ratio1 1 intervals $n_axis
+Mesh generated for edge e_axis:   mesh edges = 34.
+Mesh copied to linked edge edge.15:   mesh edges = 34.
+Command> edge mesh "e_hub_tail" successive ratio1 1 intervals $n_hub_tail
+Mesh generated for edge e_hub_tail:   mesh edges = 50.
+Mesh copied to linked edge edge.13:   mesh edges = 50.
+Command> edge mesh "e_hub_cyl"  successive ratio1 1 intervals $n_hub_cyl
+Mesh generated for edge e_hub_cyl:   mesh edges = 32.
+Mesh copied to linked edge edge.10:   mesh edges = 32.
+/ Circumferential sweep edges
+Command> edge mesh "edge.7" "edge.8" "edge.11" "edge.14" "edge.16" "edge.18" successive ratio1 1 intervals $n_theta
+Mesh generated for edge edge.7:   mesh edges = 38.
+Mesh generated for edge edge.8:   mesh edges = 38.
+Mesh generated for edge edge.11:   mesh edges = 38.
+Mesh generated for edge edge.14:   mesh edges = 38.
+Mesh generated for edge edge.16:   mesh edges = 38.
+Mesh generated for edge edge.18:   mesh edges = 38.
+/ Mesh periodic source face f_per1 with Quad Pave (copies conformally to face.5!)
+Command> face mesh "f_per1" pave
+Mesh generated for face f_per1:   mesh faces = 3870.
+Mesh copied to linked face face.5:   mesh faces = 3870.
+/ === 6. VOLUME MESHING (100% HEXAHEDRAL COOPER SWEEP) ===
+Command> volume mesh "v_m2" cooper source "f_per1" "face.5"
+Mesh generated for volume v_m2:   mesh volumes = 147060.
+/ === 7. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+Command> physics create "m2_inlet"    btype "PRESSURE_INLET"  face "face.2"
+Created Boundary entity: m2_inlet
+Command> physics create "m2_outlet"   btype "PRESSURE_OUTLET" face "face.8"
+Created Boundary entity: m2_outlet
+Command> physics create "m2_shroud"   btype "WALL"            face "face.4"
+Created Boundary entity: m2_shroud
+Command> physics create "m2_hub"      btype "WALL"            face "face.3" "face.6"
+Created Boundary entity: m2_hub
+Command> physics create "m2_axis"     btype "SYMMETRY"        face "face.7"
+Created Boundary entity: m2_axis
+Command> physics create "m2_periodic" btype "PERIODIC"        face "f_per1" "face.5"
+Created Boundary entity: m2_periodic
+Command> physics create "fluid_m2"    ctype "FLUID"           volume "v_m2"
+Created Continuum entity: fluid_m2
+/ === 8. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+Command> export fluent5 "../M2.msh"
+Mesh was successfully written to ../M2.msh.
+Command> save name "../dbs/M2.dbs"
+Command> end
+/ File closed at Wed Dec 09 00:22:38 2026, 3.89 cpu second(s), 48869712 maximum memory.
+Total of 3.89 cpu second(s), 48869712 maximum memory.

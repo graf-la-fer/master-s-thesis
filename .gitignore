@@ -1,0 +1,20 @@
+# Gambit & Fluent temporary / lock / scratch files
+GAMBIT.*/
+default_id*
+*.lok
+cleanup-fluent-*
+~$*.docx
+
+# Large regenerable binary solver & mesh files (rebuilt from scripts/*.jou)
+*.cas
+*.dat
+*.msh
+*.dbs
+
+# Large raw ASCII field exports (plots are generated in results/*.png)
+VVM7_CFD/results/slices/*.txt
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+__pycache__/

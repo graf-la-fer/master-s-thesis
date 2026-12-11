@@ -1,0 +1,1945 @@
+
+
+> /file/read-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.cas"
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.cas"...
+   28080 hexahedral cells, zone  2, binary.
+   56628 hexahedral cells, zone 19, binary.
+   40976 hexahedral cells, zone 28, binary.
+   41522 hexahedral cells, zone 37, binary.
+   58084 hexahedral cells, zone 46, binary.
+   39984 hexahedral cells, zone 55, binary.
+    1170 quadrilateral periodic faces, zone  4, binary.
+     336 quadrilateral symmetry faces, zone  5, binary.
+    1200 quadrilateral wall faces, zone  6, binary.
+    1008 quadrilateral wall faces, zone  7, binary.
+     624 quadrilateral pressure-outlet faces, zone  8, binary.
+     816 quadrilateral pressure-inlet faces, zone  9, binary.
+   81078 quadrilateral interior faces, zone 11, binary.
+    1092 quadrilateral periodic faces, zone 12, binary.
+    2184 quadrilateral wall faces, zone 13, binary.
+    2178 quadrilateral wall faces, zone 14, binary.
+    2178 quadrilateral wall faces, zone 15, binary.
+     624 quadrilateral pressure-outlet faces, zone 16, binary.
+     624 quadrilateral pressure-inlet faces, zone 17, binary.
+  164898 quadrilateral interior faces, zone 18, binary.
+     936 quadrilateral periodic faces, zone 21, binary.
+    2080 quadrilateral wall faces, zone 22, binary.
+    1576 quadrilateral wall faces, zone 23, binary.
+    1576 quadrilateral wall faces, zone 24, binary.
+     624 quadrilateral pressure-outlet faces, zone 25, binary.
+     624 quadrilateral pressure-inlet faces, zone 26, binary.
+  118752 quadrilateral interior faces, zone 27, binary.
+     936 quadrilateral periodic faces, zone 30, binary.
+    2080 quadrilateral wall faces, zone 31, binary.
+    1597 quadrilateral wall faces, zone 32, binary.
+    1597 quadrilateral wall faces, zone 33, binary.
+     624 quadrilateral pressure-outlet faces, zone 34, binary.
+     624 quadrilateral pressure-inlet faces, zone 35, binary.
+  120369 quadrilateral interior faces, zone 36, binary.
+    1092 quadrilateral periodic faces, zone 39, binary.
+    2184 quadrilateral wall faces, zone 40, binary.
+    2234 quadrilateral wall faces, zone 41, binary.
+    2234 quadrilateral wall faces, zone 42, binary.
+     624 quadrilateral pressure-outlet faces, zone 43, binary.
+     624 quadrilateral pressure-inlet faces, zone 44, binary.
+  169210 quadrilateral interior faces, zone 45, binary.
+    1666 quadrilateral periodic faces, zone 48, binary.
+     528 quadrilateral symmetry faces, zone 49, binary.
+    1248 quadrilateral wall faces, zone 50, binary.
+    1344 quadrilateral wall faces, zone 51, binary.
+     816 quadrilateral pressure-outlet faces, zone 52, binary.
+     624 quadrilateral pressure-inlet faces, zone 53, binary.
+  116006 quadrilateral interior faces, zone 54, binary.
+    1170 quadrilateral shadow faces, zone  3, binary.
+    1092 quadrilateral shadow faces, zone 10, binary.
+     936 quadrilateral shadow faces, zone 20, binary.
+     936 quadrilateral shadow faces, zone 29, binary.
+    1092 quadrilateral shadow faces, zone 38, binary.
+    1666 quadrilateral shadow faces, zone 47, binary.
+    1170 shadow face pairs, binary. 
+    1092 shadow face pairs, binary. 
+     936 shadow face pairs, binary. 
+     936 shadow face pairs, binary. 
+    1092 shadow face pairs, binary. 
+    1666 shadow face pairs, binary. 
+  291427 nodes, binary.
+  291427 node flags, binary.
+      18 "m2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      18 "sa_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      18 "sa_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      18 "k2_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      18 "k2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      18 "k1_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      18 "k1_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      18 "vna_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      18 "vna_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      19 "m1_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+
+Building...
+     grid,
+     materials,
+     interface,
+     domains,
+	mixture
+     zones,
+	default-interior
+	m1_inlet
+	m1_outlet
+	m1_shroud
+	m1_hub
+	m1_axis
+	m1_periodic
+	default-interior.1
+	vna_inlet
+	vna_outlet
+	vna_hub
+	vna_shroud
+	vna_blade
+	vna_periodic
+	default-interior.1.1
+	k1_inlet
+	k1_outlet
+	k1_hub
+	k1_shroud
+	k1_blade
+	k1_periodic
+	default-interior.1.1.1
+	k2_inlet
+	k2_outlet
+	k2_hub
+	k2_shroud
+	k2_blade
+	k2_periodic
+	default-interior.1.1.1.1
+	sa_inlet
+	sa_outlet
+	sa_hub
+	sa_shroud
+	sa_blade
+	sa_periodic
+	default-interior.1.1.1.1.1
+	m2_inlet
+	m2_outlet
+	m2_shroud
+	m2_hub
+	m2_axis
+	m2_periodic
+	fluid_m1
+	fluid_vna
+	fluid_k1
+	fluid_k2
+	fluid_sa
+	fluid_m2
+     shell conduction zones,
+Done.
+
+Reading "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.dat"...
+Done.
+
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; Update outlet gauge static pressure
+/define/boundary-conditions/pressure-outlet m(m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+2_outlet no 0 no yes no no yes 5 10 yes no
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /define/mixing-planes/set/under-relaxation 0.35
+
+> /define/mixing-planes/set/fix-pressure-level yes
+
+> /solve/set/p-v-coupling 24
+
+> /solve/set/courant-number 3invalid command [courant-number]
+0
+
+> /solve/monitors/residual/convergence-criteria 1e-5 1e-5 1e-5 1e-5 1e-5 1e-5
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /solve/iterate 320
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   600 3.1209e-04 2.0479e-07 4.8574e-07 6.4650e-06 4.2553e-05 1.3225e-04  0:00:00  320
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   601 4.5601e-04 1.2337e-06 4.5489e-06 6.8422e-06 3.7045e-03 1.6251e-03  0:10:38  319
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   602 4.0775e-02 2.4049e-05 9.2137e-05 1.0376e-03 4.2053e-03 2.5410e-03  0:10:36  318
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   603 2.2758e-02 8.7970e-05 1.4498e-04 7.8824e-04 4.8900e-03 3.0368e-03  0:10:34  317
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   604 2.0570e-02 9.3915e-05 1.5325e-04 6.1672e-04 5.3544e-03 3.4645e-03  0:10:32  316
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   605 1.7010e-02 8.0830e-05 1.5257e-04 6.1205e-04 5.8612e-03 3.8663e-03  0:10:30  315
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   606 1.6217e-02 7.5179e-05 1.5388e-04 6.1519e-04 6.2384e-03 4.2664e-03  0:10:28  314
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   607 1.6906e-02 7.1196e-05 1.5446e-04 6.0965e-04 6.5107e-03 4.5990e-03  0:09:23  313
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   608 1.8056e-02 6.6910e-05 1.5042e-04 5.9585e-04 6.7649e-03 5.0199e-03  0:09:34  312
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   609 1.8365e-02 6.0700e-05 1.4285e-04 5.6678e-04 6.9831e-03 5.6083e-03  0:08:40  311
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   610 1.8005e-02 5.4725e-05 1.3497e-04 5.2709e-04 7.2062e-03 6.3358e-03  0:08:59  310
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   611 1.7120e-02 5.2778e-05 1.3408e-04 5.2535e-04 7.3877e-03 7.2381e-03  0:08:11  309
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   612 1.6014e-02 5.4699e-05 1.4024e-04 5.2290e-04 7.5580e-03 8.2347e-03  0:08:35  308
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   613 1.5492e-02 5.7363e-05 1.4919e-04 4.9928e-04 7.6811e-03 9.2336e-03  0:07:52  307
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   614 1.4475e-02 5.9841e-05 1.5671e-04 4.5500e-04 7.7765e-03 1.0226e-02  0:08:19  306
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   615 1.3153e-02 6.0915e-05 1.6296e-04 4.4282e-04 7.8703e-03 1.1500e-02  0:08:40  305
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   616 1.3480e-02 6.1068e-05 1.7167e-04 4.5162e-04 7.9557e-03 1.3286e-02  0:07:55  304
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   617 1.3438e-02 6.0884e-05 1.7987e-04 4.7984e-04 8.0632e-03 1.5463e-02  0:08:20  303
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   618 1.2915e-02 6.0384e-05 1.8441e-04 5.0039e-04 8.1591e-03 1.7179e-02  0:07:39  302
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   619 1.2137e-02 5.8668e-05 1.8266e-04 5.2123e-04 8.1741e-03 1.7271e-02  0:08:07  301
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   620 1.1761e-02 5.5778e-05 1.7490e-04 5.2245e-04 8.1164e-03 1.6682e-02  0:07:28  300
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   621 1.1344e-02 5.2646e-05 1.6368e-04 5.0924e-04 7.9841e-03 1.5721e-02  0:07:57  299
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   622 1.0858e-02 5.0085e-05 1.5022e-04 5.0598e-04 7.7966e-03 1.4474e-02  0:07:20  298
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   623 1.0696e-02 4.8383e-05 1.3909e-04 5.2360e-04 7.5821e-03 1.3096e-02  0:07:49  297
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   624 1.0844e-02 4.9431e-05 1.4020e-04 5.3656e-04 7.3511e-03 1.1949e-02  0:07:13  296
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   625 1.0982e-02 5.2064e-05 1.4679e-04 5.4174e-04 7.1641e-03 1.1022e-02  0:07:44  295
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   626 1.1220e-02 5.4845e-05 1.5172e-04 5.4608e-04 7.0591e-03 1.0779e-02  0:07:08  294
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   627 1.1618e-02 5.7168e-05 1.5436e-04 5.4571e-04 7.0157e-03 1.1132e-02  0:07:39  293
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   628 1.2085e-02 5.8422e-05 1.5468e-04 5.3856e-04 7.0350e-03 1.1674e-02  0:07:04  292
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   629 1.2554e-02 5.8471e-05 1.5222e-04 5.2725e-04 7.0756e-03 1.2222e-02  0:07:35  291
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   630 1.2989e-02 5.7253e-05 1.4733e-04 5.0652e-04 7.1151e-03 1.2686e-02  0:07:00  290
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   631 1.3215e-02 5.4618e-05 1.4025e-04 4.7359e-04 7.1310e-03 1.2930e-02  0:07:31  289
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   632 1.3062e-02 5.1128e-05 1.3195e-04 4.3156e-04 7.1186e-03 1.2995e-02  0:06:57  288
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   633 1.2621e-02 4.7255e-05 1.2213e-04 3.8066e-04 7.0939e-03 1.3021e-02  0:07:27  287
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   634 1.1920e-02 4.3448e-05 1.1203e-04 3.2422e-04 7.0741e-03 1.3153e-02  0:06:54  286
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   635 1.1046e-02 4.0670e-05 1.0420e-04 2.8977e-04 7.0688e-03 1.3445e-02  0:07:24  285
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   636 9.9792e-03 3.9423e-05 9.7745e-05 2.8490e-04 7.0608e-03 1.3723e-02  0:06:51  284
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   637 9.1367e-03 3.8393e-05 9.1916e-05 2.8085e-04 7.0205e-03 1.3901e-02  0:07:21  283
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   638 8.2533e-03 3.7405e-05 8.7845e-05 2.8505e-04 6.9891e-03 1.3956e-02  0:06:48  282
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   639 7.5319e-03 3.6825e-05 8.6236e-05 3.0564e-04 6.9761e-03 1.3983e-02  0:07:17  281
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   640 7.2469e-03 3.5828e-05 8.5339e-05 3.1544e-04 6.9533e-03 1.4021e-02  0:07:41  280
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   641 6.8627e-03 3.4479e-05 8.4597e-05 3.2008e-04 6.8810e-03 1.3962e-02  0:07:03  279
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   642 6.4105e-03 3.3065e-05 8.3307e-05 3.2784e-04 6.7796e-03 1.3915e-02  0:07:28  278
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   643 6.3831e-03 3.1881e-05 8.1814e-05 3.3284e-04 6.6783e-03 1.3735e-02  0:06:53  277
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   644 6.5524e-03 3.0857e-05 8.0084e-05 3.3409e-04 6.6310e-03 1.3254e-02  0:07:19  276
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   645 6.7040e-03 3.0051e-05 7.7655e-05 3.3725e-04 6.5683e-03 1.2452e-02  0:06:45  275
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   646 6.9074e-03 2.9907e-05 7.6484e-05 3.4183e-04 6.5212e-03 1.1489e-02  0:07:13  274
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   647 7.0918e-03 3.0066e-05 7.9546e-05 3.3772e-04 6.4858e-03 1.0616e-02  0:07:34  273
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   648 7.1582e-03 3.0404e-05 8.2994e-05 3.2592e-04 6.4662e-03 1.0131e-02  0:06:56  272
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   649 7.1662e-03 3.0920e-05 8.5857e-05 3.0902e-04 6.4693e-03 1.0159e-02  0:07:20  271
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   650 7.0620e-03 3.1209e-05 8.8329e-05 2.8812e-04 6.4946e-03 1.0299e-02  0:06:45  270
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   651 6.8305e-03 3.1225e-05 8.8775e-05 2.6369e-04 6.4100e-03 1.0503e-02  0:07:10  269
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   652 6.5012e-03 3.0719e-05 8.7974e-05 2.3955e-04 6.3567e-03 1.0881e-02  0:06:37  268
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   653 6.1801e-03 3.0079e-05 8.6285e-05 2.1594e-04 6.4407e-03 1.1011e-02  0:07:03  267
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 18 cells 
+   654 5.8034e-03 2.9245e-05 8.2988e-05 1.8974e-04 6.4556e-03 1.1103e-02  0:06:30  266
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   655 5.4425e-03 2.7999e-05 7.9737e-05 1.6383e-04 6.5082e-03 1.1381e-02  0:06:57  265
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   656 5.0159e-03 2.7155e-05 7.6151e-05 1.5210e-04 6.6937e-03 1.1491e-02  0:06:25  264
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   657 4.6757e-03 2.6510e-05 7.2444e-05 1.5290e-04 6.9156e-03 1.1452e-02  0:06:52  263
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 18 cells 
+   658 4.4118e-03 2.5703e-05 6.9556e-05 1.5666e-04 7.3299e-03 1.1424e-02  0:06:21  262
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 18 cells 
+   659 4.1175e-03 2.4375e-05 6.6004e-05 1.5621e-04 7.3868e-03 1.1320e-02  0:06:48  261
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   660 3.8727e-03 2.3050e-05 6.2228e-05 1.5630e-04 7.5801e-03 1.1194e-02  0:07:09  260
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   661 3.5986e-03 2.1505e-05 5.7454e-05 1.5209e-04 7.2888e-03 1.0952e-02  0:06:34  259
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   662 3.3821e-03 1.9785e-05 5.2307e-05 1.5343e-04 7.1083e-03 1.0839e-02  0:06:57  258
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   663 3.3101e-03 1.8392e-05 4.7683e-05 1.5388e-04 6.8948e-03 1.0658e-02  0:06:24  257
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   664 3.2731e-03 1.6971e-05 4.4912e-05 1.5534e-04 6.8899e-03 1.0203e-02  0:06:48  256
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   665 3.3030e-03 1.6329e-05 4.6324e-05 1.5637e-04 7.0794e-03 9.6923e-03  0:06:16  255
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   666 3.3203e-03 1.5906e-05 4.8084e-05 1.5508e-04 6.8184e-03 9.7087e-03  0:06:41  254
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   667 3.3606e-03 1.5417e-05 4.8083e-05 1.4897e-04 6.5963e-03 9.5252e-03  0:06:10  253
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   668 3.3595e-03 1.4826e-05 4.7202e-05 1.3913e-04 6.1473e-03 8.8707e-03  0:06:36  252
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   669 3.3266e-03 1.4439e-05 4.6752e-05 1.2826e-04 5.7024e-03 8.1698e-03  0:06:06  251
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   670 3.2474e-03 1.4182e-05 4.6012e-05 1.1699e-04 5.5418e-03 7.8121e-03  0:06:31  250
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   671 3.1245e-03 1.3832e-05 4.5042e-05 1.0599e-04 5.5385e-03 7.6097e-03  0:06:51  249
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   672 2.9957e-03 1.3402e-05 4.3637e-05 9.4403e-05 5.7274e-03 7.5287e-03  0:06:17  248
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   673 2.8888e-03 1.3138e-05 4.2080e-05 8.3483e-05 5.6225e-03 7.4653e-03  0:05:50  247
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   674 2.7348e-03 1.2890e-05 4.0238e-05 7.7710e-05 5.7157e-03 7.2310e-03  0:06:17  246
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   675 2.6218e-03 1.2562e-05 3.8250e-05 7.5451e-05 5.3424e-03 7.3143e-03  0:05:50  245
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   676 2.5387e-03 1.2186e-05 3.6407e-05 7.4347e-05 5.0104e-03 7.2765e-03  0:06:16  244
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   677 2.4187e-03 1.1588e-05 3.4734e-05 7.3833e-05 4.8801e-03 6.9458e-03  0:05:48  243
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   678 2.2801e-03 1.0980e-05 3.3092e-05 7.2589e-05 4.7862e-03 6.7105e-03  0:06:14  242
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   679 2.1268e-03 1.0424e-05 3.1318e-05 7.0604e-05 4.7251e-03 6.5887e-03  0:06:35  241
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   680 1.9720e-03 9.9419e-06 2.9223e-05 6.8968e-05 4.6383e-03 6.5206e-03  0:06:02  240
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   681 1.8379e-03 9.4870e-06 2.7609e-05 6.8719e-05 4.4935e-03 6.4551e-03  0:06:24  239
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   682 1.7493e-03 9.0604e-06 2.6125e-05 6.8640e-05 4.3556e-03 6.3441e-03  0:05:54  238
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   683 1.6861e-03 8.6740e-06 2.5004e-05 6.7993e-05 4.2227e-03 6.2547e-03  0:06:17  237
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   684 1.6193e-03 8.4624e-06 2.5081e-05 6.7045e-05 4.1362e-03 6.2238e-03  0:05:47  236
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   685 1.5573e-03 8.4389e-06 2.5825e-05 6.5078e-05 4.0460e-03 6.2103e-03  0:06:11  235
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   686 1.5247e-03 8.4366e-06 2.6298e-05 6.2358e-05 3.9631e-03 6.3171e-03  0:05:42  234
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   687 1.4821e-03 8.4333e-06 2.6607e-05 5.9022e-05 3.8811e-03 6.4733e-03  0:06:06  233
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   688 1.4253e-03 8.5373e-06 2.6672e-05 5.5886e-05 3.8036e-03 6.5914e-03  0:05:38  232
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   689 1.3722e-03 8.6883e-06 2.6544e-05 5.2707e-05 3.7381e-03 6.7284e-03  0:06:01  231
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   690 1.3306e-03 8.7965e-06 2.6315e-05 4.9687e-05 3.7424e-03 6.9589e-03  0:05:34  230
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   691 1.3169e-03 8.8821e-06 2.6330e-05 4.7357e-05 3.8250e-03 7.2202e-03  0:05:58  229
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   692 1.3080e-03 8.9199e-06 2.5794e-05 4.5507e-05 3.6743e-03 7.3787e-03  0:05:30  228
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   693 1.3044e-03 8.9443e-06 2.5135e-05 4.3859e-05 3.5796e-03 7.4510e-03  0:05:54  227
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   694 1.3029e-03 8.9125e-06 2.4544e-05 4.3368e-05 3.4840e-03 7.4131e-03  0:05:27  226
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   695 1.2920e-03 8.7590e-06 2.3807e-05 4.3286e-05 3.3672e-03 7.5034e-03  0:05:51  225
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   696 1.2853e-03 8.5473e-06 2.3068e-05 4.3702e-05 3.2982e-03 7.5562e-03  0:05:24  224
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   697 1.2846e-03 8.2797e-06 2.2227e-05 4.4198e-05 3.1994e-03 7.4714e-03  0:05:47  223
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   698 1.3043e-03 7.9105e-06 2.1255e-05 4.4423e-05 3.0832e-03 7.5179e-03  0:05:21  222
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   699 1.3440e-03 7.5346e-06 2.0229e-05 4.4861e-05 2.9909e-03 7.5367e-03  0:05:44  221
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   700 1.4045e-03 7.1728e-06 1.9138e-05 4.5610e-05 2.8978e-03 7.4656e-03  0:06:02  220
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   701 1.4729e-03 6.8518e-06 1.8132e-05 4.5998e-05 2.8062e-03 7.3395e-03  0:05:32  219
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   702 1.5450e-03 6.4860e-06 1.7161e-05 4.7015e-05 2.7289e-03 7.1471e-03  0:05:08  218
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   703 1.6103e-03 6.2119e-06 1.6494e-05 4.8214e-05 2.6626e-03 6.9733e-03  0:05:32  217
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   704 1.6717e-03 5.9896e-06 1.6026e-05 4.9318e-05 2.5978e-03 6.8179e-03  0:05:08  216
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   705 1.7298e-03 5.8204e-06 1.5632e-05 5.0299e-05 2.5428e-03 6.6238e-03  0:05:31  215
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   706 1.7933e-03 5.7730e-06 1.5450e-05 5.1743e-05 2.5601e-03 6.4899e-03  0:05:06  214
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   707 1.8555e-03 5.8230e-06 1.5734e-05 5.3821e-05 2.6855e-03 6.4711e-03  0:05:29  213
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   708 1.9226e-03 5.8614e-06 1.5678e-05 5.6211e-05 2.6176e-03 6.6166e-03  0:05:04  212
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   709 1.9795e-03 5.8473e-06 1.5500e-05 5.8525e-05 2.7553e-03 6.7736e-03  0:05:27  211
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   710 2.0284e-03 5.8526e-06 1.5547e-05 6.0845e-05 2.9062e-03 6.9635e-03  0:05:02  210
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   711 2.0719e-03 5.7364e-06 1.5448e-05 6.1949e-05 2.7680e-03 7.1260e-03  0:05:24  209
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   712 2.1053e-03 5.7746e-06 1.5336e-05 6.2551e-05 2.7249e-03 7.5313e-03  0:05:00  208
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   713 2.1258e-03 5.7642e-06 1.5036e-05 6.3332e-05 2.6932e-03 7.5664e-03  0:05:21  207
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   714 2.1321e-03 5.7526e-06 1.4795e-05 6.3513e-05 2.7411e-03 7.5811e-03  0:05:38  206
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   715 2.1335e-03 5.8738e-06 1.5599e-05 6.3640e-05 2.9364e-03 7.6271e-03  0:05:10  205
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   716 2.1368e-03 6.1119e-06 1.7639e-05 6.4171e-05 3.2049e-03 7.8089e-03  0:04:48  204
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   717 2.1451e-03 6.5479e-06 1.9874e-05 6.4986e-05 3.4418e-03 8.0870e-03  0:05:10  203
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   718 2.1525e-03 6.9244e-06 2.1146e-05 6.5998e-05 3.6162e-03 8.5257e-03  0:04:47  202
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   719 2.1582e-03 7.1578e-06 2.3039e-05 6.3953e-05 3.8195e-03 9.0990e-03  0:05:09  201
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   720 2.1620e-03 7.4357e-06 2.4192e-05 6.3140e-05 4.2811e-03 9.4373e-03  0:05:26  200
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   721 2.1605e-03 7.7089e-06 2.5136e-05 6.4643e-05 4.7180e-03 1.0206e-02  0:04:59  199
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   722 2.1572e-03 8.1143e-06 2.6483e-05 6.5830e-05 5.5164e-03 1.0867e-02  0:05:18  198
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   723 2.1412e-03 8.2930e-06 2.7769e-05 6.5044e-05 5.8440e-03 1.1260e-02  0:04:52  197
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   724 2.1255e-03 8.3248e-06 2.8024e-05 6.4436e-05 5.2176e-03 1.1089e-02  0:05:11  196
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   725 2.1016e-03 8.2620e-06 2.7189e-05 6.3800e-05 5.1413e-03 1.0565e-02  0:04:46  195
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   726 2.0610e-03 8.0564e-06 2.6679e-05 6.2411e-05 4.5685e-03 9.8097e-03  0:05:06  194
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   727 2.0096e-03 8.0742e-06 2.6124e-05 6.1930e-05 3.9776e-03 9.1304e-03  0:04:42  193
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   728 1.9536e-03 8.2947e-06 2.5614e-05 6.5623e-05 3.7954e-03 8.4158e-03  0:05:01  192
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 15 cells 
+   729 1.8969e-03 8.1918e-06 2.5738e-05 6.7264e-05 3.7362e-03 7.7597e-03  0:04:38  191
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 16 cells 
+   730 1.8389e-03 8.2107e-06 2.5951e-05 6.8833e-05 3.8563e-03 7.1230e-03  0:04:57  190
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   731 1.7856e-03 8.2969e-06 2.5660e-05 7.0012e-05 4.1572e-03 6.7058e-03  0:04:34  189
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   732 1.7324e-03 8.2738e-06 2.5406e-05 7.1128e-05 4.3409e-03 6.6136e-03  0:04:53  188
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   733 1.6814e-03 8.1605e-06 2.5212e-05 6.9904e-05 4.2990e-03 6.4332e-03  0:04:31  187
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   734 1.6350e-03 8.0391e-06 2.4213e-05 6.7656e-05 4.1459e-03 6.1690e-03  0:04:50  186
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   735 1.5864e-03 7.9743e-06 2.3795e-05 6.6389e-05 3.9672e-03 6.0994e-03  0:04:28  185
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   736 1.5450e-03 7.7327e-06 2.3038e-05 6.3768e-05 3.7488e-03 6.0464e-03  0:04:47  184
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   737 1.5035e-03 7.4749e-06 2.2671e-05 6.2033e-05 3.5666e-03 6.0769e-03  0:04:25  183
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   738 1.4685e-03 7.3748e-06 2.2445e-05 5.9820e-05 3.4113e-03 6.0180e-03  0:04:43  182
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   739 1.4318e-03 7.2594e-06 2.1925e-05 5.9577e-05 3.2975e-03 6.0183e-03  0:04:22  181
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   740 1.3930e-03 6.9238e-06 2.1117e-05 5.6668e-05 3.2321e-03 5.9390e-03  0:04:40  180
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   741 1.3543e-03 6.7580e-06 2.0487e-05 5.4261e-05 3.1798e-03 5.7216e-03  0:04:19  179
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   742 1.3192e-03 6.7023e-06 1.9531e-05 5.2090e-05 3.0904e-03 5.4643e-03  0:04:37  178
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   743 1.2851e-03 6.6072e-06 1.9236e-05 5.0691e-05 2.9889e-03 5.2012e-03  0:04:16  177
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   744 1.2568e-03 6.5529e-06 1.9033e-05 4.9093e-05 3.0461e-03 4.9714e-03  0:04:34  176
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   745 1.2263e-03 6.3499e-06 1.8949e-05 4.6197e-05 3.0610e-03 4.7843e-03  0:04:13  175
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   746 1.1967e-03 6.3387e-06 1.8510e-05 4.4741e-05 3.1222e-03 4.6447e-03  0:04:31  174
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   747 1.1691e-03 6.3129e-06 1.8249e-05 4.3602e-05 3.1538e-03 4.6078e-03  0:04:10  173
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 14 cells 
+   748 1.1399e-03 6.1307e-06 1.7541e-05 4.0425e-05 3.1099e-03 4.7084e-03  0:04:28  172
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   749 1.1122e-03 6.0601e-06 1.6907e-05 3.8996e-05 3.1242e-03 4.9262e-03  0:04:07  171
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   750 1.0844e-03 5.7958e-06 1.6487e-05 3.7293e-05 3.1674e-03 5.2012e-03  0:04:24  170
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   751 1.0584e-03 5.5250e-06 1.6313e-05 3.5152e-05 3.1923e-03 5.5658e-03  0:04:04  169
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   752 1.0315e-03 5.3272e-06 1.6275e-05 3.3705e-05 3.2466e-03 5.9774e-03  0:04:21  168
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   753 1.0051e-03 5.2392e-06 1.6137e-05 3.2570e-05 3.2945e-03 6.4102e-03  0:04:01  167
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   754 9.8363e-04 5.2763e-06 1.6014e-05 3.1901e-05 3.2775e-03 6.7100e-03  0:04:18  166
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   755 9.6613e-04 5.3824e-06 1.6183e-05 3.0780e-05 3.3141e-03 6.9885e-03  0:03:58  165
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   756 9.4690e-04 5.3904e-06 1.5689e-05 3.0151e-05 3.3119e-03 7.2573e-03  0:04:15  164
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   757 9.2480e-04 5.2637e-06 1.5538e-05 2.9305e-05 3.3285e-03 7.5129e-03  0:03:55  163
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   758 9.0422e-04 5.1891e-06 1.5785e-05 2.8550e-05 3.3378e-03 7.6887e-03  0:04:12  162
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   759 8.8542e-04 5.1188e-06 1.6037e-05 2.7724e-05 3.3178e-03 7.8200e-03  0:04:25  161
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   760 8.6693e-04 5.0160e-06 1.5862e-05 2.7211e-05 3.2617e-03 7.8852e-03  0:04:02  160
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   761 8.4836e-04 4.9731e-06 1.5787e-05 2.6467e-05 3.2379e-03 7.8968e-03  0:04:16  159
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   762 8.3199e-04 5.0064e-06 1.5972e-05 2.6308e-05 3.2715e-03 7.8174e-03  0:03:55  158
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   763 8.1691e-04 5.1109e-06 1.6270e-05 2.7178e-05 3.3878e-03 7.7644e-03  0:04:10  157
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   764 8.0403e-04 5.2707e-06 1.6345e-05 2.7794e-05 3.4613e-03 7.8046e-03  0:03:50  156
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   765 7.9391e-04 5.3986e-06 1.6750e-05 2.7420e-05 3.4385e-03 7.9566e-03  0:03:34  155
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   766 7.8477e-04 5.4435e-06 1.6572e-05 2.6358e-05 3.2980e-03 7.8196e-03  0:03:51  154
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   767 7.7044e-04 5.3454e-06 1.6142e-05 2.5394e-05 3.1201e-03 7.8469e-03  0:03:35  153
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   768 7.5919e-04 5.1966e-06 1.6058e-05 2.5249e-05 2.9538e-03 7.5622e-03  0:03:21  152
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   769 7.4222e-04 5.1933e-06 1.5971e-05 2.6378e-05 2.8332e-03 7.1983e-03  0:03:40  151
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   770 7.2198e-04 4.9541e-06 1.4900e-05 2.5398e-05 2.7538e-03 6.8532e-03  0:03:25  150
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   771 6.9734e-04 4.7658e-06 1.4228e-05 2.3816e-05 2.5975e-03 6.3948e-03  0:03:13  149
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   772 6.8038e-04 4.5806e-06 1.3638e-05 2.2478e-05 2.4469e-03 6.1937e-03  0:03:03  148
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   773 6.6630e-04 4.4111e-06 1.3193e-05 2.1625e-05 2.3347e-03 5.9575e-03  0:03:24  147
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   774 6.5466e-04 4.2261e-06 1.2530e-05 2.0673e-05 2.2463e-03 5.6549e-03  0:03:11  146
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   775 6.4289e-04 4.0681e-06 1.1914e-05 2.0097e-05 2.1493e-03 5.3862e-03  0:03:30  145
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   776 6.3760e-04 3.9297e-06 1.1576e-05 1.9478e-05 2.0244e-03 5.0606e-03  0:03:16  144
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   777 6.3350e-04 3.7594e-06 1.1260e-05 1.8631e-05 1.9155e-03 4.7402e-03  0:03:33  143
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   778 6.2667e-04 3.5944e-06 1.0777e-05 1.7764e-05 1.8459e-03 4.5631e-03  0:03:17  142
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   779 6.1788e-04 3.4509e-06 1.0461e-05 1.7317e-05 1.8950e-03 4.5414e-03  0:03:33  141
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   780 6.1681e-04 3.3427e-06 1.0600e-05 1.7477e-05 2.0435e-03 4.7064e-03  0:03:45  140
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   781 6.2496e-04 3.3200e-06 1.0963e-05 1.8022e-05 2.3795e-03 4.8515e-03  0:03:55  139
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   782 6.4579e-04 3.5017e-06 1.1668e-05 1.9414e-05 2.6065e-03 4.8500e-03  0:03:34  138
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   783 6.6762e-04 3.9019e-06 1.2675e-05 1.9668e-05 2.6275e-03 5.0752e-03  0:03:45  137
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   784 6.8249e-04 4.1352e-06 1.2490e-05 2.1076e-05 2.4346e-03 5.2610e-03  0:03:53  136
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   785 6.8615e-04 4.2339e-06 1.2322e-05 2.2720e-05 2.2593e-03 5.5330e-03  0:03:32  135
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   786 6.8783e-04 4.3730e-06 1.2728e-05 2.3384e-05 2.4105e-03 5.7088e-03  0:03:42  134
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   787 6.9152e-04 4.4398e-06 1.3634e-05 2.6339e-05 2.6932e-03 5.8167e-03  0:03:49  133
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   788 7.0193e-04 4.4829e-06 1.4003e-05 2.5780e-05 2.8904e-03 6.0165e-03  0:03:55  132
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   789 7.1639e-04 4.6143e-06 1.4843e-05 2.5771e-05 3.0150e-03 6.1871e-03  0:03:33  131
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   790 7.3065e-04 4.7303e-06 1.5319e-05 2.5973e-05 3.0917e-03 6.2477e-03  0:03:41  130
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   791 7.3699e-04 4.8181e-06 1.5438e-05 2.6376e-05 3.2993e-03 6.2233e-03  0:03:47  129
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   792 7.3725e-04 4.9190e-06 1.5921e-05 2.6836e-05 3.2636e-03 6.1713e-03  0:03:26  128
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   793 7.3655e-04 4.8676e-06 1.5873e-05 2.6776e-05 3.1464e-03 6.1124e-03  0:03:34  127
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   794 7.4113e-04 4.8580e-06 1.5585e-05 2.7012e-05 3.0606e-03 6.0361e-03  0:03:40  126
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   795 7.4709e-04 5.0576e-06 1.6347e-05 2.8518e-05 3.0529e-03 6.0755e-03  0:03:20  125
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   796 7.5732e-04 5.2283e-06 1.7056e-05 2.9715e-05 3.1309e-03 6.2000e-03  0:03:28  124
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   797 7.5973e-04 5.2684e-06 1.7126e-05 3.0616e-05 3.1729e-03 6.2681e-03  0:03:34  123
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   798 7.6119e-04 5.2994e-06 1.6828e-05 3.1416e-05 3.1406e-03 6.3521e-03  0:03:39  122
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   799 7.6450e-04 5.0841e-06 1.6813e-05 3.1394e-05 3.1066e-03 6.3276e-03  0:03:42  121
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   800 7.6831e-04 5.2361e-06 1.7273e-05 3.2176e-05 3.1597e-03 6.2524e-03  0:03:20  120
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   801 7.7033e-04 5.2975e-06 1.7429e-05 3.3105e-05 3.2634e-03 6.1008e-03  0:03:26  119
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   802 7.7449e-04 5.3502e-06 1.6685e-05 3.3216e-05 3.1814e-03 6.0313e-03  0:03:07  118
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   803 7.8034e-04 5.2215e-06 1.6465e-05 3.1984e-05 3.0585e-03 5.9028e-03  0:03:15  117
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   804 7.8023e-04 5.0085e-06 1.6845e-05 3.2157e-05 3.1179e-03 5.8614e-03  0:02:58  116
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   805 7.8496e-04 4.7825e-06 1.5457e-05 3.0127e-05 3.0158e-03 5.8909e-03  0:03:07  115
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   806 7.9160e-04 4.9075e-06 1.5383e-05 3.1543e-05 3.0769e-03 5.9294e-03  0:03:14  114
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   807 7.9574e-04 5.2277e-06 1.5663e-05 3.5427e-05 3.2161e-03 5.9374e-03  0:02:57  113
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   808 8.0598e-04 5.3526e-06 1.5797e-05 3.6715e-05 3.3975e-03 5.9895e-03  0:02:42  112
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   809 8.1231e-04 5.4163e-06 1.6072e-05 3.6968e-05 3.6201e-03 6.1395e-03  0:02:53  111
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 11 cells 
+   810 8.2578e-04 5.4246e-06 1.6393e-05 3.7336e-05 3.5418e-03 6.2701e-03  0:02:39  110
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   811 8.4226e-04 5.7735e-06 1.7597e-05 3.9371e-05 3.7902e-03 6.4179e-03  0:02:28  109
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 13 cells 
+   812 8.6585e-04 6.0710e-06 1.7974e-05 3.8607e-05 3.9677e-03 6.7442e-03  0:02:19  108
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 12 cells 
+   813 8.8354e-04 6.1379e-06 1.7814e-05 3.8638e-05 4.1675e-03 6.9392e-03  0:02:33  107
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   814 8.9345e-04 5.7252e-06 1.8207e-05 3.6480e-05 3.8397e-03 6.8696e-03  0:02:22  106
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   815 8.9408e-04 5.4784e-06 1.7498e-05 3.3652e-05 3.5759e-03 6.8746e-03  0:02:14  105
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   816 8.9525e-04 5.3138e-06 1.7020e-05 3.1853e-05 3.4716e-03 6.8403e-03  0:02:07  104
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   817 8.9268e-04 5.2836e-06 1.6683e-05 3.1002e-05 3.3706e-03 6.7727e-03  0:02:22  103
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   818 8.9344e-04 5.2150e-06 1.6215e-05 3.0008e-05 3.3688e-03 6.6930e-03  0:02:13  102
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   819 8.9367e-04 5.2811e-06 1.6656e-05 3.0064e-05 3.3081e-03 6.5800e-03  0:02:05  101
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   820 8.9875e-04 5.3245e-06 1.6636e-05 3.0642e-05 3.1884e-03 6.5012e-03  0:01:59  100
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   821 8.9777e-04 5.3217e-06 1.6455e-05 3.0973e-05 3.0288e-03 6.5377e-03  0:02:14   99
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   822 9.0040e-04 5.2972e-06 1.6618e-05 2.9614e-05 3.0781e-03 6.5321e-03  0:02:06   98
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   823 9.0919e-04 5.3541e-06 1.6770e-05 3.0178e-05 3.1140e-03 6.4943e-03  0:01:59   97
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   824 9.2492e-04 5.5002e-06 1.6745e-05 3.1362e-05 3.1387e-03 6.2144e-03  0:02:13   96
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   825 9.3308e-04 5.5905e-06 1.6440e-05 3.2037e-05 3.0988e-03 5.7539e-03  0:02:04   95
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   826 9.5082e-04 5.4821e-06 1.6189e-05 3.1024e-05 2.9528e-03 5.6314e-03  0:02:16   94
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   827 9.4481e-04 5.3392e-06 1.5298e-05 3.0413e-05 2.7836e-03 5.3395e-03  0:02:06   93
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   828 9.3488e-04 5.0854e-06 1.4808e-05 2.9077e-05 2.7011e-03 5.0865e-03  0:01:58   92
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   829 9.2564e-04 4.8377e-06 1.5094e-05 2.7621e-05 2.6555e-03 4.9174e-03  0:02:10   91
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   830 9.1666e-04 4.6959e-06 1.4858e-05 2.8349e-05 2.6327e-03 4.7657e-03  0:02:01   90
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   831 9.2687e-04 4.5033e-06 1.3864e-05 2.9022e-05 2.7068e-03 4.6060e-03  0:02:11   89
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   832 9.2383e-04 4.2553e-06 1.3254e-05 2.7712e-05 2.7026e-03 4.5310e-03  0:02:01   88
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   833 9.2422e-04 4.0865e-06 1.2647e-05 2.6559e-05 2.6545e-03 4.5186e-03  0:02:11   87
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   834 9.2706e-04 3.9535e-06 1.2185e-05 2.5722e-05 2.6142e-03 4.6205e-03  0:02:01   86
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   835 9.2794e-04 3.8520e-06 1.1989e-05 2.5336e-05 2.5878e-03 4.7635e-03  0:01:52   85
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   836 9.3278e-04 3.7379e-06 1.1865e-05 2.4768e-05 2.5729e-03 4.8985e-03  0:02:02   84
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   837 9.3597e-04 3.6210e-06 1.1681e-05 2.4427e-05 2.5618e-03 5.0014e-03  0:01:53   83
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   838 9.3821e-04 3.5590e-06 1.1589e-05 2.4174e-05 2.5586e-03 5.0586e-03  0:02:02   82
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   839 9.3846e-04 3.5155e-06 1.1500e-05 2.4054e-05 2.5638e-03 5.0956e-03  0:01:53   81
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   840 9.3943e-04 3.5056e-06 1.1520e-05 2.4067e-05 2.5710e-03 5.2038e-03  0:02:01   80
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   841 9.3914e-04 3.5048e-06 1.1598e-05 2.3968e-05 2.5733e-03 5.3915e-03  0:01:52   79
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   842 9.4025e-04 3.5480e-06 1.1817e-05 2.3915e-05 2.5852e-03 5.6730e-03  0:01:59   78
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   843 9.4120e-04 3.6242e-06 1.2086e-05 2.3933e-05 2.5914e-03 5.9569e-03  0:01:50   77
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   844 9.4276e-04 3.7249e-06 1.2337e-05 2.4134e-05 2.5976e-03 6.1860e-03  0:01:42   76
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   845 9.4222e-04 3.8382e-06 1.2465e-05 2.4325e-05 2.5966e-03 6.3669e-03  0:01:50   75
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   846 9.4015e-04 3.9307e-06 1.2600e-05 2.4490e-05 2.5714e-03 6.5226e-03  0:01:57   74
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   847 9.3672e-04 3.9649e-06 1.2667e-05 2.4423e-05 2.5377e-03 6.6595e-03  0:01:47   73
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   848 9.3478e-04 3.9615e-06 1.2730e-05 2.4322e-05 2.5070e-03 6.7448e-03  0:01:53   72
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   849 9.3010e-04 3.9508e-06 1.2848e-05 2.4374e-05 2.5097e-03 6.9600e-03  0:01:43   71
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   850 9.2721e-04 4.0091e-06 1.3050e-05 2.5014e-05 2.5869e-03 7.2320e-03  0:01:50   70
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   851 9.2819e-04 4.0798e-06 1.2929e-05 2.5479e-05 2.5023e-03 7.4496e-03  0:01:40   69
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   852 9.3286e-04 4.0883e-06 1.3325e-05 2.4672e-05 2.4756e-03 7.4403e-03  0:01:46   68
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   853 9.2981e-04 4.1330e-06 1.3320e-05 2.4458e-05 2.5077e-03 7.4284e-03  0:01:37   67
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   854 9.2347e-04 4.1928e-06 1.3492e-05 2.4478e-05 2.6485e-03 7.4778e-03  0:01:30   66
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   855 9.1848e-04 4.3025e-06 1.4605e-05 2.5266e-05 2.9738e-03 7.8413e-03  0:01:37   65
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   856 9.1721e-04 4.5328e-06 1.5818e-05 2.6855e-05 3.1771e-03 7.9995e-03  0:01:29   64
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   857 9.1584e-04 4.7347e-06 1.5642e-05 2.7969e-05 3.2655e-03 7.9174e-03  0:01:35   63
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   858 9.0725e-04 4.8902e-06 1.5458e-05 2.8805e-05 3.1190e-03 7.7274e-03  0:01:27   62
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   859 8.9069e-04 4.9717e-06 1.5754e-05 2.8207e-05 2.8596e-03 7.4828e-03  0:01:33   61
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   860 8.7426e-04 5.0144e-06 1.5013e-05 2.8266e-05 2.8010e-03 7.1097e-03  0:01:25   60
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   861 8.5376e-04 5.0189e-06 1.4565e-05 2.8627e-05 2.7476e-03 6.5575e-03  0:01:19   59
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   862 8.3204e-04 5.0880e-06 1.4827e-05 2.8891e-05 2.5700e-03 6.4535e-03  0:01:25   58
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   863 8.0266e-04 4.9728e-06 1.4612e-05 2.8927e-05 2.6037e-03 6.5309e-03  0:01:18   57
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   864 7.7299e-04 4.8953e-06 1.4230e-05 2.9203e-05 2.5648e-03 6.4232e-03  0:01:24   56
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   865 7.4477e-04 4.7714e-06 1.3961e-05 2.8506e-05 2.5527e-03 6.1624e-03  0:01:17   55
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   866 7.1554e-04 4.5636e-06 1.2951e-05 2.7551e-05 2.4670e-03 5.8112e-03  0:01:22   54
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   867 6.8635e-04 4.4294e-06 1.2611e-05 2.7288e-05 2.4651e-03 5.4023e-03  0:01:15   53
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   868 6.6075e-04 4.3822e-06 1.2834e-05 2.6446e-05 2.2710e-03 5.0426e-03  0:01:20   52
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   869 6.3599e-04 4.2861e-06 1.2152e-05 2.7192e-05 2.2090e-03 4.8228e-03  0:01:13   51
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   870 6.1743e-04 4.1185e-06 1.2458e-05 2.6218e-05 2.3031e-03 4.5769e-03  0:01:17   50
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   871 6.0545e-04 4.0232e-06 1.2678e-05 2.5607e-05 2.3555e-03 4.4610e-03  0:01:10   49
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   872 5.9529e-04 3.8638e-06 1.2363e-05 2.5335e-05 2.3011e-03 4.4512e-03  0:01:14   48
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   873 5.8612e-04 3.8542e-06 1.2349e-05 2.4731e-05 2.3349e-03 4.4321e-03  0:01:08   47
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   874 5.7937e-04 4.0576e-06 1.3170e-05 2.5540e-05 2.4239e-03 4.3457e-03  0:01:11   46
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   875 5.7710e-04 4.3630e-06 1.4006e-05 2.7564e-05 2.6274e-03 4.3325e-03  0:01:05   45
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   876 5.7974e-04 4.4987e-06 1.4392e-05 2.8683e-05 2.7640e-03 4.3591e-03  0:00:59   44
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   877 5.7833e-04 4.4473e-06 1.4251e-05 2.7205e-05 2.6491e-03 4.4133e-03  0:01:04   43
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   878 5.7330e-04 4.2852e-06 1.3842e-05 2.5684e-05 2.5048e-03 4.3943e-03  0:00:58   42
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   879 5.6706e-04 4.2224e-06 1.3805e-05 2.3924e-05 2.4555e-03 4.3576e-03  0:01:02   41
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   880 5.6159e-04 4.3562e-06 1.4465e-05 2.5073e-05 2.5053e-03 4.2971e-03  0:00:56   40
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   881 5.5621e-04 4.3948e-06 1.4073e-05 2.5491e-05 2.4215e-03 4.2347e-03  0:00:59   39
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   882 5.5100e-04 4.3567e-06 1.4014e-05 2.4675e-05 2.3857e-03 4.1545e-03  0:00:54   38
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+   883 5.4352e-04 4.5647e-06 1.4284e-05 2.5451e-05 2.4316e-03 4.0316e-03  0:00:49   37
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 8 cells 
+   884 5.3547e-04 4.6126e-06 1.3628e-05 2.4966e-05 2.3729e-03 3.9645e-03  0:00:53   36
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 10 cells 
+   885 5.3438e-04 4.6462e-06 1.3720e-05 2.5700e-05 2.5165e-03 3.8802e-03  0:00:48   35
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 9 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   886 5.3268e-04 5.1171e-06 1.3982e-05 2.8303e-05 2.5630e-03 3.8541e-03  0:00:44   34
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   887 5.3369e-04 5.0570e-06 1.3438e-05 2.6234e-05 2.6460e-03 3.7239e-03  0:00:41   33
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   888 5.3882e-04 4.8142e-06 1.3686e-05 2.5912e-05 2.6379e-03 3.6245e-03  0:00:38   32
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   889 5.4407e-04 4.6361e-06 1.3614e-05 2.3466e-05 2.6750e-03 3.6065e-03  0:00:42   31
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   890 5.4919e-04 4.4765e-06 1.3447e-05 2.1711e-05 2.6925e-03 3.6678e-03  0:00:38   30
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   891 5.5841e-04 4.3464e-06 1.3799e-05 2.1991e-05 2.7301e-03 3.9362e-03  0:00:36   29
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   892 5.7194e-04 4.4071e-06 1.3686e-05 2.1794e-05 2.7311e-03 4.1155e-03  0:00:39   28
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   893 5.7591e-04 4.3572e-06 1.3193e-05 2.0642e-05 2.6811e-03 4.3836e-03  0:00:35   27
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   894 5.8390e-04 4.1680e-06 1.2906e-05 2.0600e-05 2.6983e-03 4.7206e-03  0:00:38   26
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   895 5.9013e-04 4.1155e-06 1.2857e-05 2.0369e-05 2.6762e-03 5.0451e-03  0:00:34   25
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+   896 5.9697e-04 3.9380e-06 1.2629e-05 1.9779e-05 2.6068e-03 5.2951e-03  0:00:36   24
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 1 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   897 6.0324e-04 3.7812e-06 1.2300e-05 1.9010e-05 2.5157e-03 5.4802e-03  0:00:32   23
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   898 6.1193e-04 3.6655e-06 1.2049e-05 1.8817e-05 2.4215e-03 5.6020e-03  0:00:33   22
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   899 6.2132e-04 3.5305e-06 1.1839e-05 1.8776e-05 2.3391e-03 5.6448e-03  0:00:30   21
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   900 6.3320e-04 3.4265e-06 1.1627e-05 1.8799e-05 2.2655e-03 5.6310e-03  0:00:31   20
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   901 6.4362e-04 3.3475e-06 1.1394e-05 1.8762e-05 2.2162e-03 5.6289e-03  0:00:27   19
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   902 6.5459e-04 3.2968e-06 1.1160e-05 1.9078e-05 2.1888e-03 5.7260e-03  0:00:24   18
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   903 6.6368e-04 3.2570e-06 1.0928e-05 1.9474e-05 2.1708e-03 5.7995e-03  0:00:25   17
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   904 6.7646e-04 3.2389e-06 1.0796e-05 2.0006e-05 2.1617e-03 5.8643e-03  0:00:22   16
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+   905 6.8862e-04 3.2500e-06 1.0718e-05 2.0596e-05 2.1647e-03 5.9065e-03  0:00:23   15
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 2 cells 
+   906 7.0249e-04 3.3161e-06 1.0715e-05 2.1672e-05 2.2013e-03 5.9161e-03  0:00:20   14
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   907 7.1745e-04 3.3976e-06 1.0743e-05 2.3045e-05 2.2315e-03 5.9780e-03  0:00:20   13
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   908 7.3578e-04 3.4472e-06 1.0886e-05 2.4548e-05 2.2309e-03 6.0135e-03  0:00:17   12
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 3 cells 
+   909 7.5460e-04 3.4729e-06 1.1101e-05 2.4768e-05 2.1922e-03 6.0437e-03  0:00:17   11
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   910 7.7357e-04 3.5694e-06 1.1491e-05 2.5348e-05 2.2593e-03 6.0709e-03  0:00:14   10
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   911 7.9250e-04 3.6008e-06 1.2201e-05 2.4724e-05 2.3123e-03 6.1189e-03  0:00:14    9
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 4 cells 
+   912 8.1330e-04 3.8157e-06 1.2453e-05 2.5056e-05 2.4017e-03 6.0868e-03  0:00:11    8
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   913 8.3120e-04 3.8707e-06 1.2322e-05 2.5436e-05 2.3791e-03 6.0523e-03  0:00:11    7
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   914 8.5011e-04 3.9169e-06 1.2019e-05 2.5088e-05 2.3429e-03 6.0192e-03  0:00:09    6
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   915 8.6058e-04 3.9948e-06 1.1991e-05 2.4987e-05 2.3932e-03 5.9752e-03  0:00:07    5
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   916 8.6970e-04 4.1376e-06 1.2693e-05 2.6297e-05 2.6734e-03 5.9299e-03  0:00:06    4
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 5 cells 
+   917 8.7686e-04 4.4222e-06 1.3440e-05 2.7800e-05 2.8189e-03 6.1432e-03  0:00:04    3
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+   918 8.9109e-04 4.4570e-06 1.3254e-05 2.7027e-05 2.8008e-03 6.7625e-03  0:00:03    2
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 7 cells 
+  iter continuity x-velocity y-velocity z-velocity          k    epsilon     time/iter
+   919 8.9668e-04 4.4138e-06 1.3203e-05 2.6884e-05 2.7412e-03 7.2772e-03  0:00:01    1
+
+ reversed flow in 24 faces on pressure-inlet 9. 
+
+ turbulent viscosity limited to viscosity ratio of 1.000000e+005 in 6 cells 
+   920 8.9869e-04 4.3506e-06 1.3255e-05 2.7233e-05 2.7527e-03 7.4659e-03  0:00:00    0
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /report/fluxes/mass-flow no m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () no
+
+                  Mass Flow Rate               (kg/s)
+-------------------------------- --------------------
+                        k1_inlet              1.47557
+                       k1_outlet           -1.4755659
+                        k2_inlet            1.6109728
+                       k2_outlet           -1.6109724
+                        m1_inlet             2.215152
+                       m1_outlet            -2.215153
+                        m2_inlet            2.2333615
+                       m2_outlet           -2.2333674
+                        sa_inlet            2.2236948
+                       sa_outlet           -2.2236965
+                       vna_inlet            2.2164061
+                      vna_outlet           -2.2164078
+                ---------------- --------------------
+                             Net       -5.8412552e-06
+
+> /report/surface-integrals/mass-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () total-pressure no
+
+           Mass-Weighted Average
+                  Total Pressure             (pascal)
+-------------------------------- --------------------
+                        m1_inlet        0.00065876928
+                       m1_outlet           -40.469975
+                       vna_inlet           -43.845322
+                      vna_outlet           -100.74486
+                        k1_inlet            -108.2989
+                       k1_outlet            1433.8989
+                        k2_inlet            1424.9484
+                       k2_outlet            2264.3989
+                        sa_inlet            2257.6736
+                       sa_outlet            2200.4424
+                        m2_inlet            2188.4829
+                       m2_outlet            2120.5232
+                ---------------- --------------------
+                             Net            1128.4158
+
+> /report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () pressure no
+
+           Area-Weighted Average
+                 Static Pressure             (pascal)
+-------------------------------- --------------------
+                        m1_inlet            -706.0954
+                       m1_outlet           -2381.1941
+                       vna_inlet           -2382.8191
+                      vna_outlet           -2513.2551
+                        k1_inlet           -2514.1187
+                       k1_outlet           -972.30225
+                        k2_inlet           -976.56726
+                       k2_outlet           -115.59736
+                        sa_inlet           -121.09989
+                       sa_outlet           -227.12772
+                        m2_inlet           -230.58543
+                       m2_outlet            879.87531
+                ---------------- --------------------
+                             Net           -883.70941
+
+> /report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () z-velocity no
+
+           Area-Weighted Average
+                      Z Velocity                (m/s)
+-------------------------------- --------------------
+                        m1_inlet            32.119881
+                       m1_outlet            61.746174
+                       vna_inlet            61.183308
+                      vna_outlet            61.298492
+                        k1_inlet            61.143253
+                       k1_outlet            61.248646
+                        k2_inlet            61.213341
+                       k2_outlet            61.285259
+                        sa_inlet            61.406868
+                       sa_outlet            61.529316
+                        m2_inlet            62.076496
+                       m2_outlet             38.42028
+                ---------------- --------------------
+                             Net            53.812775
+
+> /report/surface-integrals/area-weighted-avg k1_blade k2_blade vna_blade sa_blade () y-plus no
+
+           Area-Weighted Average
+                      Wall Yplus                     
+-------------------------------- --------------------
+                        k1_blade            66.907089
+                        k2_blade            67.575897
+                       vna_blade            48.554405
+                        sa_blade            49.059628
+                ---------------- --------------------
+                             Net            56.400345
+
+> /report/forces/wall-moments no k1_blade k1_hub () 0 0 0 no
+
+Moment Center: (0 0 0)
+zone name                                               pressure moment                                viscous moment                                  total moment                          pressure coefficient                           viscous coefficient                             total coefficient
+                                                                    n-m                                           n-m                                           n-m                                                                                                                                          
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+k1_blade                               (-15.726797 9.0100555 6.6368475)          (-0.48076737 -0.11233556 0.21151049)                 (-16.207564 8.89772 6.848358)              (-25.676403 14.710295 10.835669)            (-0.78492632 -0.183405 0.34532326)                (-26.46133 14.52689 11.180993)
+k1_hub                            (0.098555267 17.396887 3.6612531e-05)        (-0.13500832 -0.035744123 0.044600848)          (-0.036453053 17.361143 0.044637461)          (0.16090656 28.403081 5.9775561e-05)        (-0.22042175 -0.058357752 0.072817711)          (-0.059515189 28.344723 0.072877487)
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+net                                    (-15.628242 26.406942 6.6368841)          (-0.61577569 -0.14807969 0.25611134)              (-16.244018 26.258863 6.8929955)              (-25.515497 43.113375 10.835729)           (-1.0053481 -0.24176275 0.41814097)               (-26.520845 42.871613 11.25387)
+
+> /report/forces/wall-moments no k2_blade k2_hub () 0 0 0 no
+
+Moment Center: (0 0 0)
+zone name                                               pressure moment                                viscous moment                                  total moment                          pressure coefficient                           viscous coefficient                             total coefficient
+                                                                    n-m                                           n-m                                           n-m                                                                                                                                          
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+k2_blade                               (12.825218 4.9590688 -4.3688269)          (0.58988976 -0.10728219 -0.21607397)              (13.415108 4.8517866 -4.5849008)              (20.939132 8.0964388 -7.1327786)           (0.96308533 -0.1751546 -0.35277384)              (21.902217 7.9212842 -7.4855524)
+k2_hub                           (-0.12341455 8.9069538 -2.8216979e-05)        (0.22063451 -0.042261101 -0.060989793)           (0.097219959 8.8646927 -0.06101801)        (-0.20149314 14.541965 -4.6068536e-05)         (0.3602196 -0.068997716 -0.099575173)           (0.15872646 14.472968 -0.099621241)
+------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- --------------------------------------------- ---------------------------------------------
+net                                    (12.701804 13.866023 -4.3688551)          (0.81052427 -0.14954329 -0.27706377)              (13.512328 13.716479 -4.6459189)              (20.737639 22.638404 -7.1328246)           (1.3233049 -0.24415231 -0.45234901)              (22.060944 22.394252 -7.5851736)
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /file/write-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p0000/vvm7_med_p0000.cas"
+Writing "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p0000/vvm7_med_p0000.cas"...
+   28080 hexahedral cells, zone  2, binary.
+   56628 hexahedral cells, zone 19, binary.
+   40976 hexahedral cells, zone 28, binary.
+   41522 hexahedral cells, zone 37, binary.
+   58084 hexahedral cells, zone 46, binary.
+   39984 hexahedral cells, zone 55, binary.
+    1170 quadrilateral periodic faces, zone  4, binary.
+     336 quadrilateral symmetry faces, zone  5, binary.
+    1200 quadrilateral wall faces, zone  6, binary.
+    1008 quadrilateral wall faces, zone  7, binary.
+     624 quadrilateral pressure-outlet faces, zone  8, binary.
+     816 quadrilateral pressure-inlet faces, zone  9, binary.
+   81078 quadrilateral interior faces, zone 11, binary.
+    1092 quadrilateral periodic faces, zone 12, binary.
+    2184 quadrilateral wall faces, zone 13, binary.
+    2178 quadrilateral wall faces, zone 14, binary.
+    2178 quadrilateral wall faces, zone 15, binary.
+     624 quadrilateral pressure-outlet faces, zone 16, binary.
+     624 quadrilateral pressure-inlet faces, zone 17, binary.
+  164898 quadrilateral interior faces, zone 18, binary.
+     936 quadrilateral periodic faces, zone 21, binary.
+    2080 quadrilateral wall faces, zone 22, binary.
+    1576 quadrilateral wall faces, zone 23, binary.
+    1576 quadrilateral wall faces, zone 24, binary.
+     624 quadrilateral pressure-outlet faces, zone 25, binary.
+     624 quadrilateral pressure-inlet faces, zone 26, binary.
+  118752 quadrilateral interior faces, zone 27, binary.
+     936 quadrilateral periodic faces, zone 30, binary.
+    2080 quadrilateral wall faces, zone 31, binary.
+    1597 quadrilateral wall faces, zone 32, binary.
+    1597 quadrilateral wall faces, zone 33, binary.
+     624 quadrilateral pressure-outlet faces, zone 34, binary.
+     624 quadrilateral pressure-inlet faces, zone 35, binary.
+  120369 quadrilateral interior faces, zone 36, binary.
+    1092 quadrilateral periodic faces, zone 39, binary.
+    2184 quadrilateral wall faces, zone 40, binary.
+    2234 quadrilateral wall faces, zone 41, binary.
+    2234 quadrilateral wall faces, zone 42, binary.
+     624 quadrilateral pressure-outlet faces, zone 43, binary.
+     624 quadrilateral pressure-inlet faces, zone 44, binary.
+  169210 quadrilateral interior faces, zone 45, binary.
+    1666 quadrilateral periodic faces, zone 48, binary.
+     528 quadrilateral symmetry faces, zone 49, binary.
+    1248 quadrilateral wall faces, zone 50, binary.
+    1344 quadrilateral wall faces, zone 51, binary.
+     816 quadrilateral pressure-outlet faces, zone 52, binary.
+     624 quadrilateral pressure-inlet faces, zone 53, binary.
+  116006 quadrilateral interior faces, zone 54, binary.
+    1170 quadrilateral shadow faces, zone  3, binary.
+    1092 quadrilateral shadow faces, zone 10, binary.
+     936 quadrilateral shadow faces, zone 20, binary.
+     936 quadrilateral shadow faces, zone 29, binary.
+    1092 quadrilateral shadow faces, zone 38, binary.
+    1666 quadrilateral shadow faces, zone 47, binary.
+    1170 periodic face pairs, binary.
+    1092 periodic face pairs, binary.
+     936 periodic face pairs, binary.
+     936 periodic face pairs, binary.
+    1092 periodic face pairs, binary.
+    1666 periodic face pairs, binary.
+  291427 nodes, binary.
+  291427 node flags, binary.
+      19 "m1_outlet" radial-profile points, p0, p, ni, nj, nk, r, k, e.
+      18 "vna_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r, k, e.
+      18 "vna_outlet" radial-profile points, p0, p, ni, nj, nk, r, k, e.
+      18 "k1_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r, k, e.
+      18 "k1_outlet" radial-profile points, p0, p, ni, nj, nk, r, k, e.
+      18 "k2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r, k, e.
+      18 "k2_outlet" radial-profile points, p0, p, ni, nj, nk, r, k, e.
+      18 "sa_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r, k, e.
+      18 "sa_outlet" radial-profile points, p0, p, ni, nj, nk, r, k, e.
+      18 "m2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r, k, e.
+Done.
+
+
+Writing "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/char_curve/vvm7_med_p0000/vvm7_med_p0000.dat"...
+Done.
+
+
+
+> /file/stop-transcript

@@ -1,0 +1,91 @@
+; =============================================================================
+; VVM-7 Counter-Rotating Axial Fan - Fluent 6.3.26 Steady MRF + Mixing Plane
+; Case: dry_coarse | Gauge P_out = 1175.0 Pa (Abs P_s = 102500.0 Pa)
+; =============================================================================
+/file/start-transcript "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/dry_run/dry_coarse.trn"
+
+; 1. Read & append all 6 periodic subdomains
+/file/read-case "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M1.msh"
+/grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/VNA.msh"
+/grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K1.msh"
+/grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/K2.msh"
+/grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/SA.msh"
+/grid/modify-zones/append-mesh "c:/MyProjects/Master's_thesis/VVM7_CFD/meshes/coarse/M2.msh"
+
+; 2. Rotational periodicity around Z (0, 0, 1)
+/define/boundary-conditions/periodic m1_periodic yes
+/define/boundary-conditions/periodic vna_periodic yes
+/define/boundary-conditions/periodic k1_periodic yes
+/define/boundary-conditions/periodic k2_periodic yes
+/define/boundary-conditions/periodic sa_periodic yes
+/define/boundary-conditions/periodic m2_periodic yes
+
+/grid/check
+/grid/size-info
+
+; 3. Mixing Planes (20 radial points each)
+/define/mixing-planes/create m1_outlet  vna_inlet yes 20
+/define/mixing-planes/create vna_outlet k1_inlet  yes 20
+/define/mixing-planes/create k1_outlet  k2_inlet  yes 20
+/define/mixing-planes/create k2_outlet  sa_inlet  yes 20
+/define/mixing-planes/create sa_outlet  m2_inlet  yes 20
+
+; 4. Physical model: Standard k-epsilon, incompressible air (rho = 1.205 kg/m^3)
+/define/models/viscous/ke-standard yes
+/define/materials/change-create air air yes constant 1.205 no no no no no no no no no
+/define/operating-conditions/operating-pressure 101325
+
+; 5. MRF Rotating Reference Frames: K1 = -3000 rpm (-314.159265 rad/s), K2 = +3000 rpm (+314.159265 rad/s)
+/define/boundary-conditions/fluid fluid_k1 no no no no yes 0 0 0 -314.159265 0 0 0 0 0 1 no no no
+/define/boundary-conditions/fluid fluid_k2 no no no no yes 0 0 0  314.159265 0 0 0 0 0 1 no no no
+
+; Rotating walls (hub & blade move with MRF; shrouds remain stationary in absolute frame)
+/define/boundary-conditions/wall k1_blade yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+/define/boundary-conditions/wall k1_hub   yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+/define/boundary-conditions/wall k2_blade yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+/define/boundary-conditions/wall k2_hub   yes motion-bc-moving no yes yes no no 0 no 0.5 0 0 0 0 0 0 1
+
+; 6. Inlet & Outlet BCs (per Gurina 2010: P_tot,in = 101325 Pa -> 0 Pa gauge; P_s,out = 101325 + 1175.0 Pa)
+/define/boundary-conditions/pressure-inlet m1_inlet no 0 no 0 no yes no no yes 5 10
+/define/boundary-conditions/pressure-outlet m2_outlet no 1175.0 no yes no no yes 5 10 yes no
+
+; 7. Solver controls & monitors
+/solve/monitors/residual/convergence-criteria 1e-4 1e-4 1e-4 1e-4 1e-4 1e-4
+/solve/set/under-relaxation/pressure 0.25
+/solve/set/under-relaxation/mom 0.55
+/solve/set/under-relaxation/k 0.65
+/solve/set/under-relaxation/epsilon 0.65
+
+; Initialize with reasonable axial flow (z-velocity = 20 m/s)
+/solve/initialize/set-defaults/z-velocity 20.0
+/solve/initialize/set-defaults/k 1.0
+/solve/initialize/set-defaults/epsilon 100.0
+/solve/initialize/initialize-flow
+
+; Stage 1: First-order upwind warmup
+/solve/set/discretization-scheme/pressure 10
+/solve/set/discretization-scheme/mom 0
+/solve/set/discretization-scheme/k 0
+/solve/set/discretization-scheme/epsilon 0
+/solve/iterate 10
+
+; Stage 2: Second-order upwind accuracy
+/solve/set/discretization-scheme/pressure 12
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/k 1
+/solve/set/discretization-scheme/epsilon 1
+/solve/iterate 10
+
+; 8. Integral Reports
+/report/fluxes/mass-flow no m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () no
+/report/surface-integrals/mass-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () total-pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () pressure no
+/report/surface-integrals/area-weighted-avg m1_inlet m1_outlet vna_inlet vna_outlet k1_inlet k1_outlet k2_inlet k2_outlet sa_inlet sa_outlet m2_inlet m2_outlet () z-velocity no
+/report/surface-integrals/area-weighted-avg k1_blade k2_blade vna_blade sa_blade () y-plus no
+/report/forces/wall-moments no k1_blade k1_hub () 0 0 0 0 0 1 no
+/report/forces/wall-moments no k2_blade k2_hub () 0 0 0 0 0 1 no
+
+; 9. Save Case & Data
+
+/file/stop-transcript
+/exit yes

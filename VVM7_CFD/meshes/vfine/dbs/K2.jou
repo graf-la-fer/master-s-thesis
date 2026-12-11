@@ -1,0 +1,1174 @@
+/ Journal File for GAMBIT 2.4.6, Database 2.4.4, ntx86 SP2007051421
+/ Identifier "run_vfine_K2"
+/ File opened for write Wed Dec 09 00:36:34 2026.
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ Subdomain 4 of 6: K2 (Second Counter-Rotating Impeller, omega2 = +3000 rpm)
+/ Units: meters (m), Rotation Axis: Z (0, 0, 1)
+/ Periodic sector: 1/11 (32.727 deg), 3D twisted counter-rotating NACA 4409
+/ =============================================================================
+solver select "FLUENT 5/6"
+/ === GEOMETRIC PARAMETERS (edit here to customize) ===
+$D_casing     = 0.700
+$R_casing     = 0.5 * $D_casing
+$nu_hub       = 0.62
+$R_hub        = $nu_hub * $R_casing
+$z_in         = 0.740
+$z_out        = 0.870
+$z_mid        = 0.5 * ($z_in + $z_out)
+$N_blades     = 11
+$dtheta_deg   = 360.0 / $N_blades
+/ Airfoil (NACA 4409 mirrored for counter-rotation omega2 = +3000 rpm)
+$chord        = 0.105
+$m_camb       = 0.04
+$p_camb       = 0.40
+$t_thick      = 0.09
+$camb_sign    = -1.0
+$beta_hub_deg = -48.0
+$beta_tip_deg = -64.0
+$per_track    = 0.45
+/ === MESH & BOUNDARY LAYER PARAMETERS ===
+$n_blade      = 58
+$n_span       = 42
+$n_axial      = 56
+$n_pitch      = 38
+$span_ratio   = 1.12
+$bl_first     = 0.00020
+$bl_growth    = 1.18
+$bl_rows      = 6
+/ === 1. CREATE BLADE-ALIGNED PERIODIC PASSAGE BLANK ===
+$beta_mid_deg    = 0.5 * ($beta_hub_deg + $beta_tip_deg)
+$R_mid           = 0.5 * ($R_hub + $R_casing)
+$theta_shift_deg = 0.5 * ($z_out - $z_in) * tan($beta_mid_deg) / $R_mid * (180.0 / PI) * $per_track
+$th1_in_deg      = -0.5 * $dtheta_deg - $theta_shift_deg
+$th1_out_deg     = -0.5 * $dtheta_deg + $theta_shift_deg
+$np = 9
+$j = 1
+$j = 1
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_1" coordinates 0.2150940113127 -0.02869784482139 0.74
+vertex create "vs1_1" coordinates 0.346925824698 -0.04628684648611 0.74
+$j = 2
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_2" coordinates 0.2138396022473 -0.03690019662183 0.75625
+vertex create "vs1_2" coordinates 0.3449025842698 -0.05951644616425 0.75625
+$j = 3
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_3" coordinates 0.2122725233577 -0.04504859406646 0.7725
+vertex create "vs1_3" coordinates 0.3423750376737 -0.07265902268783 0.7725
+$j = 4
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_4" coordinates 0.2103950659795 -0.05313112281401 0.78875
+vertex create "vs1_4" coordinates 0.3393468806121 -0.08569535937743 0.78875
+$j = 5
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_5" coordinates 0.2082099752744 -0.06113596483444 0.805
+vertex create "vs1_5" coordinates 0.3358225407651 -0.09860639489426 0.805
+$j = 6
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_6" coordinates 0.2057204462161 -0.06905141568893 0.82125
+vertex create "vs1_6" coordinates 0.3318071713163 -0.1113732511112 0.82125
+$j = 7
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_7" coordinates 0.2029301189191 -0.07686590164368 0.8375
+vertex create "vs1_7" coordinates 0.3273066434178 -0.1239772607156 0.8375
+$j = 8
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_8" coordinates 0.1998430733157 -0.08456799659278 0.85375
+vertex create "vs1_8" coordinates 0.322327537606 -0.1363999945045 0.85375
+$j = 9
+$f      = ($j - 1.0) / ($np - 1.0)
+$zz     = $z_in + $f * ($z_out - $z_in)
+$th_deg = $th1_in_deg + $f * ($th1_out_deg - $th1_in_deg)
+vertex create "vh1_9" coordinates 0.1964638231913 -0.09214643876501 0.87
+vertex create "vs1_9" coordinates 0.3168771341794 -0.1486232883307 0.87
+$j = 10
+edge create "e_hub_p1" nurbs "vh1_1" "vh1_2" "vh1_3" "vh1_4" "vh1_5" "vh1_6" \
+  "vh1_7" "vh1_8" "vh1_9" interpolate
+edge create "e_shr_p1" nurbs "vs1_1" "vs1_2" "vs1_3" "vs1_4" "vs1_5" "vs1_6" \
+  "vs1_7" "vs1_8" "vs1_9" interpolate
+edge create "e_in_p1" straight "vh1_1" "vs1_1"
+edge create "e_out_p1" straight "vh1_9" "vs1_9"
+face create "f_per1" wireframe "e_hub_p1" "e_out_p1" "e_shr_p1" "e_in_p1" \
+  real
+volume create "v_passage" revolve "f_per1" dangle 32.72727272727 vector 0 0 1 \
+  origin 0 0 0
+/ === 2. CREATE EXTENDED 3D TWISTED BLADE SOLID (5 RADIAL SECTIONS) ===
+$nr    = 5
+$r_min = $R_hub - 0.015
+$r_max = $R_casing + 0.015
+$na    = 13
+$k = 1
+$k = 1
+$fr       = ($k - 1.0) / ($nr - 1.0)
+$rr       = $r_min + $fr * ($r_max - $r_min)
+$fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+$beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+$cb       = cos($beta_deg)
+$sb       = sin($beta_deg)
+$xa     = -0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vle_1" coordinates 0.1984568964214 0.03766776158453 \
+  0.7686594999625
+$xa     = 0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vte_1" coordinates 0.1984568964214 -0.03766776158453 \
+  0.8413405000375
+$j = 2
+$j = 2
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_2" coordinates 0.198519916149 0.03733420539111 \
+  0.7708899331494
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_2" coordinates 0.1989473832988 0.03498483497954 \
+  0.768400187653
+$j = 3
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_3" coordinates 0.1991269980124 0.03394758699175 \
+  0.7748795907478
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_3" coordinates 0.1998157367115 0.02962551877085 \
+  0.7703163436185
+$j = 4
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_4" coordinates 0.200069903625 0.02785738077189 \
+  0.7805070853428
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_4" coordinates 0.2007857866749 0.02211487891279 \
+  0.7744732520435
+$j = 5
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_5" coordinates 0.2010416302087 0.01965357278007 \
+  0.7876012285966
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_5" coordinates 0.2015683425469 0.01319860912776 \
+  0.7808484581358
+$j = 6
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_6" coordinates 0.2017460895758 0.01012498596911 \
+  0.795930834666
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_6" coordinates 0.2019661002296 0.003700588877522 \
+  0.7892283816061
+$j = 7
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_7" coordinates 0.2019999925024 5.503678637133e-05 \
+  0.8050573827857
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_7" coordinates 0.2019193585753 -0.00570724386555 \
+  0.7990486870953
+$j = 8
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_8" coordinates 0.201755113586 -0.009943547753019 \
+  0.8142585713744
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_8" coordinates 0.2014704399422 -0.01461717583827 \
+  0.8093765848288
+$j = 9
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_9" coordinates 0.2010918360497 -0.01913304665177 \
+  0.8229440042312
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_9" coordinates 0.2007411080359 -0.02251682802944 \
+  0.8193970432254
+$j = 10
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_10" coordinates 0.2002011146596 -0.02689820977406 \
+  0.8305022860304
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_10" coordinates 0.1999079093561 -0.02899703048381 \
+  0.8282927406108
+$j = 11
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_11" coordinates 0.1993238352386 -0.03277207203959 \
+  0.8363630971833
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_11" coordinates 0.1991562576881 -0.03377550922864 \
+  0.8353023971876
+$j = 12
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_1_12" coordinates 0.1986883172782 -0.03642736028254 \
+  0.8400717323608
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_1_12" coordinates 0.1986399908709 -0.03668997174712 \
+  0.8397933292825
+$j = 13
+edge create "ess_1" nurbs "vle_1" "vss_1_2" "vss_1_3" "vss_1_4" "vss_1_5" \
+  "vss_1_6" "vss_1_7" "vss_1_8" "vss_1_9" "vss_1_10" "vss_1_11" "vss_1_12" \
+  "vte_1" interpolate
+edge create "eps_1" nurbs "vle_1" "vps_1_2" "vps_1_3" "vps_1_4" "vps_1_5" \
+  "vps_1_6" "vps_1_7" "vps_1_8" "vps_1_9" "vps_1_10" "vps_1_11" "vps_1_12" \
+  "vte_1" interpolate
+$k = 2
+$fr       = ($k - 1.0) / ($nr - 1.0)
+$rr       = $r_min + $fr * ($r_max - $r_min)
+$fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+$beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+$cb       = cos($beta_deg)
+$sb       = sin($beta_deg)
+$xa     = -0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vle_2" coordinates 0.2393198986294 0.04066384905582 \
+  0.7720303309969
+$xa     = 0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vte_2" coordinates 0.2393198986294 -0.04066384905582 \
+  0.8379696690031
+$j = 2
+$j = 2
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_2" coordinates 0.2394079150259 0.04014240554502 \
+  0.7742235963974
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_2" coordinates 0.2397566326376 0.03800420511328 \
+  0.7715388930008
+$j = 3
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_3" coordinates 0.2400022951741 0.0364206097032 \
+  0.7779046355321
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_3" coordinates 0.2405659023787 0.03249013869983 \
+  0.7729840663071
+$j = 4
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_4" coordinates 0.2409063217802 0.02986145720406 \
+  0.7829848777196
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_4" coordinates 0.2414957885592 0.02464440318129 \
+  0.7764785690319
+$j = 5
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_5" coordinates 0.2418336039808 0.02107297999012 \
+  0.7893470542446
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_5" coordinates 0.2422727969815 0.01521362359147 \
+  0.782065512489
+$j = 6
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_6" coordinates 0.2425067947255 0.01086356350287 \
+  0.7968296152916
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_6" coordinates 0.2426977843093 0.005034678872089 \
+  0.7896023310083
+$j = 7
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_7" coordinates 0.2427499948647 4.993174662856e-05 \
+  0.8050618761074
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_7" coordinates 0.2426947655381 -0.00517815414964 \
+  0.7985826734128
+$j = 8
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_8" coordinates 0.2425141145117 -0.01069891408434 \
+  0.8133746220655
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_8" coordinates 0.2422897624039 -0.01494100178244 \
+  0.8081103547418
+$j = 9
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_9" coordinates 0.2418743275346 -0.02060029562176 \
+  0.8212408726849
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_9" coordinates 0.2415928667119 -0.02367380945062 \
+  0.8174161692068
+$j = 10
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_10" coordinates 0.2410127879986 -0.02898962782028 \
+  0.8281035318219
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_10" coordinates 0.2407756259657 -0.03089757985418 \
+  0.8257209693868
+$j = 11
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_11" coordinates 0.2401621487572 -0.03535116411553 \
+  0.8334353602684
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_11" coordinates 0.2400260029709 -0.03626403725182 \
+  0.8322916028501
+$j = 12
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_2_12" coordinates 0.2395448691456 -0.03931689415554 \
+  0.8368133717045
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_2_12" coordinates 0.2395055134718 -0.03955592896904 \
+  0.8365131684544
+$j = 13
+edge create "ess_2" nurbs "vle_2" "vss_2_2" "vss_2_3" "vss_2_4" "vss_2_5" \
+  "vss_2_6" "vss_2_7" "vss_2_8" "vss_2_9" "vss_2_10" "vss_2_11" "vss_2_12" \
+  "vte_2" interpolate
+edge create "eps_2" nurbs "vle_2" "vps_2_2" "vps_2_3" "vps_2_4" "vps_2_5" \
+  "vps_2_6" "vps_2_7" "vps_2_8" "vps_2_9" "vps_2_10" "vps_2_11" "vps_2_12" \
+  "vte_2" interpolate
+$k = 3
+$fr       = ($k - 1.0) / ($nr - 1.0)
+$rr       = $r_min + $fr * ($r_max - $r_min)
+$fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+$beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+$cb       = cos($beta_deg)
+$sb       = sin($beta_deg)
+$xa     = -0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vle_3" coordinates 0.2801654995682 0.04335369478751 \
+  0.7756423725677
+$xa     = 0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vte_3" coordinates 0.2801654995682 -0.04335369478751 \
+  0.8343576274323
+$j = 2
+$j = 2
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_2" coordinates 0.2802738451322 0.04264764629833 \
+  0.7777824239569
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_2" coordinates 0.2805575548948 0.04073951879241 \
+  0.7749224043115
+$j = 3
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_3" coordinates 0.2808571724357 0.03861992609291 \
+  0.78112791365
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_3" coordinates 0.2813169703809 0.03511427310521 \
+  0.7758860218762
+$j = 4
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_4" coordinates 0.2817285373133 0.03164302866815 \
+  0.7856237356943
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_4" coordinates 0.2822120258638 0.02699300757309 \
+  0.7786925526484
+$j = 5
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_5" coordinates 0.2826186768628 0.02233681911836 \
+  0.7912073989507
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_5" coordinates 0.2829827646091 0.01711738689743 \
+  0.78345035864
+$j = 6
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_6" coordinates 0.2832657454969 0.01152247491249 \
+  0.7977881715514
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_6" coordinates 0.2834292800425 0.006331920290519 \
+  0.7900889318294
+$j = 7
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_7" coordinates 0.2834999965136 4.44613993448e-05 \
+  0.8050659167352
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_7" coordinates 0.2834624995971 -0.004611000124383 \
+  0.7981636097554
+$j = 8
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_8" coordinates 0.2832716722355 -0.0113758388215 \
+  0.8124294028944
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_8" coordinates 0.2830946770128 -0.01515433426476 \
+  0.8068213688808
+$j = 9
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_9" coordinates 0.282651648311 -0.02191564982131 \
+  0.8194189207279
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_9" coordinates 0.2824259195222 -0.02465461380819 \
+  0.8153444568229
+$j = 10
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_10" coordinates 0.2818147577982 -0.03086571378007 \
+  0.8255357490648
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_10" coordinates 0.2816232282629 -0.03256696643486 \
+  0.8229976007615
+$j = 11
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_11" coordinates 0.2809867185338 -0.03766582015024 \
+  0.8302995864303
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_11" coordinates 0.2808763465933 -0.03848022770745 \
+  0.8290811394726
+$j = 12
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_3_12" coordinates 0.2803849671284 -0.04191086026798 \
+  0.8333222601385
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_3_12" coordinates 0.2803529963684 -0.04212419052352 \
+  0.8330024530441
+$j = 13
+edge create "ess_3" nurbs "vle_3" "vss_3_2" "vss_3_3" "vss_3_4" "vss_3_5" \
+  "vss_3_6" "vss_3_7" "vss_3_8" "vss_3_9" "vss_3_10" "vss_3_11" "vss_3_12" \
+  "vte_3" interpolate
+edge create "eps_3" nurbs "vle_3" "vps_3_2" "vps_3_3" "vps_3_4" "vps_3_5" \
+  "vps_3_6" "vps_3_7" "vps_3_8" "vps_3_9" "vps_3_10" "vps_3_11" "vps_3_12" \
+  "vte_3" interpolate
+$k = 4
+$fr       = ($k - 1.0) / ($nr - 1.0)
+$rr       = $r_min + $fr * ($r_max - $r_min)
+$fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+$beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+$cb       = cos($beta_deg)
+$sb       = sin($beta_deg)
+$xa     = -0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vle_4" coordinates 0.3210103386973 0.04572116522399 \
+  0.7794691984924
+$xa     = 0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vte_4" coordinates 0.3210103386973 -0.04572116522399 \
+  0.8305308015076
+$j = 2
+$j = 2
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_2" coordinates 0.3211352580112 0.04483534946959 \
+  0.7815403789663
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_2" coordinates 0.3213629333212 0.04317322766683 \
+  0.7785259673608
+$j = 3
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_3" coordinates 0.3217066816586 0.04053237565434 \
+  0.784525843165
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_3" coordinates 0.3220765738931 0.03747990193782 \
+  0.7790009792281
+$j = 4
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_4" coordinates 0.3225468035153 0.03319069209987 \
+  0.7884043530268
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_4" coordinates 0.3229376107149 0.02914381728182 \
+  0.7810990050908
+$j = 5
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_5" coordinates 0.3234019129092 0.02343640814392 \
+  0.7931686521826
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_5" coordinates 0.3236989406229 0.0188959873944 \
+  0.7849928648679
+$j = 6
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_6" coordinates 0.3240242671357 0.01209697512586 \
+  0.798799490519
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_6" coordinates 0.3241613227038 0.007582833435619 \
+  0.7906846240324
+$j = 7
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_7" coordinates 0.3242499976946 3.866576639814e-05 \
+  0.8050694751072
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_7" coordinates 0.3242252029487 -0.004010021553021 \
+  0.7977945620492
+$j = 8
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_8" coordinates 0.3240290034465 -0.01196943714068 \
+  0.8114298292116
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_8" coordinates 0.3238908976359 -0.01525611118814 \
+  0.80551905764
+$j = 9
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_9" coordinates 0.3234282598091 -0.0230699643877 \
+  0.817491478006
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_9" coordinates 0.3232494286424 -0.0254532784209 \
+  0.8131970630005
+$j = 10
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_10" coordinates 0.3226157136199 -0.03251405581493 \
+  0.8228177240033
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_10" coordinates 0.3224630203923 -0.03399504345486 \
+  0.8201425592665
+$j = 11
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_11" coordinates 0.3218102804969 -0.03970145924944 \
+  0.8269787174123
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_11" coordinates 0.3217219875053 -0.04041070719055 \
+  0.8256944952372
+$j = 12
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_4_12" coordinates 0.3212242170187 -0.04419349387311 \
+  0.8296239391051
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_4_12" coordinates 0.3211985952239 -0.0443793299428 \
+  0.8292868679179
+$j = 13
+edge create "ess_4" nurbs "vle_4" "vss_4_2" "vss_4_3" "vss_4_4" "vss_4_5" \
+  "vss_4_6" "vss_4_7" "vss_4_8" "vss_4_9" "vss_4_10" "vss_4_11" "vss_4_12" \
+  "vte_4" interpolate
+edge create "eps_4" nurbs "vle_4" "vps_4_2" "vps_4_3" "vps_4_4" "vps_4_5" \
+  "vps_4_6" "vps_4_7" "vps_4_8" "vps_4_9" "vps_4_10" "vps_4_11" "vps_4_12" \
+  "vte_4" interpolate
+$k = 5
+$fr       = ($k - 1.0) / ($nr - 1.0)
+$rr       = $r_min + $fr * ($r_max - $r_min)
+$fr_span  = ($rr - $R_hub) / ($R_casing - $R_hub)
+$beta_deg = $beta_hub_deg + $fr_span * ($beta_tip_deg - $beta_hub_deg)
+$cb       = cos($beta_deg)
+$sb       = sin($beta_deg)
+$xa     = -0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vle_5" coordinates 0.3618630508252 0.04775073242862 \
+  0.7834828111976
+$xa     = 0.5 * $chord
+$ya     = 0.0
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vte_5" coordinates 0.3618630508252 -0.04775073242862 \
+  0.8265171888024
+$j = 2
+$j = 2
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_2" coordinates 0.3620012603346 0.04669140730525 \
+  0.785469967721
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_2" coordinates 0.3621794132572 0.0452887691668 \
+  0.7823232179965
+$j = 3
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_3" coordinates 0.3625586312536 0.04214544938083 \
+  0.7880735643674
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_3" coordinates 0.3628487159657 0.03957030859187 \
+  0.7823061489156
+$j = 4
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_4" coordinates 0.3633664368392 0.03449394988677 \
+  0.7913063863464
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_4" coordinates 0.3636742444242 0.0310812474405 \
+  0.7836803204293
+$j = 5
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_5" coordinates 0.3641859361618 0.02436398780823 \
+  0.7952164651477
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_5" coordinates 0.3644218098376 0.02053641922801 \
+  0.7866817459895
+$j = 6
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_6" coordinates 0.3647830459962 0.01258289925861 \
+  0.7998561732486
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_6" coordinates 0.3648944256944 0.008778274155504 \
+  0.7913850494529
+$j = 7
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_7" coordinates 0.3649999985453 3.258724945694e-05 \
+  0.8050725251901
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_7" coordinates 0.3649843529757 -0.003379657212768 \
+  0.797478230297
+$j = 8
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_8" coordinates 0.3647867382253 -0.01247540039244 \
+  0.8103832140328
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_8" coordinates 0.3646814561359 -0.01524583715537 \
+  0.8042129489035
+$j = 9
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_9" coordinates 0.3642064733635 -0.02405503606588 \
+  0.8154726459496
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_9" coordinates 0.3640681777508 -0.02606457268405 \
+  0.8109896983618
+$j = 10
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_10" coordinates 0.3634201597627 -0.03392325865906 \
+  0.8199693420746
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_10" coordinates 0.3633013923238 -0.03517240872589 \
+  0.8171767327697
+$j = 11
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_11" coordinates 0.3626394400913 -0.04144437827107 \
+  0.8234970491394
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_11" coordinates 0.3625705501828 -0.04204278939517 \
+  0.8221564472891
+$j = 12
+$phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
+$s       = 0.5 * (1.0 - cos($phi_deg))
+$yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
+$yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+$xa     = ($s - 0.5) * $chord
+$ya     = $yc + $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vss_5_12" coordinates 0.36207071601 -0.04614971947914 \
+  0.8257454660186
+$ya     = $yc - $yt
+$zz     = $z_mid + $xa * $cb - $ya * $sb
+$th_deg = (($xa * $sb + $ya * $cb) / $rr) * (180.0 / PI)
+vertex create "vps_5_12" coordinates 0.3620506918818 -0.04630654929812 \
+  0.825393596797
+$j = 13
+edge create "ess_5" nurbs "vle_5" "vss_5_2" "vss_5_3" "vss_5_4" "vss_5_5" \
+  "vss_5_6" "vss_5_7" "vss_5_8" "vss_5_9" "vss_5_10" "vss_5_11" "vss_5_12" \
+  "vte_5" interpolate
+edge create "eps_5" nurbs "vle_5" "vps_5_2" "vps_5_3" "vps_5_4" "vps_5_5" \
+  "vps_5_6" "vps_5_7" "vps_5_8" "vps_5_9" "vps_5_10" "vps_5_11" "vps_5_12" \
+  "vte_5" interpolate
+$k = 6
+face create "f_blade_ss" skin "ess_1" "ess_2" "ess_3" "ess_4" "ess_5"
+face create "f_blade_ps" skin "eps_1" "eps_2" "eps_3" "eps_4" "eps_5"
+face create "f_blade_bot" wireframe "ess_1" "eps_1" real
+face create "f_blade_top" wireframe "ess_5" "eps_5" real
+volume create "v_blade" stitch "f_blade_ss" "f_blade_ps" "f_blade_bot" \
+  "f_blade_top" real
+/ === 3. BOOLEAN SUBTRACT BLADE FROM PERIODIC PASSAGE ===
+volume subtract "v_passage" volumes "v_blade"
+/ === 4. LINK PERIODIC FACES BEFORE EDGE MESHING ===
+face link "f_per1" "face.5" edges "e_in_p1" "edge.8" vertices "vh1_1" \
+  "vertex.19" reverse periodic
+/ === 5. BOUNDARY LAYER AROUND BLADE ===
+blayer create "bl_blade" first 0.0002 growth 1.18 total 0 rows 6 transition 1 \
+  trows 0 continuous wedge uniform
+blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge \
+  "edge.29" "edge.30" "edge.28" "edge.31" add
+/ === 6. STRUCTURED EDGE & SURFACE MESHING ===
+edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 \
+  intervals 58
+edge mesh "e_in_p1" "e_out_p1" "edge.27" "edge.32" successive ratio1 1.12 \
+  ratio2 1.12 intervals 42
+edge mesh "e_hub_p1" "e_shr_p1" successive ratio1 1 intervals 56
+edge mesh "edge.5" "edge.6" "edge.10" "edge.11" successive ratio1 1 intervals \
+  38
+face mesh "f_per1" map
+face mesh "face.2" "face.6" "f_blade_ps" "face.11" map
+face mesh "face.3" pave
+/ === 7. VOLUME MESHING (100% HEXAHEDRAL COOPER HUB -> SHROUD) ===
+volume mesh "v_passage" cooper source "face.3" "face.4"
+/ === 8. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+physics create "k2_inlet" btype "PRESSURE_INLET" face "face.2"
+physics create "k2_outlet" btype "PRESSURE_OUTLET" face "face.6"
+physics create "k2_hub" btype "WALL" face "face.3"
+physics create "k2_shroud" btype "WALL" face "face.4"
+physics create "k2_blade" btype "WALL" face "f_blade_ps" "face.11"
+physics create "k2_periodic" btype "PERIODIC" face "f_per1" "face.5"
+physics create "fluid_k2" ctype "FLUID" volume "v_passage"
+/ === 9. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+export fluent5 "../K2.msh"
+save name "../dbs/K2.dbs"
+/ File closed at Wed Dec 09 00:36:44 2026, 9.81 cpu second(s), 49037752 maximum memory.

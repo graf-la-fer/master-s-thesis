@@ -1,0 +1,27 @@
+/ File opened for write Fri Dec 11 01:19:00 2026.
+ 
+*** LISTING "default_id11732" FILES IN DIRECTORY:
+    .
+ 
+    default_id11732.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\VVM7_full_360.dbs" old \
+  saveprevious
+ERROR: IDENTIFIER "VVM7_full_360" CURRENTLY OPEN
+Command> identifier name "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\K1.dbs" \
+  old saveprevious
+Total of 1.64 cpu second(s), 6873672 maximum memory.

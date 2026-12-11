@@ -1,0 +1,94 @@
+/ Journal File for GAMBIT 2.4.6, Database 2.4.4, ntx86 SP2007051421
+/ Identifier "run_vcoarse_M2"
+/ File opened for write Wed Dec 09 00:21:51 2026.
+/ =============================================================================
+/ VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
+/ Subdomain 6 of 6: M2 (Motor M2 Housing + Rear Fairing + Outlet Duct)
+/ Units: meters (m), Rotation Axis: Z (0, 0, 1)
+/ Periodic sector: 1/8 (45 deg), stationary domain
+/ =============================================================================
+solver select "FLUENT 5/6"
+/ === GEOMETRIC PARAMETERS (edit here to customize) ===
+$D_casing   = 0.700
+$R_casing   = 0.5 * $D_casing
+$nu_hub     = 0.62
+$R_hub      = $nu_hub * $R_casing
+$R_axis     = 0.002
+$z_in       = 1.080
+$z_cyl_end  = 1.280
+$z_out      = 1.700
+$N_sec      = 8
+$dtheta_deg = 360.0 / $N_sec
+/ === MESH & BOUNDARY LAYER PARAMETERS ===
+$n_inlet    = 14
+$n_shroud   = 30
+$n_outlet   = 18
+$n_axis     = 12
+$n_hub_tail = 18
+$n_hub_cyl  = 10
+$n_theta    = 14
+$bl_first   = 0.0015
+$bl_growth  = 1.20
+$bl_rows    = 4
+/ === 1. MERIDIONAL PROFILE GEOMETRY (XZ plane, y = 0) ===
+$z_tail_ax = $z_cyl_end + sqrt($R_hub * $R_hub - $R_axis * $R_axis)
+vertex create "v_hub_in" coordinates 0.217 0 1.08
+vertex create "v_shr_in" coordinates 0.35 0 1.08
+vertex create "v_shr_out" coordinates 0.35 0 1.7
+vertex create "v_ax_out" coordinates 0.002 0 1.7
+vertex create "v_tail" coordinates 0.002 0 1.496990783214
+vertex create "v_hub_c" coordinates 0.217 0 1.28
+vertex create "v_tail_ctr" coordinates 0 0 1.28
+edge create "e_inlet" straight "v_hub_in" "v_shr_in"
+edge create "e_shroud" straight "v_shr_in" "v_shr_out"
+edge create "e_outlet" straight "v_shr_out" "v_ax_out"
+edge create "e_axis" straight "v_ax_out" "v_tail"
+edge create "e_hub_tail" center2points "v_tail_ctr" "v_tail" "v_hub_c" arc
+edge create "e_hub_cyl" straight "v_hub_c" "v_hub_in"
+face create "f_per1" wireframe "e_inlet" "e_shroud" "e_outlet" "e_axis" \
+  "e_hub_tail" "e_hub_cyl" real
+/ === 2. REVOLVE TO 3D PERIODIC SECTOR ===
+volume create "v_m2" revolve "f_per1" dangle 45 vector 0 0 1 origin 0 0 0
+/ Face mapping from revolve:
+/   f_per1 = periodic 1 (y = 0)
+/   face.5 = periodic 2 (theta = dtheta_deg)
+/   face.2 = inlet mixing plane (z = z_in)
+/   face.3 = cylindrical motor M2 hub wall
+/   face.6 = hemispherical rear fairing wall
+/   face.4 = cylindrical shroud wall
+/   face.7 = axis symmetry core (r = R_axis)
+/   face.8 = outlet (z = z_out)
+/ === 3. LINK PERIODIC FACES BEFORE MESHING ===
+face link "f_per1" "face.5" edges "e_inlet" "edge.10" vertices "v_hub_in" \
+  "vertex.8" reverse periodic
+/ === 4. BOUNDARY LAYERS ON HUB (MOTOR+FAIRING) AND SHROUD ===
+blayer create "bl_walls" first 0.0015 growth 1.2 total 0 rows 4 transition 1 \
+  trows 0 continuous wedge uniform
+blayer attach "bl_walls" face "f_per1" "f_per1" "f_per1" edge "e_shroud" \
+  "e_hub_cyl" "e_hub_tail" add
+/ === 5. EDGE & SURFACE MESHING ===
+edge mesh "e_inlet" successive ratio1 1 intervals 14
+edge mesh "e_shroud" successive ratio1 1 intervals 30
+edge mesh "e_outlet" successive ratio1 1 intervals 18
+edge mesh "e_axis" successive ratio1 1 intervals 12
+edge mesh "e_hub_tail" successive ratio1 1 intervals 18
+edge mesh "e_hub_cyl" successive ratio1 1 intervals 10
+/ Circumferential sweep edges
+edge mesh "edge.7" "edge.8" "edge.11" "edge.14" "edge.16" "edge.18" \
+  successive ratio1 1 intervals 14
+/ Mesh periodic source face f_per1 with Quad Pave (copies conformally to face.5!)
+face mesh "f_per1" pave
+/ === 6. VOLUME MESHING (100% HEXAHEDRAL COOPER SWEEP) ===
+volume mesh "v_m2" cooper source "f_per1" "face.5"
+/ === 7. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+physics create "m2_inlet" btype "PRESSURE_INLET" face "face.2"
+physics create "m2_outlet" btype "PRESSURE_OUTLET" face "face.8"
+physics create "m2_shroud" btype "WALL" face "face.4"
+physics create "m2_hub" btype "WALL" face "face.3" "face.6"
+physics create "m2_axis" btype "SYMMETRY" face "face.7"
+physics create "m2_periodic" btype "PERIODIC" face "f_per1" "face.5"
+physics create "fluid_m2" ctype "FLUID" volume "v_m2"
+/ === 8. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+export fluent5 "../M2.msh"
+save name "../dbs/M2.dbs"
+/ File closed at Wed Dec 09 00:21:51 2026, 0.23 cpu second(s), 5456136 maximum memory.

@@ -1,0 +1,41 @@
+/ File opened for write Tue Dec 08 21:14:37 2026.
+ 
+*** LISTING "default_id6628" FILES IN DIRECTORY:
+    .
+ 
+    default_id6628.lok
+Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
+http://www.fluent.com
+ 
+Gambit incorporates Simulation Modeling Suite(TM) software by Simmetrix Inc.
+ 
+Portions of this software are owned by Parametric Technology Corporation.
+Copyright(c) 2002. All Rights Reserved.
+ 
+Portions of this software are owned by Unigraphics Solutions Corporation or its subsidiaries.
+Copyright(c) 2004. All Rights Reserved.
+ 
+Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General Public License
+(http://www.gnu.org/copyleft/lesser.html)
+ 
+Command> identifier name "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\K1.dbs" \
+  old saveprevious
+/ File opened for append Tue Dec 08 21:16:30 2026.
+The C:\MyProjects\Master's_thesis\VVM7_Gambit\dbs\K1.dbs database is being opened.
+ 
+*** LISTING "K1" FILES IN DIRECTORY:
+    C:\MyProjects\Master's_thesis\VVM7_Gambit\dbs
+ 
+    K1.dbs
+    K1.jou
+    K1.lok
+    K1.trn
+WARN:  Node 621 on the exterior boundary is being merged.
+ERROR: Face face.4 contains improper relationship of intervals for the triangle scheme.
+Command> identifier name "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\K1.dbs" \
+  old saveprevious
+ERROR: IDENTIFIER "K1" CURRENTLY OPEN
+Command> identifier name \
+  "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\VVM7_full_360.dbs" old \
+  saveprevious
+Total of 1.33 cpu second(s), 5351552 maximum memory.

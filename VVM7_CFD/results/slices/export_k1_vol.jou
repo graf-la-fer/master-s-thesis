@@ -1,0 +1,5 @@
+/file/start-transcript "c:/MyProjects/Master's_thesis/VVM7_CFD/results/slices/export_k1_vol.trn"
+/file/read-case-data "c:/MyProjects/Master's_thesis/VVM7_CFD/runs/gci_medium/vvm7_medium_p1175_coupled.cas"
+/file/export/ascii "c:/MyProjects/Master's_thesis/VVM7_CFD/results/slices/k1_interior.txt" default-interior.1.1 () yes pressure total-pressure rel-velocity-magnitude rel-x-velocity rel-y-velocity rel-z-velocity () no
+/file/stop-transcript
+/exit yes

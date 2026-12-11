@@ -1,0 +1,450 @@
+
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 1. Read M1 and append the other 5 subdomains
+/file/read-case "M1.msh"
+Reading "M1.msh"...
+   31350 nodes.
+    1170 mixed shadow faces, zone  3.
+    1170 mixed periodic faces, zone  4.
+    1170 shadow face pairs. 
+     336 mixed symmetry faces, zone  5.
+    1200 mixed wall faces, zone  6.
+    1008 mixed wall faces, zone  7.
+     624 mixed pressure-outlet faces, zone  8.
+     816 mixed pressure-inlet faces, zone  9.
+   81078 mixed interior faces, zone 11.
+   28080 hexahedral cells, zone  2.
+
+Building...
+     grid,
+     materials,
+Loading material properties database...
+     interface,
+     domains,
+     zones,
+	default-interior
+	m1_inlet
+	m1_outlet
+	m1_shroud
+	m1_hub
+	m1_axis
+	m1_periodic
+	Skipping zone m1_periodic_shadow (not referenced by grid).
+	fluid_m1
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "VNA.msh"
+Reading "VNA.msh"...
+   61722 nodes.
+    1092 mixed shadow faces, zone 10.
+    1092 mixed periodic faces, zone 12.
+    1092 shadow face pairs. 
+    2184 mixed wall faces, zone 13.
+    2178 mixed wall faces, zone 14.
+    2178 mixed wall faces, zone 15.
+     624 mixed pressure-outlet faces, zone 16.
+     624 mixed pressure-inlet faces, zone 17.
+  164898 mixed interior faces, zone 18.
+   56628 hexahedral cells, zone 19.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1
+	vna_inlet
+	vna_outlet
+	vna_hub
+	vna_shroud
+	vna_blade
+	vna_periodic
+	Skipping zone vna_periodic_shadow (not referenced by grid).
+	fluid_vna
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "K1.msh"
+Reading "K1.msh"...
+   45252 nodes.
+     936 mixed shadow faces, zone 20.
+     936 mixed periodic faces, zone 21.
+     936 shadow face pairs. 
+    2080 mixed wall faces, zone 22.
+    1576 mixed wall faces, zone 23.
+    1576 mixed wall faces, zone 24.
+     624 mixed pressure-outlet faces, zone 25.
+     624 mixed pressure-inlet faces, zone 26.
+  118752 mixed interior faces, zone 27.
+   40976 hexahedral cells, zone 28.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1
+	k1_inlet
+	k1_outlet
+	k1_hub
+	k1_shroud
+	k1_blade
+	k1_periodic
+	Skipping zone k1_periodic_shadow (not referenced by grid).
+	fluid_k1
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "K2.msh"
+Reading "K2.msh"...
+   45819 nodes.
+     936 mixed shadow faces, zone 29.
+     936 mixed periodic faces, zone 30.
+     936 shadow face pairs. 
+    2080 mixed wall faces, zone 31.
+    1597 mixed wall faces, zone 32.
+    1597 mixed wall faces, zone 33.
+     624 mixed pressure-outlet faces, zone 34.
+     624 mixed pressure-inlet faces, zone 35.
+  120369 mixed interior faces, zone 36.
+   41522 hexahedral cells, zone 37.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1
+	k2_inlet
+	k2_outlet
+	k2_hub
+	k2_shroud
+	k2_blade
+	k2_periodic
+	Skipping zone k2_periodic_shadow (not referenced by grid).
+	fluid_k2
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "SA.msh"
+Reading "SA.msh"...
+   63234 nodes.
+    1092 mixed shadow faces, zone 38.
+    1092 mixed periodic faces, zone 39.
+    1092 shadow face pairs. 
+    2184 mixed wall faces, zone 40.
+    2234 mixed wall faces, zone 41.
+    2234 mixed wall faces, zone 42.
+     624 mixed pressure-outlet faces, zone 43.
+     624 mixed pressure-inlet faces, zone 44.
+  169210 mixed interior faces, zone 45.
+   58084 hexahedral cells, zone 46.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1.1
+	sa_inlet
+	sa_outlet
+	sa_hub
+	sa_shroud
+	sa_blade
+	sa_periodic
+	Skipping zone sa_periodic_shadow (not referenced by grid).
+	fluid_sa
+     shell conduction zones,
+Done.
+
+
+> /grid/modify-zones/append-mesh "M2.msh"
+Reading "M2.msh"...
+   44050 nodes.
+    1666 mixed shadow faces, zone 47.
+    1666 mixed periodic faces, zone 48.
+    1666 shadow face pairs. 
+     528 mixed symmetry faces, zone 49.
+    1248 mixed wall faces, zone 50.
+    1344 mixed wall faces, zone 51.
+     816 mixed pressure-outlet faces, zone 52.
+     624 mixed pressure-inlet faces, zone 53.
+  116006 mixed interior faces, zone 54.
+   39984 hexahedral cells, zone 55.
+
+Building...
+     grid,
+     materials,
+     zones,
+	default-interior.1.1.1.1.1
+	m2_inlet
+	m2_outlet
+	m2_shroud
+	m2_hub
+	m2_axis
+	m2_periodic
+	Skipping zone m2_periodic_shadow (not referenced by grid).
+	fluid_m2
+     shell conduction zones,
+Done.
+
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 2. Switch all 6 periodic zone pairs to Rotational periodicity around Z (0,0,1)
+/define/boundary-conditions/periodic m(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+1_periodic yes
+
+> /define/boundary-conditions/periodic v(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+na_periodic yes
+
+> /define/boundary-conditions/periodic k(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+1_periodic yes
+
+> /define/boundary-conditions/periodic k(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+2_periodic yes
+
+> /define/boundary-conditions/periodic s(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+a_periodic yes
+
+> /define/boundary-conditions/periodic m(m2_periodic sa_periodic k2_periodic k1_periodic vna_periodic m1_periodic)
+2_periodic yes
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 3. Verify combined 6-subdomain mesh
+/grid/check
+
+ Domain Extents:
+   x-coordinate: min (m) = 1.414214e-003, max (m) = 3.822182e-001
+   y-coordinate: min (m) = -1.486233e-001, max (m) = 2.702691e-001
+   z-coordinate: min (m) = 0.000000e+000, max (m) = 1.700000e+000
+ Volume statistics:
+   minimum volume (m3): 1.715413e-010
+   maximum volume (m3): 2.135095e-006
+     total volume (m3): 5.462312e-002
+ Face area statistics:
+   minimum face area (m2): 5.206324e-008
+   maximum face area (m2): 2.593156e-004
+ Checking number of nodes per cell.
+ Checking number of faces per cell.
+ Checking thread pointers.
+ Checking number of cells per face.
+ Checking face cells.
+ Checking bridge faces.
+ Checking right-handed cells.
+ Checking face handedness.
+ Checking face node order.
+ Checking element type consistency.
+ Checking boundary types:
+ Checking face pairs.
+ Checking periodic boundaries.
+   Zone   4: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  12: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  21: average rotation angle (deg) = -29.999 (-30.000 to -30.000)
+             stored zone rotation angle (deg)  = -30.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  30: average rotation angle (deg) = -32.727 (-32.727 to -32.727)
+             stored zone rotation angle (deg)  = -32.727
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  39: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+   Zone  48: average rotation angle (deg) = -44.997 (-45.000 to -45.000)
+             stored zone rotation angle (deg)  = -45.000
+             stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
+             stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
+ Checking node count.
+ Checking nosolve cell count.
+ Checking nosolve face count.
+ Checking face children.
+ Checking cell children.
+ Checking storage.
+Done.
+
+> /grid/size-info
+
+Grid Size
+
+Level    Cells    Faces    Nodes   Partitions
+    0   265274   814439   291427            1
+
+ 6 cell zones, 42 face zones.
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 4. Define 5 Mixing Plane interfaces between adjacent subdomains (upstream, downstream, radial=yes, 20 points)
+/define/mixing-planes/create mAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+1_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ vna_inlet yes 20
+
+> /define/mixing-planes/create vAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+na_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+k1_inlet  yes 20
+
+> /define/mixing-planes/create kAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+1_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ k2_inlet  yes 20
+
+> /define/mixing-planes/create kAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+2_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ sa_inlet  yes 20
+
+> /define/mixing-planes/create sAvailable upstream zones: (m2_outlet sa_outlet k2_outlet k1_outlet vna_outlet m1_outlet)
+a_outlet Available downstream zones: (m2_inlet sa_inlet k2_inlet k1_inlet vna_inlet m1_inlet)
+ m2_inlet  yes 20
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> /define/mixing-planes/list
+                      Mixing Plane     Upstream Zone   Downstream Zone Npts Typ
+---------------------------------- ----------------- ----------------- ---- ---
+               k2_outlet::sa_inlet         k2_outlet          sa_inlet   20   3
+              vna_outlet::k1_inlet        vna_outlet          k1_inlet   20   3
+              m1_outlet::vna_inlet         m1_outlet         vna_inlet   20   3
+               k1_outlet::k2_inlet         k1_outlet          k2_inlet   20   3
+               sa_outlet::m2_inlet         sa_outlet          m2_inlet   20   3
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 5. Physical models: Standard k-epsilon, incompressible air (rho = 1.205 kg/m^3)
+/define/models/viscous/ke-standard yes
+
+> /define/materials/change-create air air air is a fluid
+yes 
+Density
+methods: (constant ideal-gas incompressible-ideal-gas boussinesq piecewise-linear piecewise-polynomial polynomial user-defined)
+constant 1.205 
+no no no no no no no no no
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 6. Operating pressure = 0 Pa (so P_tot = 101325 Pa and P_s = 102500 Pa match the paper)
+/define/operating-conditions/operating-pressure 0
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 7. Save assembled Fluent 6.3 case file
+/file/write-case "VVM7_6zones_mixing_plane.cas"
+Writing "VVM7_6zones_mixing_plane.cas"...
+   28080 hexahedral cells, zone  2, binary.
+   56628 hexahedral cells, zone 19, binary.
+   40976 hexahedral cells, zone 28, binary.
+   41522 hexahedral cells, zone 37, binary.
+   58084 hexahedral cells, zone 46, binary.
+   39984 hexahedral cells, zone 55, binary.
+    1170 quadrilateral periodic faces, zone  4, binary.
+     336 quadrilateral symmetry faces, zone  5, binary.
+    1200 quadrilateral wall faces, zone  6, binary.
+    1008 quadrilateral wall faces, zone  7, binary.
+     624 quadrilateral pressure-outlet faces, zone  8, binary.
+     816 quadrilateral pressure-inlet faces, zone  9, binary.
+   81078 quadrilateral interior faces, zone 11, binary.
+    1092 quadrilateral periodic faces, zone 12, binary.
+    2184 quadrilateral wall faces, zone 13, binary.
+    2178 quadrilateral wall faces, zone 14, binary.
+    2178 quadrilateral wall faces, zone 15, binary.
+     624 quadrilateral pressure-outlet faces, zone 16, binary.
+     624 quadrilateral pressure-inlet faces, zone 17, binary.
+  164898 quadrilateral interior faces, zone 18, binary.
+     936 quadrilateral periodic faces, zone 21, binary.
+    2080 quadrilateral wall faces, zone 22, binary.
+    1576 quadrilateral wall faces, zone 23, binary.
+    1576 quadrilateral wall faces, zone 24, binary.
+     624 quadrilateral pressure-outlet faces, zone 25, binary.
+     624 quadrilateral pressure-inlet faces, zone 26, binary.
+  118752 quadrilateral interior faces, zone 27, binary.
+     936 quadrilateral periodic faces, zone 30, binary.
+    2080 quadrilateral wall faces, zone 31, binary.
+    1597 quadrilateral wall faces, zone 32, binary.
+    1597 quadrilateral wall faces, zone 33, binary.
+     624 quadrilateral pressure-outlet faces, zone 34, binary.
+     624 quadrilateral pressure-inlet faces, zone 35, binary.
+  120369 quadrilateral interior faces, zone 36, binary.
+    1092 quadrilateral periodic faces, zone 39, binary.
+    2184 quadrilateral wall faces, zone 40, binary.
+    2234 quadrilateral wall faces, zone 41, binary.
+    2234 quadrilateral wall faces, zone 42, binary.
+     624 quadrilateral pressure-outlet faces, zone 43, binary.
+     624 quadrilateral pressure-inlet faces, zone 44, binary.
+  169210 quadrilateral interior faces, zone 45, binary.
+    1666 quadrilateral periodic faces, zone 48, binary.
+     528 quadrilateral symmetry faces, zone 49, binary.
+    1248 quadrilateral wall faces, zone 50, binary.
+    1344 quadrilateral wall faces, zone 51, binary.
+     816 quadrilateral pressure-outlet faces, zone 52, binary.
+     624 quadrilateral pressure-inlet faces, zone 53, binary.
+  116006 quadrilateral interior faces, zone 54, binary.
+    1170 quadrilateral shadow faces, zone  3, binary.
+    1092 quadrilateral shadow faces, zone 10, binary.
+     936 quadrilateral shadow faces, zone 20, binary.
+     936 quadrilateral shadow faces, zone 29, binary.
+    1092 quadrilateral shadow faces, zone 38, binary.
+    1666 quadrilateral shadow faces, zone 47, binary.
+    1170 periodic face pairs, binary.
+    1092 periodic face pairs, binary.
+     936 periodic face pairs, binary.
+     936 periodic face pairs, binary.
+    1092 periodic face pairs, binary.
+    1666 periodic face pairs, binary.
+  291427 nodes, binary.
+  291427 node flags, binary.
+      20 "m2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      20 "sa_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      20 "sa_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      20 "k2_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      20 "k2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      20 "k1_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      20 "k1_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      20 "vna_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+      20 "vna_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
+      20 "m1_outlet" radial-profile points, p0, p, ni, nj, nk, r.
+Done.
+
+
+
+> /file/stop-transcript
