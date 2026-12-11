@@ -5,11 +5,11 @@ default_id*
 cleanup-fluent-*
 ~$*.docx
 
-# Large regenerable binary solver & mesh files (rebuilt from scripts/*.jou)
-*.cas
-*.dat
-*.msh
-*.dbs
+# Keep baseline geometry & mesh in VVM7_Gambit/, ignore heavy GCI duplicates & solver run dumps
+VVM7_CFD/meshes/**/*.msh
+VVM7_CFD/meshes/**/*.dbs
+VVM7_CFD/runs/**/*.cas
+VVM7_CFD/runs/**/*.dat
 
 # Large raw ASCII field exports (plots are generated in results/*.png)
 VVM7_CFD/results/slices/*.txt
