@@ -1,9 +1,9 @@
-/ File opened for write Tue Dec 08 20:53:02 2026.
+/ File opened for write Fri Dec 11 17:35:05 2026.
  
-*** LISTING "run_04_K2" FILES IN DIRECTORY:
+*** LISTING "run_K2" FILES IN DIRECTORY:
     .
  
-    run_04_K2.lok
+    run_K2.lok
 Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
 http://www.fluent.com
  
@@ -1145,6 +1145,204 @@ Created volume: v_blade
 Command> volume subtract "v_passage" volumes "v_blade"
 From volume v_passage subtracting volumes
 v_blade 
+Command> edge delete
+ERROR: edge e_hub_p1 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge e_shr_p1 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge e_in_p1 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge e_out_p1 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.5 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.6 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.7 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.8 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.9 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.10 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.11 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.12 could not be deleted because it is being referenced by
+upper topology entity.
+Deleted edge: ess_2
+Deleted edge: eps_2
+Deleted edge: ess_3
+Deleted edge: eps_3
+Deleted edge: ess_4
+Deleted edge: eps_4
+ERROR: edge edge.27 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.28 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.29 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.30 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.31 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: edge edge.32 could not be deleted because it is being referenced by
+upper topology entity.
+Command> vertex delete
+ERROR: vertex vh1_1 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vs1_1 could not be deleted because it is being referenced by
+upper topology entity.
+Deleted vertex: vh1_2
+Deleted vertex: vs1_2
+Deleted vertex: vh1_3
+Deleted vertex: vs1_3
+Deleted vertex: vh1_4
+Deleted vertex: vs1_4
+Deleted vertex: vh1_5
+Deleted vertex: vs1_5
+Deleted vertex: vh1_6
+Deleted vertex: vs1_6
+Deleted vertex: vh1_7
+Deleted vertex: vs1_7
+Deleted vertex: vh1_8
+Deleted vertex: vs1_8
+ERROR: vertex vh1_9 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vs1_9 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.19 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.20 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.21 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.22 could not be deleted because it is being referenced by
+upper topology entity.
+Deleted vertex: vss_1_2
+Deleted vertex: vps_1_2
+Deleted vertex: vss_1_3
+Deleted vertex: vps_1_3
+Deleted vertex: vss_1_4
+Deleted vertex: vps_1_4
+Deleted vertex: vss_1_5
+Deleted vertex: vps_1_5
+Deleted vertex: vss_1_6
+Deleted vertex: vps_1_6
+Deleted vertex: vss_1_7
+Deleted vertex: vps_1_7
+Deleted vertex: vss_1_8
+Deleted vertex: vps_1_8
+Deleted vertex: vss_1_9
+Deleted vertex: vps_1_9
+Deleted vertex: vss_1_10
+Deleted vertex: vps_1_10
+Deleted vertex: vss_1_11
+Deleted vertex: vps_1_11
+Deleted vertex: vss_1_12
+Deleted vertex: vps_1_12
+Deleted vertex: vle_2
+Deleted vertex: vte_2
+Deleted vertex: vss_2_2
+Deleted vertex: vps_2_2
+Deleted vertex: vss_2_3
+Deleted vertex: vps_2_3
+Deleted vertex: vss_2_4
+Deleted vertex: vps_2_4
+Deleted vertex: vss_2_5
+Deleted vertex: vps_2_5
+Deleted vertex: vss_2_6
+Deleted vertex: vps_2_6
+Deleted vertex: vss_2_7
+Deleted vertex: vps_2_7
+Deleted vertex: vss_2_8
+Deleted vertex: vps_2_8
+Deleted vertex: vss_2_9
+Deleted vertex: vps_2_9
+Deleted vertex: vss_2_10
+Deleted vertex: vps_2_10
+Deleted vertex: vss_2_11
+Deleted vertex: vps_2_11
+Deleted vertex: vss_2_12
+Deleted vertex: vps_2_12
+Deleted vertex: vle_3
+Deleted vertex: vte_3
+Deleted vertex: vss_3_2
+Deleted vertex: vps_3_2
+Deleted vertex: vss_3_3
+Deleted vertex: vps_3_3
+Deleted vertex: vss_3_4
+Deleted vertex: vps_3_4
+Deleted vertex: vss_3_5
+Deleted vertex: vps_3_5
+Deleted vertex: vss_3_6
+Deleted vertex: vps_3_6
+Deleted vertex: vss_3_7
+Deleted vertex: vps_3_7
+Deleted vertex: vss_3_8
+Deleted vertex: vps_3_8
+Deleted vertex: vss_3_9
+Deleted vertex: vps_3_9
+Deleted vertex: vss_3_10
+Deleted vertex: vps_3_10
+Deleted vertex: vss_3_11
+Deleted vertex: vps_3_11
+Deleted vertex: vss_3_12
+Deleted vertex: vps_3_12
+Deleted vertex: vle_4
+Deleted vertex: vte_4
+Deleted vertex: vss_4_2
+Deleted vertex: vps_4_2
+Deleted vertex: vss_4_3
+Deleted vertex: vps_4_3
+Deleted vertex: vss_4_4
+Deleted vertex: vps_4_4
+Deleted vertex: vss_4_5
+Deleted vertex: vps_4_5
+Deleted vertex: vss_4_6
+Deleted vertex: vps_4_6
+Deleted vertex: vss_4_7
+Deleted vertex: vps_4_7
+Deleted vertex: vss_4_8
+Deleted vertex: vps_4_8
+Deleted vertex: vss_4_9
+Deleted vertex: vps_4_9
+Deleted vertex: vss_4_10
+Deleted vertex: vps_4_10
+Deleted vertex: vss_4_11
+Deleted vertex: vps_4_11
+Deleted vertex: vss_4_12
+Deleted vertex: vps_4_12
+Deleted vertex: vss_5_2
+Deleted vertex: vps_5_2
+Deleted vertex: vss_5_3
+Deleted vertex: vps_5_3
+Deleted vertex: vss_5_4
+Deleted vertex: vps_5_4
+Deleted vertex: vss_5_5
+Deleted vertex: vps_5_5
+Deleted vertex: vss_5_6
+Deleted vertex: vps_5_6
+Deleted vertex: vss_5_7
+Deleted vertex: vps_5_7
+Deleted vertex: vss_5_8
+Deleted vertex: vps_5_8
+Deleted vertex: vss_5_9
+Deleted vertex: vps_5_9
+Deleted vertex: vss_5_10
+Deleted vertex: vps_5_10
+Deleted vertex: vss_5_11
+Deleted vertex: vps_5_11
+Deleted vertex: vss_5_12
+Deleted vertex: vps_5_12
+ERROR: vertex vertex.143 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.144 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.145 could not be deleted because it is being referenced by
+upper topology entity.
+ERROR: vertex vertex.146 could not be deleted because it is being referenced by
+upper topology entity.
 / === 4. LINK PERIODIC FACES BEFORE EDGE MESHING ===
 Command> face link "f_per1" "face.5" edges "e_in_p1" "edge.8" vertices "vh1_1" "vertex.19" reverse periodic
 Linked vertex vh1_1 and vertex.19 for meshing
@@ -1163,7 +1361,7 @@ Command> blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge 
 Attached boundary layer bl_blade to edge edge.29 of face face.3 and edge edge.30 of face face.3 
 Attached boundary layer bl_blade to edge edge.31 of face face.4 and edge edge.28 of face face.4 
 / === 6. STRUCTURED EDGE & SURFACE MESHING ===
-Command> edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 intervals $n_blade
+Command> edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1.05 ratio2 1.05 intervals $n_blade
 Mesh generated for edge edge.28:   mesh edges = 40.
 Mesh generated for edge edge.29:   mesh edges = 40.
 Mesh generated for edge edge.30:   mesh edges = 40.
@@ -1194,13 +1392,13 @@ Mesh generated for face face.6:   mesh faces = 624.
 Mesh generated for face f_blade_ps:   mesh faces = 1040.
 Mesh generated for face face.11:   mesh faces = 1040.
 Command> face mesh "face.3" pave
-WARN:  Node 8393 on the exterior boundary is being merged.
+WARN:  Node 8404 on the exterior boundary is being merged.
 A triangle mesh based size function has been created for the pave meshing
 of face face.3. This may increase the meshing time and number of elements.
-Mesh generated for face face.3:   mesh faces = 1597.
+Mesh generated for face face.3:   mesh faces = 1586.
 / === 7. VOLUME MESHING (100% HEXAHEDRAL COOPER HUB -> SHROUD) ===
 Command> volume mesh "v_passage" cooper source "face.3" "face.4"
-Mesh generated for volume v_passage:   mesh volumes = 41522.
+Mesh generated for volume v_passage:   mesh volumes = 41236.
 / === 8. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
 Command> physics create "k2_inlet"    btype "PRESSURE_INLET"  face "face.2"
 Created Boundary entity: k2_inlet
@@ -1221,5 +1419,5 @@ Command> export fluent5 "../mesh/K2.msh"
 Mesh was successfully written to ../mesh/K2.msh.
 Command> save name "../dbs/K2.dbs"
 Command> end
-/ File closed at Tue Dec 08 20:53:07 2026, 4.66 cpu second(s), 21536808 maximum memory.
-Total of 4.66 cpu second(s), 21536808 maximum memory.
+/ File closed at Fri Dec 11 17:35:10 2026, 4.70 cpu second(s), 21223448 maximum memory.
+Total of 4.70 cpu second(s), 21223448 maximum memory.

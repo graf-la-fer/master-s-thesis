@@ -1,6 +1,6 @@
 / Journal File for GAMBIT 2.4.6, Database 2.4.4, ntx86 SP2007051421
-/ Identifier "run_04_K2"
-/ File opened for write Tue Dec 08 20:53:02 2026.
+/ Identifier "run_K2"
+/ File opened for write Fri Dec 11 17:35:05 2026.
 / =============================================================================
 / VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
 / Subdomain 4 of 6: K2 (Second Counter-Rotating Impeller, omega2 = +3000 rpm)
@@ -1139,6 +1139,8 @@ volume create "v_blade" stitch "f_blade_ss" "f_blade_ps" "f_blade_bot" \
   "f_blade_top" real
 / === 3. BOOLEAN SUBTRACT BLADE FROM PERIODIC PASSAGE ===
 volume subtract "v_passage" volumes "v_blade"
+edge delete
+vertex delete
 / === 4. LINK PERIODIC FACES BEFORE EDGE MESHING ===
 face link "f_per1" "face.5" edges "e_in_p1" "edge.8" vertices "vh1_1" \
   "vertex.19" reverse periodic
@@ -1148,8 +1150,8 @@ blayer create "bl_blade" first 0.0003 growth 1.2 total 0 rows 6 transition 1 \
 blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge \
   "edge.29" "edge.30" "edge.28" "edge.31" add
 / === 6. STRUCTURED EDGE & SURFACE MESHING ===
-edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 \
-  intervals 40
+edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1.05 \
+  ratio2 1.05 intervals 40
 edge mesh "e_in_p1" "e_out_p1" "edge.27" "edge.32" successive ratio1 1.12 \
   ratio2 1.12 intervals 26
 edge mesh "e_hub_p1" "e_shr_p1" successive ratio1 1 intervals 36
@@ -1171,4 +1173,4 @@ physics create "fluid_k2" ctype "FLUID" volume "v_passage"
 / === 9. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
 export fluent5 "../mesh/K2.msh"
 save name "../dbs/K2.dbs"
-/ File closed at Tue Dec 08 20:53:07 2026, 4.66 cpu second(s), 21536808 maximum memory.
+/ File closed at Fri Dec 11 17:35:10 2026, 4.70 cpu second(s), 21223448 maximum memory.

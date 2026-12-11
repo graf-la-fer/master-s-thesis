@@ -18,15 +18,12 @@ $z_mid        = 0.5 * ($z_in + $z_out)
 $N_blades     = 8
 $dtheta_deg   = 360.0 / $N_blades
 
-/ Airfoil (NACA 2410) parameters (removes residual swirl downstream of K2)
+/ Straight flat-plate vane parameters (industrial axial straightening vanes, beta = 0 deg)
 $chord        = 0.150
-$m_camb       = 0.02
-$p_camb       = 0.40
-$t_thick      = 0.10
-$camb_sign    = 1.0
-$beta_hub_deg = -6.0
-$beta_tip_deg = -6.0
-$per_track    = 0.40
+$t_plate      = 0.010
+$beta_hub_deg = 0.0
+$beta_tip_deg = 0.0
+$per_track    = 0.00
 
 / === MESH & BOUNDARY LAYER PARAMETERS ===
 $n_blade      = 42
@@ -94,12 +91,11 @@ DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
   DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
     $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
     $s       = 0.5 * (1.0 - cos($phi_deg))
-    $yt      = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
-    IF COND ($s .LT. $p_camb)
-      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
-    ELSE
-      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
-    ENDIF
+    $u       = 2.0 * $s - 1.0
+    $u4      = $u * $u * $u * $u
+    $u8      = $u4 * $u4
+    $yt      = 0.5 * $t_plate * sqrt(1.0 - $u8)
+    $yc      = 0.0
 
     $xa     = ($s - 0.5) * $chord
     $ya     = $yc + $yt
@@ -136,7 +132,7 @@ blayer create "bl_blade" uniform first $bl_first growth $bl_growth rows $bl_rows
 blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge "edge.28" "edge.30" "edge.29" "edge.31" add
 
 / === 6. STRUCTURED EDGE & SURFACE MESHING ===
-edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 intervals $n_blade
+edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1.08 ratio2 1.08 intervals $n_blade
 edge mesh "e_in_p1" "e_out_p1" "edge.27" "edge.32" successive ratio1 $span_ratio ratio2 $span_ratio intervals $n_span
 edge mesh "e_hub_p1" "e_shr_p1" successive ratio1 1 intervals $n_axial
 edge mesh "edge.5" "edge.6" "edge.10" "edge.11" successive ratio1 1 intervals $n_pitch

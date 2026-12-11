@@ -18,3 +18,6 @@ VVM7_CFD/results/slices/*.txt
 Thumbs.db
 .DS_Store
 __pycache__/
+
+# Local reference thesis examples (large PDFs/PPTX)
+Литература/Примеры магистерской работы/

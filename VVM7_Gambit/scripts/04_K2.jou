@@ -136,7 +136,7 @@ blayer create "bl_blade" uniform first $bl_first growth $bl_growth rows $bl_rows
 blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge "edge.29" "edge.30" "edge.28" "edge.31" add
 
 / === 6. STRUCTURED EDGE & SURFACE MESHING ===
-edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 intervals $n_blade
+edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1.05 ratio2 1.05 intervals $n_blade
 edge mesh "e_in_p1" "e_out_p1" "edge.27" "edge.32" successive ratio1 $span_ratio ratio2 $span_ratio intervals $n_span
 edge mesh "e_hub_p1" "e_shr_p1" successive ratio1 1 intervals $n_axial
 edge mesh "edge.5" "edge.6" "edge.10" "edge.11" successive ratio1 1 intervals $n_pitch

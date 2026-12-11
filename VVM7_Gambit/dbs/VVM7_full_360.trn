@@ -1,9 +1,9 @@
-/ File opened for write Fri Dec 11 01:19:00 2026.
+/ File opened for write Fri Dec 11 17:37:40 2026.
  
-*** LISTING "default_id11732" FILES IN DIRECTORY:
+*** LISTING "default_id21772" FILES IN DIRECTORY:
     .
  
-    default_id11732.lok
+    default_id21772.lok
 Copyright(c) 1988-2026, Fluent Inc. All rights reserved.
 http://www.fluent.com
  
@@ -21,7 +21,15 @@ Spatial Indexing Library version 0.81b (beta) provided under GNU Lesser General 
 Command> identifier name \
   "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\VVM7_full_360.dbs" old \
   saveprevious
-ERROR: IDENTIFIER "VVM7_full_360" CURRENTLY OPEN
-Command> identifier name "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\K1.dbs" \
+/ File opened for append Sat Dec 12 00:39:28 2026.
+The C:\MyProjects\Master's_thesis\VVM7_Gambit\dbs\VVM7_full_360.dbs database is being opened.
+ 
+*** LISTING "VVM7_full_360" FILES IN DIRECTORY:
+    C:\MyProjects\Master's_thesis\VVM7_Gambit\dbs
+ 
+    VVM7_full_360.dbs
+    VVM7_full_360.jou
+    VVM7_full_360.lok
+    VVM7_full_360.trn
+Command> identifier name "C:\\MyProjects\\Master's_thesis\\VVM7_Gambit\\dbs\\M1.dbs" \
   old saveprevious
-Total of 1.64 cpu second(s), 6873672 maximum memory.

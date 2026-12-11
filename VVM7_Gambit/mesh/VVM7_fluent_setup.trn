@@ -9,17 +9,17 @@ exit                    plot/                   view/
 > ; 1. Read M1 and append the other 5 subdomains
 /file/read-case "M1.msh"
 Reading "M1.msh"...
-   31350 nodes.
-    1170 mixed shadow faces, zone  3.
-    1170 mixed periodic faces, zone  4.
-    1170 shadow face pairs. 
-     336 mixed symmetry faces, zone  5.
-    1200 mixed wall faces, zone  6.
-    1008 mixed wall faces, zone  7.
+  102775 nodes.
+    3960 mixed shadow faces, zone  3.
+    3960 mixed periodic faces, zone  4.
+    3960 shadow face pairs. 
+    1728 mixed symmetry faces, zone  5.
+    1248 mixed wall faces, zone  6.
+    2592 mixed wall faces, zone  7.
      624 mixed pressure-outlet faces, zone  8.
-     816 mixed pressure-inlet faces, zone  9.
-   81078 mixed interior faces, zone 11.
-   28080 hexahedral cells, zone  2.
+    1008 mixed pressure-inlet faces, zone  9.
+  277560 mixed interior faces, zone 11.
+   95040 hexahedral cells, zone  2.
 
 Building...
      grid,
@@ -43,17 +43,17 @@ Done.
 
 > /grid/modify-zones/append-mesh "VNA.msh"
 Reading "VNA.msh"...
-   61722 nodes.
+   59778 nodes.
     1092 mixed shadow faces, zone 10.
     1092 mixed periodic faces, zone 12.
     1092 shadow face pairs. 
     2184 mixed wall faces, zone 13.
-    2178 mixed wall faces, zone 14.
-    2178 mixed wall faces, zone 15.
+    2106 mixed wall faces, zone 14.
+    2106 mixed wall faces, zone 15.
      624 mixed pressure-outlet faces, zone 16.
      624 mixed pressure-inlet faces, zone 17.
-  164898 mixed interior faces, zone 18.
-   56628 hexahedral cells, zone 19.
+  159354 mixed interior faces, zone 18.
+   54756 hexahedral cells, zone 19.
 
 Building...
      grid,
@@ -74,17 +74,17 @@ Done.
 
 > /grid/modify-zones/append-mesh "K1.msh"
 Reading "K1.msh"...
-   45252 nodes.
+   44631 nodes.
      936 mixed shadow faces, zone 20.
      936 mixed periodic faces, zone 21.
      936 shadow face pairs. 
     2080 mixed wall faces, zone 22.
-    1576 mixed wall faces, zone 23.
-    1576 mixed wall faces, zone 24.
+    1553 mixed wall faces, zone 23.
+    1553 mixed wall faces, zone 24.
      624 mixed pressure-outlet faces, zone 25.
      624 mixed pressure-inlet faces, zone 26.
-  118752 mixed interior faces, zone 27.
-   40976 hexahedral cells, zone 28.
+  116981 mixed interior faces, zone 27.
+   40378 hexahedral cells, zone 28.
 
 Building...
      grid,
@@ -105,17 +105,17 @@ Done.
 
 > /grid/modify-zones/append-mesh "K2.msh"
 Reading "K2.msh"...
-   45819 nodes.
+   45522 nodes.
      936 mixed shadow faces, zone 29.
      936 mixed periodic faces, zone 30.
      936 shadow face pairs. 
     2080 mixed wall faces, zone 31.
-    1597 mixed wall faces, zone 32.
-    1597 mixed wall faces, zone 33.
+    1586 mixed wall faces, zone 32.
+    1586 mixed wall faces, zone 33.
      624 mixed pressure-outlet faces, zone 34.
      624 mixed pressure-inlet faces, zone 35.
-  120369 mixed interior faces, zone 36.
-   41522 hexahedral cells, zone 37.
+  119522 mixed interior faces, zone 36.
+   41236 hexahedral cells, zone 37.
 
 Building...
      grid,
@@ -136,17 +136,17 @@ Done.
 
 > /grid/modify-zones/append-mesh "SA.msh"
 Reading "SA.msh"...
-   63234 nodes.
+   60075 nodes.
     1092 mixed shadow faces, zone 38.
     1092 mixed periodic faces, zone 39.
     1092 shadow face pairs. 
     2184 mixed wall faces, zone 40.
-    2234 mixed wall faces, zone 41.
-    2234 mixed wall faces, zone 42.
+    2117 mixed wall faces, zone 41.
+    2117 mixed wall faces, zone 42.
      624 mixed pressure-outlet faces, zone 43.
      624 mixed pressure-inlet faces, zone 44.
-  169210 mixed interior faces, zone 45.
-   58084 hexahedral cells, zone 46.
+  160201 mixed interior faces, zone 45.
+   55042 hexahedral cells, zone 46.
 
 Building...
      grid,
@@ -167,17 +167,17 @@ Done.
 
 > /grid/modify-zones/append-mesh "M2.msh"
 Reading "M2.msh"...
-   44050 nodes.
-    1666 mixed shadow faces, zone 47.
-    1666 mixed periodic faces, zone 48.
-    1666 shadow face pairs. 
-     528 mixed symmetry faces, zone 49.
-    1248 mixed wall faces, zone 50.
-    1344 mixed wall faces, zone 51.
-     816 mixed pressure-outlet faces, zone 52.
+  104125 nodes.
+    4012 mixed shadow faces, zone 47.
+    4012 mixed periodic faces, zone 48.
+    4012 shadow face pairs. 
+    1728 mixed symmetry faces, zone 49.
+    1296 mixed wall faces, zone 50.
+    2640 mixed wall faces, zone 51.
+    1008 mixed pressure-outlet faces, zone 52.
      624 mixed pressure-inlet faces, zone 53.
-  116006 mixed interior faces, zone 54.
-   39984 hexahedral cells, zone 55.
+  281204 mixed interior faces, zone 54.
+   96288 hexahedral cells, zone 55.
 
 Building...
      grid,
@@ -231,16 +231,16 @@ exit                    plot/                   view/
 /grid/check
 
  Domain Extents:
-   x-coordinate: min (m) = 1.414214e-003, max (m) = 3.822182e-001
-   y-coordinate: min (m) = -1.486233e-001, max (m) = 2.702691e-001
-   z-coordinate: min (m) = 0.000000e+000, max (m) = 1.700000e+000
+   x-coordinate: min (m) = 3.535534e-003, max (m) = 3.500047e-001
+   y-coordinate: min (m) = -1.486233e-001, max (m) = 2.474874e-001
+   z-coordinate: min (m) = -3.000000e+000, max (m) = 4.080000e+000
  Volume statistics:
-   minimum volume (m3): 1.715413e-010
-   maximum volume (m3): 2.135095e-006
-     total volume (m3): 5.462312e-002
+   minimum volume (m3): 1.707158e-010
+   maximum volume (m3): 1.511272e-005
+     total volume (m3): 3.131450e-001
  Face area statistics:
-   minimum face area (m2): 5.206324e-008
-   maximum face area (m2): 2.593156e-004
+   minimum face area (m2): 5.496856e-008
+   maximum face area (m2): 1.784818e-003
  Checking number of nodes per cell.
  Checking number of faces per cell.
  Checking thread pointers.
@@ -254,7 +254,7 @@ exit                    plot/                   view/
  Checking boundary types:
  Checking face pairs.
  Checking periodic boundaries.
-   Zone   4: average rotation angle (deg) = -45.000 (-45.000 to -45.000)
+   Zone   4: average rotation angle (deg) = -44.991 (-45.000 to -45.000)
              stored zone rotation angle (deg)  = -45.000
              stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
              stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
@@ -274,7 +274,7 @@ exit                    plot/                   view/
              stored zone rotation angle (deg)  = -45.000
              stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
              stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
-   Zone  48: average rotation angle (deg) = -44.997 (-45.000 to -45.000)
+   Zone  48: average rotation angle (deg) = -44.991 (-45.000 to -45.000)
              stored zone rotation angle (deg)  = -45.000
              stored axis  , (0.000000e+000, 0.000000e+000, 1.000000e+000)
              stored origin, (0.000000e+000, 0.000000e+000, 0.000000e+000)
@@ -291,10 +291,16 @@ Done.
 Grid Size
 
 Level    Cells    Faces    Nodes   Partitions
-    0   265274   814439   291427            1
+    0   382740  1169590   416906            1
 
  6 cell zones, 42 face zones.
 
+> /grid/quality
+
+Grid Quality:
+Applying quality criteria for hexahedra cells.
+Maximum cell squish = 8.38000e-001
+Maximum 'aspect_ratio' = 3.79426e+002
 > 
 adapt/                  file/                   report/
 define/                 grid/                   solve/
@@ -371,68 +377,68 @@ exit                    plot/                   view/
 > ; 7. Save assembled Fluent 6.3 case file
 /file/write-case "VVM7_6zones_mixing_plane.cas"
 Writing "VVM7_6zones_mixing_plane.cas"...
-   28080 hexahedral cells, zone  2, binary.
-   56628 hexahedral cells, zone 19, binary.
-   40976 hexahedral cells, zone 28, binary.
-   41522 hexahedral cells, zone 37, binary.
-   58084 hexahedral cells, zone 46, binary.
-   39984 hexahedral cells, zone 55, binary.
-    1170 quadrilateral periodic faces, zone  4, binary.
-     336 quadrilateral symmetry faces, zone  5, binary.
-    1200 quadrilateral wall faces, zone  6, binary.
-    1008 quadrilateral wall faces, zone  7, binary.
+   95040 hexahedral cells, zone  2, binary.
+   54756 hexahedral cells, zone 19, binary.
+   40378 hexahedral cells, zone 28, binary.
+   41236 hexahedral cells, zone 37, binary.
+   55042 hexahedral cells, zone 46, binary.
+   96288 hexahedral cells, zone 55, binary.
+    3960 quadrilateral periodic faces, zone  4, binary.
+    1728 quadrilateral symmetry faces, zone  5, binary.
+    1248 quadrilateral wall faces, zone  6, binary.
+    2592 quadrilateral wall faces, zone  7, binary.
      624 quadrilateral pressure-outlet faces, zone  8, binary.
-     816 quadrilateral pressure-inlet faces, zone  9, binary.
-   81078 quadrilateral interior faces, zone 11, binary.
+    1008 quadrilateral pressure-inlet faces, zone  9, binary.
+  277560 quadrilateral interior faces, zone 11, binary.
     1092 quadrilateral periodic faces, zone 12, binary.
     2184 quadrilateral wall faces, zone 13, binary.
-    2178 quadrilateral wall faces, zone 14, binary.
-    2178 quadrilateral wall faces, zone 15, binary.
+    2106 quadrilateral wall faces, zone 14, binary.
+    2106 quadrilateral wall faces, zone 15, binary.
      624 quadrilateral pressure-outlet faces, zone 16, binary.
      624 quadrilateral pressure-inlet faces, zone 17, binary.
-  164898 quadrilateral interior faces, zone 18, binary.
+  159354 quadrilateral interior faces, zone 18, binary.
      936 quadrilateral periodic faces, zone 21, binary.
     2080 quadrilateral wall faces, zone 22, binary.
-    1576 quadrilateral wall faces, zone 23, binary.
-    1576 quadrilateral wall faces, zone 24, binary.
+    1553 quadrilateral wall faces, zone 23, binary.
+    1553 quadrilateral wall faces, zone 24, binary.
      624 quadrilateral pressure-outlet faces, zone 25, binary.
      624 quadrilateral pressure-inlet faces, zone 26, binary.
-  118752 quadrilateral interior faces, zone 27, binary.
+  116981 quadrilateral interior faces, zone 27, binary.
      936 quadrilateral periodic faces, zone 30, binary.
     2080 quadrilateral wall faces, zone 31, binary.
-    1597 quadrilateral wall faces, zone 32, binary.
-    1597 quadrilateral wall faces, zone 33, binary.
+    1586 quadrilateral wall faces, zone 32, binary.
+    1586 quadrilateral wall faces, zone 33, binary.
      624 quadrilateral pressure-outlet faces, zone 34, binary.
      624 quadrilateral pressure-inlet faces, zone 35, binary.
-  120369 quadrilateral interior faces, zone 36, binary.
+  119522 quadrilateral interior faces, zone 36, binary.
     1092 quadrilateral periodic faces, zone 39, binary.
     2184 quadrilateral wall faces, zone 40, binary.
-    2234 quadrilateral wall faces, zone 41, binary.
-    2234 quadrilateral wall faces, zone 42, binary.
+    2117 quadrilateral wall faces, zone 41, binary.
+    2117 quadrilateral wall faces, zone 42, binary.
      624 quadrilateral pressure-outlet faces, zone 43, binary.
      624 quadrilateral pressure-inlet faces, zone 44, binary.
-  169210 quadrilateral interior faces, zone 45, binary.
-    1666 quadrilateral periodic faces, zone 48, binary.
-     528 quadrilateral symmetry faces, zone 49, binary.
-    1248 quadrilateral wall faces, zone 50, binary.
-    1344 quadrilateral wall faces, zone 51, binary.
-     816 quadrilateral pressure-outlet faces, zone 52, binary.
+  160201 quadrilateral interior faces, zone 45, binary.
+    4012 quadrilateral periodic faces, zone 48, binary.
+    1728 quadrilateral symmetry faces, zone 49, binary.
+    1296 quadrilateral wall faces, zone 50, binary.
+    2640 quadrilateral wall faces, zone 51, binary.
+    1008 quadrilateral pressure-outlet faces, zone 52, binary.
      624 quadrilateral pressure-inlet faces, zone 53, binary.
-  116006 quadrilateral interior faces, zone 54, binary.
-    1170 quadrilateral shadow faces, zone  3, binary.
+  281204 quadrilateral interior faces, zone 54, binary.
+    3960 quadrilateral shadow faces, zone  3, binary.
     1092 quadrilateral shadow faces, zone 10, binary.
      936 quadrilateral shadow faces, zone 20, binary.
      936 quadrilateral shadow faces, zone 29, binary.
     1092 quadrilateral shadow faces, zone 38, binary.
-    1666 quadrilateral shadow faces, zone 47, binary.
-    1170 periodic face pairs, binary.
+    4012 quadrilateral shadow faces, zone 47, binary.
+    3960 periodic face pairs, binary.
     1092 periodic face pairs, binary.
      936 periodic face pairs, binary.
      936 periodic face pairs, binary.
     1092 periodic face pairs, binary.
-    1666 periodic face pairs, binary.
-  291427 nodes, binary.
-  291427 node flags, binary.
+    4012 periodic face pairs, binary.
+  416906 nodes, binary.
+  416906 node flags, binary.
       20 "m2_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
       20 "sa_outlet" radial-profile points, p0, p, ni, nj, nk, r.
       20 "sa_inlet" radial-profile points, p, ni, nj, nk, targeted-mf, r.
@@ -446,5 +452,48 @@ Writing "VVM7_6zones_mixing_plane.cas"...
 Done.
 
 
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
+
+> ; 8. Initialize temporarily to report per-zone equiangle skewness
+/solve/initialize/initialize-flow
+
+> /report/volume-integrals/maximum fluid_m1 fluid_vna fluid_k1 fluid_k2 fluid_sa fluid_m2 () cell-equiangle-skew no
+
+                             Max
+             Cell Equiangle Skew                     
+-------------------------------- --------------------
+                        fluid_m1           0.50162613
+                       fluid_vna            0.6597504
+                        fluid_k1            0.8948527
+                        fluid_k2           0.91655695
+                        fluid_sa           0.60297626
+                        fluid_m2           0.50161791
+                ---------------- --------------------
+                             Net           0.91655695
+
+> /report/volume-integrals/vol-avg fluid_m1 fluid_vna fluid_k1 fluid_k2 fluid_sa fluid_m2 () cell-equiangle-skew no
+
+         Volume-Weighted Average
+             Cell Equiangle Skew                     
+-------------------------------- --------------------
+                        fluid_m1          0.043774426
+                       fluid_vna           0.12761189
+                        fluid_k1           0.22276756
+                        fluid_k2           0.21743822
+                        fluid_sa           0.12125837
+                        fluid_m2          0.043810565
+                ---------------- --------------------
+                             Net           0.04981669
+
+> 
+adapt/                  file/                   report/
+define/                 grid/                   solve/
+display/                parallel/               surface/
+exit                    plot/                   view/
 
 > /file/stop-transcript

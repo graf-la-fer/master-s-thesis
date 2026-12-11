@@ -27,6 +27,7 @@
 ; 3. Verify combined 6-subdomain mesh
 /grid/check
 /grid/size-info
+/grid/quality
 
 ; 4. Define 5 Mixing Plane interfaces between adjacent subdomains (upstream, downstream, radial=yes, 20 points)
 /define/mixing-planes/create m1_outlet  vna_inlet yes 20
@@ -46,5 +47,11 @@
 
 ; 7. Save assembled Fluent 6.3 case file
 /file/write-case "VVM7_6zones_mixing_plane.cas"
+
+; 8. Initialize temporarily to report per-zone equiangle skewness
+/solve/initialize/initialize-flow
+/report/volume-integrals/maximum fluid_m1 fluid_vna fluid_k1 fluid_k2 fluid_sa fluid_m2 () cell-equiangle-skew no
+/report/volume-integrals/vol-avg fluid_m1 fluid_vna fluid_k1 fluid_k2 fluid_sa fluid_m2 () cell-equiangle-skew no
+
 /file/stop-transcript
 /exit yes

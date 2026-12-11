@@ -18,7 +18,7 @@ $R_bell     = 0.110
 $bell_ang   = 45.0
 $shroud_thk = 0.008
 
-$z_m1_in    = 0.000
+$z_m1_in    = -3.000
 $z_nose     = 0.030
 $z_nose_c   = $z_nose + $R_hub
 $z_m1_out   = 0.400
@@ -28,7 +28,7 @@ $z_k2_out   = 0.870
 $z_sa_out   = 1.080
 $z_m2_cyl   = 1.280
 $z_m2_tail  = $z_m2_cyl + $R_hub
-$z_m2_out   = 1.700
+$z_m2_out   = 4.080
 
 / === 1. FULL 360-DEGREE HUB / MOTOR BODY (M1 + HUB + M2) ===
 vertex create "vh_nose"    coordinates 0.0 0.0 $z_nose
@@ -46,28 +46,18 @@ edge create "eh_axis" straight "vh_tail" "vh_nose"
 face create "f_hub_prof" wireframe "eh_nose" "eh_cyl" "eh_tail" "eh_axis" real
 volume create "v_hub_body" revolve "f_hub_prof" dangle 360 vector 0 0 1 origin 0 0 0
 
-/ === 2. CUTAWAY OUTER CASING / SHROUD WITH INLET BELLMOUTH (220 deg) ===
-$z_bell_end = $z_m1_in + $R_bell * sin($bell_ang)
-$r_bell_in  = $R_casing + $R_bell * (1.0 - cos($bell_ang))
-$R_bell_out = $R_bell - $shroud_thk
-$r_bell_out = $R_casing + $shroud_thk + $R_bell_out * (1.0 - cos($bell_ang))
-
-vertex create "vs_bi"   coordinates $r_bell_in 0.0 $z_m1_in
-vertex create "vs_be"   coordinates $R_casing 0.0 $z_bell_end
-vertex create "vs_bctr" coordinates ($R_casing + $R_bell) 0.0 $z_bell_end
+/ === 2. CUTAWAY OUTER CASING / SHROUD (220 deg, straight cylindrical pipe) ===
+vertex create "vs_bi"   coordinates $R_casing 0.0 $z_m1_in
 vertex create "vs_eo"   coordinates $R_casing 0.0 $z_m2_out
 vertex create "vs_eoo"  coordinates ($R_casing + $shroud_thk) 0.0 $z_m2_out
-vertex create "vs_beo"  coordinates ($R_casing + $shroud_thk) 0.0 $z_bell_end
-vertex create "vs_bio"  coordinates ($r_bell_in + $shroud_thk) 0.0 $z_m1_in
+vertex create "vs_bio"  coordinates ($R_casing + $shroud_thk) 0.0 $z_m1_in
 
-edge create "es_bell_in"  arc center2points "vs_bctr" "vs_bi" "vs_be"
-edge create "es_cyl_in"   straight "vs_be" "vs_eo"
+edge create "es_cyl_in"   straight "vs_bi" "vs_eo"
 edge create "es_end"      straight "vs_eo" "vs_eoo"
-edge create "es_cyl_out"  straight "vs_eoo" "vs_beo"
-edge create "es_bell_out" straight "vs_beo" "vs_bio"
+edge create "es_cyl_out"  straight "vs_eoo" "vs_bio"
 edge create "es_lip"      straight "vs_bio" "vs_bi"
 
-face create "f_shr_prof" wireframe "es_bell_in" "es_cyl_in" "es_end" "es_cyl_out" "es_bell_out" "es_lip" real
+face create "f_shr_prof" wireframe "es_cyl_in" "es_end" "es_cyl_out" "es_lip" real
 volume create "v_shroud_cutaway" revolve "f_shr_prof" dangle 220 vector 0 0 1 origin 0 0 0
 
 / =============================================================================
@@ -78,15 +68,13 @@ $r_min = $R_hub - 0.004
 $r_max = $R_casing - 0.001
 $na    = 13
 
-/ === 3. VNA: 8 BLADES (z_mid = 0.505, NACA 2410, beta = +8 deg) ===
+/ === 3. VNA: 8 BLADES (z_mid = 0.505, Straight axial flat-plate, beta = 0 deg) ===
 $z_mid = 0.5 * ($z_m1_out + $z_vna_out)
 $chord = 0.150
-$m_camb = 0.02
-$p_camb = 0.40
-$t_thick = 0.10
-$camb_sign = -1.0
-$beta_hub_deg = 8.0
-$beta_tip_deg = 8.0
+$half_thick = 0.004
+$edge_blend = 0.08
+$beta_hub_deg = 0.0
+$beta_tip_deg = 0.0
 
 $k = 1
 DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
@@ -111,11 +99,15 @@ DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
   DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
     $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
     $s = 0.5 * (1.0 - cos($phi_deg))
-    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
-    IF COND ($s .LT. $p_camb)
-      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    $yc = 0.0
+    IF COND ($s .LT. $edge_blend)
+      $yt = $half_thick * sqrt($s / $edge_blend)
     ELSE
-      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+      IF COND ($s .GT. (1.0 - $edge_blend))
+        $yt = $half_thick * sqrt((1.0 - $s) / $edge_blend)
+      ELSE
+        $yt = $half_thick
+      ENDIF
     ENDIF
     $xa = ($s - 0.5) * $chord
     $ya = $yc + $yt
@@ -267,15 +259,13 @@ DO PARA "$b" INIT 2 COND ($b .LE. 11) INCR 1
   volume move ("v_k2_" + NTOS($b)) dangle (($b - 1) * (360.0 / 11.0)) vector 0 0 1 origin 0 0 0
 ENDDO
 
-/ === 6. SA: 8 BLADES (z_mid = 0.975, NACA 2410, beta = -6 deg) ===
+/ === 6. SA: 8 BLADES (z_mid = 0.975, Straight axial flat-plate, beta = 0 deg) ===
 $z_mid = 0.5 * ($z_k2_out + $z_sa_out)
 $chord = 0.150
-$m_camb = 0.02
-$p_camb = 0.40
-$t_thick = 0.10
-$camb_sign = 1.0
-$beta_hub_deg = -6.0
-$beta_tip_deg = -6.0
+$half_thick = 0.004
+$edge_blend = 0.08
+$beta_hub_deg = 0.0
+$beta_tip_deg = 0.0
 
 $k = 1
 DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
@@ -300,11 +290,15 @@ DO PARA "$k" INIT 1 COND ($k .LE. $nr) INCR 1
   DO PARA "$j" INIT 2 COND ($j .LE. ($na - 1)) INCR 1
     $phi_deg = 180.0 * ($j - 1.0) / ($na - 1.0)
     $s = 0.5 * (1.0 - cos($phi_deg))
-    $yt = 5.0 * $t_thick * $chord * (0.2969 * sqrt($s) - 0.1260 * $s - 0.3516 * $s * $s + 0.2843 * $s * $s * $s - 0.1036 * $s * $s * $s * $s)
-    IF COND ($s .LT. $p_camb)
-      $yc = $camb_sign * ($m_camb * $chord / ($p_camb * $p_camb)) * (2.0 * $p_camb * $s - $s * $s)
+    $yc = 0.0
+    IF COND ($s .LT. $edge_blend)
+      $yt = $half_thick * sqrt($s / $edge_blend)
     ELSE
-      $yc = $camb_sign * ($m_camb * $chord / ((1.0 - $p_camb) * (1.0 - $p_camb))) * ((1.0 - 2.0 * $p_camb) + 2.0 * $p_camb * $s - $s * $s)
+      IF COND ($s .GT. (1.0 - $edge_blend))
+        $yt = $half_thick * sqrt((1.0 - $s) / $edge_blend)
+      ELSE
+        $yt = $half_thick
+      ENDIF
     ENDIF
     $xa = ($s - 0.5) * $chord
     $ya = $yc + $yt

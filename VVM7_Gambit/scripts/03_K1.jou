@@ -152,7 +152,7 @@ blayer attach "bl_blade" face "face.3" "face.3" "face.4" "face.4" edge "edge.29"
 
 / === 6. STRUCTURED EDGE & SURFACE MESHING ===
 / Blade airfoil curves (hub & shroud)
-edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1 intervals $n_blade
+edge mesh "edge.28" "edge.29" "edge.30" "edge.31" successive ratio1 1.05 ratio2 1.05 intervals $n_blade
 
 / Radial edges (double-sided wall clustering near hub & shroud!)
 / Note: edge.7 and edge.12 are linked to e_in_p1 and e_out_p1 automatically

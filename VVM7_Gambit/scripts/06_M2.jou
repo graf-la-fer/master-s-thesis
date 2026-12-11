@@ -1,8 +1,9 @@
 / =============================================================================
 / VVM-7 Counter-Rotating Axial Mine Fan (Gurina E.I., 2010)
-/ Subdomain 6 of 6: M2 (Motor M2 Housing + Rear Fairing + Outlet Duct)
+/ Subdomain 6 of 6: M2 (Motor M2 Housing + Rear Fairing + 3m Outlet Duct)
 / Units: meters (m), Rotation Axis: Z (0, 0, 1)
 / Periodic sector: 1/8 (45 deg), stationary domain
+/ 4-block 100% structured orthogonal hexahedral MAP mesh
 / =============================================================================
 
 solver select "FLUENT 5/6"
@@ -12,94 +13,101 @@ $D_casing   = 0.700
 $R_casing   = 0.5 * $D_casing
 $nu_hub     = 0.62
 $R_hub      = $nu_hub * $R_casing
-$R_axis     = 0.002
+$R_axis     = 0.005
 $z_in       = 1.080
 $z_cyl_end  = 1.280
-$z_out      = 1.700
+$z_out      = 4.080
 $N_sec      = 8
 $dtheta_deg = 360.0 / $N_sec
 
-/ === MESH & BOUNDARY LAYER PARAMETERS ===
-$n_inlet    = 26
-$n_shroud   = 56
-$n_outlet   = 34
-$n_axis     = 22
-$n_hub_tail = 32
+/ === STRUCTURED MESH PARAMETERS ===
 $n_hub_cyl  = 20
+$n_tail_top = 18
+$n_rad_core = 16
+$n_rad_ann  = 26
+$n_pipe_z   = 72
 $n_theta    = 24
-$bl_first   = 0.0008
-$bl_growth  = 1.20
-$bl_rows    = 6
+$r_pipe_z   = 1.04
+$r_wall_bl  = 1.12
 
-/ === 1. MERIDIONAL PROFILE GEOMETRY (XZ plane, y = 0) ===
+/ === 1. MERIDIONAL 4-BLOCK STRUCTURED GEOMETRY (XZ plane, y = 0) ===
 $z_tail_ax = $z_cyl_end + sqrt($R_hub * $R_hub - $R_axis * $R_axis)
+$r_45      = $R_hub * 0.70710678
+$z_45      = $z_cyl_end + $R_hub * 0.70710678
 
 vertex create "v_hub_in"   coordinates $R_hub 0.0 $z_in
 vertex create "v_shr_in"   coordinates $R_casing 0.0 $z_in
-vertex create "v_shr_out"  coordinates $R_casing 0.0 $z_out
-vertex create "v_ax_out"   coordinates $R_axis 0.0 $z_out
-vertex create "v_tail"     coordinates $R_axis 0.0 $z_tail_ax
+
 vertex create "v_hub_c"    coordinates $R_hub 0.0 $z_cyl_end
-vertex create "v_tail_ctr" coordinates 0.0 0.0 $z_cyl_end
+vertex create "v_shr_c"    coordinates $R_casing 0.0 $z_cyl_end
+
+vertex create "v_t45"      coordinates $r_45 0.0 $z_45
+vertex create "v_shr_45"   coordinates $R_casing 0.0 $z_45
+
+vertex create "v_tail"     coordinates $R_axis 0.0 $z_tail_ax
+vertex create "v_ax_out"   coordinates $R_axis 0.0 $z_out
+vertex create "v_mid_out"  coordinates $r_45 0.0 $z_out
+vertex create "v_shr_out"  coordinates $R_casing 0.0 $z_out
+
+vertex create "v_tctr"     coordinates 0.0 0.0 $z_cyl_end
 
 edge create "e_inlet"    straight "v_hub_in" "v_shr_in"
-edge create "e_shroud"   straight "v_shr_in" "v_shr_out"
-edge create "e_outlet"   straight "v_shr_out" "v_ax_out"
-edge create "e_axis"     straight "v_ax_out" "v_tail"
-edge create "e_hub_tail" arc center2points "v_tail_ctr" "v_tail" "v_hub_c"
-edge create "e_hub_cyl"  straight "v_hub_c" "v_hub_in"
+edge create "e_shr_1"    straight "v_shr_in" "v_shr_c"
+edge create "e_rad_c"    straight "v_hub_c" "v_shr_c"
+edge create "e_hub_cyl"  straight "v_hub_in" "v_hub_c"
 
-face create "f_per1" wireframe "e_inlet" "e_shroud" "e_outlet" "e_axis" "e_hub_tail" "e_hub_cyl" real
+edge create "e_shr_2"    straight "v_shr_c" "v_shr_45"
+edge create "e_rad_45"   straight "v_t45" "v_shr_45"
+edge create "e_tail_top" arc center2points "v_tctr" "v_hub_c" "v_t45"
 
-/ === 2. REVOLVE TO 3D PERIODIC SECTOR ===
-volume create "v_m2" revolve "f_per1" dangle $dtheta_deg vector 0 0 1 origin 0 0 0
+edge create "e_shr_3"    straight "v_shr_45" "v_shr_out"
+edge create "e_out_top"  straight "v_mid_out" "v_shr_out"
+edge create "e_mid_z"    straight "v_t45" "v_mid_out"
+
+edge create "e_tail_bot" arc center2points "v_tctr" "v_t45" "v_tail"
+edge create "e_axis"     straight "v_tail" "v_ax_out"
+edge create "e_out_bot"  straight "v_ax_out" "v_mid_out"
+
+face create "f1" wireframe "e_inlet" "e_shr_1" "e_rad_c" "e_hub_cyl" real
+face create "f2" wireframe "e_rad_c" "e_shr_2" "e_rad_45" "e_tail_top" real
+face create "f3" wireframe "e_rad_45" "e_shr_3" "e_out_top" "e_mid_z" real
+face create "f4" wireframe "e_tail_bot" "e_mid_z" "e_out_bot" "e_axis" real
+
+/ === 2. REVOLVE TO 4 CONFORMAL 3D HEXAHEDRAL BLOCKS ===
+volume create "v1" revolve "f1" "f2" "f3" "f4" dangle $dtheta_deg vector 0 0 1 origin 0 0 0
 edge delete
 vertex delete
 
-/ Face mapping from revolve:
-/   f_per1 = periodic 1 (y = 0)
-/   face.5 = periodic 2 (theta = dtheta_deg)
-/   face.2 = inlet mixing plane (z = z_in)
-/   face.3 = cylindrical motor M2 hub wall
-/   face.6 = hemispherical rear fairing wall
-/   face.4 = cylindrical shroud wall
-/   face.7 = axis symmetry core (r = R_axis)
-/   face.8 = outlet (z = z_out)
-
 / === 3. LINK PERIODIC FACES BEFORE MESHING ===
-face link "f_per1" "face.5" edges "e_inlet" "edge.10" vertices "v_hub_in" "vertex.8" reverse periodic
+face link "f1" "face.8"  edges "e_inlet"    "edge.17" vertices "v_hub_in" "vertex.12" reverse periodic
+face link "f2" "face.12" edges "e_rad_c"    "edge.26" vertices "v_hub_c"  "vertex.14" reverse periodic
+face link "f3" "face.18" edges "e_rad_45"   "edge.33" vertices "v_t45"    "vertex.18" reverse periodic
+face link "f4" "face.22" edges "e_mid_z"    "edge.39" vertices "v_t45"    "vertex.18" reverse periodic
 
-/ === 4. BOUNDARY LAYERS ON HUB (MOTOR+FAIRING) AND SHROUD ===
-blayer create "bl_walls" uniform first $bl_first growth $bl_growth rows $bl_rows transition 1 trows 0 continuous wedge
-blayer attach "bl_walls" face "f_per1" "f_per1" "f_per1" edge "e_shroud" "e_hub_cyl" "e_hub_tail" add
+/ === 4. STRUCTURED ORTHOGONAL EDGE, FACE & VOLUME MESHING (100% MAP) ===
+edge mesh "e_hub_cyl" "e_shr_1" successive ratio1 1 intervals $n_hub_cyl
+edge mesh "e_tail_top" "e_shr_2" successive ratio1 1 intervals $n_tail_top
+edge mesh "e_inlet" "e_rad_c" "e_rad_45" "e_out_top" successive ratio1 $r_wall_bl ratio2 $r_wall_bl intervals $n_rad_ann
+edge mesh "e_tail_bot" "e_out_bot" successive ratio1 1 intervals $n_rad_core
+edge mesh "e_axis" "e_mid_z" "e_shr_3" successive ratio1 $r_pipe_z intervals $n_pipe_z
+edge mesh "edge.14" successive ratio1 1 intervals $n_theta
 
-/ === 5. EDGE & SURFACE MESHING ===
-edge mesh "e_inlet"    successive ratio1 1 intervals $n_inlet
-edge mesh "e_shroud"   successive ratio1 1 intervals $n_shroud
-edge mesh "e_outlet"   successive ratio1 1 intervals $n_outlet
-edge mesh "e_axis"     successive ratio1 1 intervals $n_axis
-edge mesh "e_hub_tail" successive ratio1 1 intervals $n_hub_tail
-edge mesh "e_hub_cyl"  successive ratio1 1 intervals $n_hub_cyl
+face mesh "f1" "f2" "f3" "f4" map
+volume mesh "v1" cooper source "f1" "face.8"
+volume mesh "volume.2" cooper source "f2" "face.12"
+volume mesh "volume.3" cooper source "f3" "face.18"
+volume mesh "volume.4" cooper source "f4" "face.22"
 
-/ Circumferential sweep edges
-edge mesh "edge.7" "edge.8" "edge.11" "edge.14" "edge.16" "edge.18" successive ratio1 1 intervals $n_theta
+/ === 5. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
+physics create "m2_inlet"    btype "PRESSURE_INLET"  face "face.5"
+physics create "m2_outlet"   btype "PRESSURE_OUTLET" face "face.19" "face.24"
+physics create "m2_shroud"   btype "WALL"            face "face.7" "face.11" "face.17"
+physics create "m2_hub"      btype "WALL"            face "face.6" "face.13" "face.20"
+physics create "m2_axis"     btype "SYMMETRY"        face "face.23"
+physics create "m2_periodic" btype "PERIODIC"        face "f1" "face.8" "f2" "face.12" "f3" "face.18" "f4" "face.22"
+physics create "fluid_m2"    ctype "FLUID"           volume "v1" "volume.2" "volume.3" "volume.4"
 
-/ Mesh periodic source face f_per1 with Quad Pave (copies conformally to face.5!)
-face mesh "f_per1" pave
-
-/ === 6. VOLUME MESHING (100% HEXAHEDRAL COOPER SWEEP) ===
-volume mesh "v_m2" cooper source "f_per1" "face.5"
-
-/ === 7. FLUENT BOUNDARY CONDITIONS & CONTINUUM ===
-physics create "m2_inlet"    btype "PRESSURE_INLET"  face "face.2"
-physics create "m2_outlet"   btype "PRESSURE_OUTLET" face "face.8"
-physics create "m2_shroud"   btype "WALL"            face "face.4"
-physics create "m2_hub"      btype "WALL"            face "face.3" "face.6"
-physics create "m2_axis"     btype "SYMMETRY"        face "face.7"
-physics create "m2_periodic" btype "PERIODIC"        face "f_per1" "face.5"
-physics create "fluid_m2"    ctype "FLUID"           volume "v_m2"
-
-/ === 8. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
+/ === 6. EXPORT FLUENT MESH & SAVE GAMBIT DATABASE ===
 export fluent5 "../mesh/M2.msh"
 save name "../dbs/M2.dbs"
 end
